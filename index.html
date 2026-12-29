@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://apis.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>Finanze 360</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="icona-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Finanze 360">
+<meta name="theme-color" content="#cc4b17">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=Oswald:wght@500;600&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap">
 
@@ -532,9 +537,55 @@ button.row{transition:background .15s}
 .sleg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .sleg .dot{width:8px;height:8px;border-radius:2px;display:inline-block}
 
+/* tema monocromatico */
+:root[data-style="mono"]{--bg:#f3f3f3;--surface:#ffffff;--surface2:#ebebeb;--line:#d6d6d6;--fg:#111111;--fg2:#474747;--muted:#707070;--accent:#cb450c;--accent-fg:#ffffff;--accent-ink:#b53c07;--accent-soft:#f9e4d8;--nav-bg:#ffffff;--grid:#dedede;--good:#3d3d3d;--warn:#5c5c5c;--bad:#b93805;--s1:#f4520d;--s2:#2b2b2b;--s3:#ff9a57;--s4:#8c8c8c;--s5:#a83306;--s6:#ffc79c;--s7:#5a5a5a;--s8:#d06a35}
+@media (prefers-color-scheme:dark){:root[data-style="mono"]:not([data-theme="light"]){--bg:#0e0e0e;--surface:#191919;--surface2:#232323;--line:#303030;--fg:#f3f3f3;--fg2:#c2c2c2;--muted:#929292;--accent:#cb450c;--accent-fg:#ffffff;--accent-ink:#ff9560;--accent-soft:#3a1d10;--nav-bg:#161616;--grid:#2a2a2a;--good:#d0d0d0;--warn:#b0b0b0;--bad:#ff8a4c;--s1:#ff6a26;--s2:#d6d6d6;--s3:#ffab70;--s4:#808080;--s5:#c94a12;--s6:#ffd3b0;--s7:#a0a0a0;--s8:#e08050;color-scheme:dark}}
+:root[data-style="mono"][data-theme="dark"]{--bg:#0e0e0e;--surface:#191919;--surface2:#232323;--line:#303030;--fg:#f3f3f3;--fg2:#c2c2c2;--muted:#929292;--accent:#cb450c;--accent-fg:#ffffff;--accent-ink:#ff9560;--accent-soft:#3a1d10;--nav-bg:#161616;--grid:#2a2a2a;--good:#d0d0d0;--warn:#b0b0b0;--bad:#ff8a4c;--s1:#ff6a26;--s2:#d6d6d6;--s3:#ffab70;--s4:#808080;--s5:#c94a12;--s6:#ffd3b0;--s7:#a0a0a0;--s8:#e08050;color-scheme:dark}
+[data-style="mono"] .bad{font-weight:700}[data-style="mono"] .badge,[data-style="mono"] .btn.danger[data-armed],[data-style="mono"] .ppm.on{color:var(--bg)}
+[data-style="mono"] :is(.dot,.cdot,.sbar,.seg-bar):not(.crow .dot,.tbl .dot,.dotp){filter:grayscale(1)}
+[data-style="mono"] .prog.good>i,[data-style="mono"] .prog.ok>i{background:var(--s1)}
+/* pallini che aprono la scelta del colore */
+.dotp{position:relative;display:inline-block;cursor:pointer;box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 10%,transparent)}.dotp:hover,.dotp:focus-within{box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 34%,transparent)}
+.dotp input{position:absolute;inset:-10px;width:auto;height:auto;min-height:0;opacity:0;padding:0;border:0;cursor:pointer}
+.acols{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 14px}.acol{display:flex;align-items:center;gap:12px;min-height:40px;min-width:0;cursor:pointer}.acol .dot{width:18px;height:18px;margin-left:3px}.acol>span:last-child{min-width:0;overflow-wrap:anywhere;line-height:1.25}
+/* fatture */
+.invt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.invt b{font-size:24px;font-weight:600}.invs{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--fg2)}.invs b{color:var(--fg)}
+.invb{padding:12px 14px;border-radius:var(--radius-s);background:color-mix(in srgb,var(--fg) 5%,transparent);margin-top:12px}.invr{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.invr.sub{padding:1px 0 1px 14px;font-size:12.5px;color:var(--fg2)}.invr.sub b{font-weight:500}.invr.tot{margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:16px}
+.invd summary{cursor:pointer;font-weight:500;padding:4px 0}.invf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:8px;align-items:end}
+/* niente esce dai riquadri */
+.kpi .d .pill,.row .pill,.card .pill,.banner .pill{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.pill .ic{flex:none}.kpi .l{overflow-wrap:anywhere;hyphens:auto}.card.desk .tbl td:first-child{white-space:normal}.btn{white-space:normal;max-width:100%}
+/* schermate di accesso: anello in rilievo, luce calda su fondo bruno */
+.locked,.locked body{background:#160805}.locked body::after{display:none}
+#gate{--ink:#1c0903;--cream:#fff1e2;--sand:#d9b9a2;color:var(--cream);min-height:100vh;min-height:100dvh;position:relative;isolation:isolate}#gate .gate.lgin{overflow-x:clip;margin-inline:calc(50% - 50vw);padding-inline:max(20px,calc(50vw - 50%))}.locked{overflow-x:hidden}
+#gate::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vmax 46vmax at 24% 62%,rgba(244,82,13,.50),rgba(150,42,4,.26) 45%,transparent 72%),radial-gradient(70vmax 50vmax at 100% 0,rgba(110,30,8,.55),transparent 70%),linear-gradient(160deg,#2a0f07,#140704 60%,#0f0503)}
+#gate .gate{max-width:none;min-height:100vh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:20px;padding:28px 0}
+#gate .gate>.card{width:100%;max-width:460px;color:var(--fg);background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none;border:0;box-shadow:0 40px 80px -30px #000;padding:24px}
+#gate .gbrand{margin:0;color:var(--cream)}#gate .gwho{color:var(--sand);margin:0}#gate .gwho .glink{color:var(--cream)}
+#gate .lg{display:grid;align-items:center;width:100%;max-width:1280px;margin:0 auto}
+.lgm{display:flex;align-items:center;gap:12px;font-family:'Space Grotesk',var(--font-head);font-weight:600;font-size:19px;letter-spacing:-.02em;color:var(--cream)}.lgm .logo{width:40px;height:40px;background:var(--logo) center/contain no-repeat;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.lgring{container-type:inline-size;position:relative;aspect-ratio:1/.8;perspective:1500px;perspective-origin:50% 20%}
+.lgs{position:absolute;left:50%;top:50%;width:84%;aspect-ratio:1;translate:-50% -53%;transform-style:preserve-3d;transform:rotateX(calc(52deg + var(--ty,0)*1deg)) rotateZ(calc(-24deg + var(--tx,0)*1deg));will-change:transform}
+.lgs svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform:translateZ(calc(var(--z)*.215cqw))}
+.lgs path{fill:none;stroke-width:44}.lgs .hi{stroke-width:1.2;stroke:#fff;opacity:.55}
+.lgs text{font:600 62px 'Space Grotesk',var(--font-head);letter-spacing:-.05em;fill:var(--cream);font-variant-numeric:tabular-nums}
+.lgs .fl{filter:blur(16px);transform:translateZ(-4px) translate(5%,7%)}
+.lgt{display:grid;gap:20px;justify-items:start;min-width:0}
+.lgt h1{font-family:'Space Grotesk',var(--font-head);font-weight:600;text-transform:none;letter-spacing:-.045em;font-size:clamp(38px,11vw,54px);line-height:1;color:var(--cream);text-wrap:balance}
+.lgt p{margin:0;font-size:16.5px;line-height:1.5;max-width:42ch;color:var(--sand)}
+.lgb{width:100%;max-width:400px;min-height:60px;border:0;border-radius:16px;background:linear-gradient(180deg,#fff8f0,#ffe4cc);color:var(--ink);font-size:17.5px;font-weight:600;box-shadow:inset 0 1px 0 #fff,0 18px 40px -16px rgba(244,82,13,.75);transition:transform .16s,box-shadow .16s}
+.lgb:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 #fff,0 26px 50px -16px rgba(255,110,40,.95)}.lgb:active{transform:none}.lgb:focus-visible,#gate .lg input:focus-visible{outline:3px solid #ff8a3d;outline-offset:3px}
+#gate .lg .toggle{margin:0!important;color:var(--cream);font-size:14.5px}#gate .lg .toggle input{accent-color:#f4520d;background:none;box-shadow:none}
+#gate .lg .small{font-size:13px;max-width:50ch}#gate .lg #gmsg{color:#ffb98a;font-weight:600;font-size:15px}#gate .lg #gmsg:empty{display:none}
+@media(min-width:760px){#gate .lg{grid-template:auto auto/minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(20px,4vw,64px);row-gap:26px}.lgring{grid-row:1/3;width:min(100%,105vh);justify-self:center}.lgm{align-self:end}.lgt{align-self:start;gap:24px}.lgt h1{font-size:clamp(44px,5.4vw,80px)}.lgt p{font-size:17.5px}}
+@media(max-width:759px){#gate .gate.lgin{align-content:start;padding-block:18px 28px}.lgring{width:min(100%,430px,56vh);margin:-14px auto -4px}.lgt{gap:16px}}
 /* accesso, sicurezza, importi nascosti */
 .nometa .tabbar,.nometa .side .navb,.nometa .side .sep{display:none!important}
 .toggle input{flex:none}
+.wz{max-width:620px;margin:0 auto;padding:12px 0 60px}.wz .card{display:grid}.wz h2{font-size:21px}.wzc{width:14px;height:14px}.wz .chip{min-height:38px;padding:6px 14px;font-size:14px}
+.wzrow,.wzhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,130px) 40px;gap:8px;align-items:center}.wzrow.two{grid-template-columns:minmax(0,1fr) 40px}.wzhead{font-size:12px;color:var(--fg2);margin-bottom:-8px}
+.wzrow input[inputmode=decimal],.wzb input{text-align:right;font-variant-numeric:tabular-nums}.wz .btn.sm{justify-self:start;min-height:38px}
+.wzadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:4px}.wzbud{display:grid;gap:8px}.wzb{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:12px;align-items:center}
+.wzinv{display:grid;gap:12px;padding:14px;border-radius:var(--radius-s);background:color-mix(in srgb,var(--fg) 5%,transparent)}
 .locked .app,.locked .tabbar,.locked .fab{display:none!important}
 .gate{max-width:460px;margin:0 auto;padding:7vh 0 60px}
 .gbrand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:20px;font-family:var(--font-head);font-weight:var(--head-w);font-size:22px;text-transform:var(--head-tr);letter-spacing:var(--head-ls)}
@@ -881,9 +932,9 @@ function lookThrough(M, kind, scope) {
     const v = hVal(h, M).v; if (!(v > 0.005)) continue; tot += v;
     let w = h[kind] ? normW(h[kind]) : null;
     if (!w && h.cat === 'Crypto') w = { [kind === 'sectors' ? 'Criptovalute' : 'Globale (crypto)']: 1 };
-    if (!w && h.cat === 'Altri investimenti') w = { [kind === 'sectors' ? 'Beni da collezione' : 'n/d']: 1 };
+    if (!w && h.cat === 'Altri investimenti') w = { [kind === 'sectors' ? 'Beni da collezione' : 'Senza paese']: 1 };
     if (w) { known += v; for (const [k, p] of Object.entries(w)) acc[k] = (acc[k] || 0) + v * p; }
-    else acc['Non classificato'] = (acc['Non classificato'] || 0) + v;
+    else acc['Da completare'] = (acc['Da completare'] || 0) + v;
   }
   return { items: Object.entries(acc).map(([id, v]) => ({ id, label: id, v })), cover: tot ? known / tot : 1, tot };
 }
@@ -897,10 +948,11 @@ function parseW(txt) {
 /* =====================================================================
    CRITTOGRAFIA (solo Web Crypto)
    - DEK: chiave dati casuale AES-GCM a 256 bit, una per utente. Cifra tutti i documenti.
-   - KEK: chiave ricavata con PBKDF2-SHA256 dalla passphrase oppure dal codice di recupero;
+   - KEK: chiave ricavata con PBKDF2-SHA256 da un segreto casuale ("pass") oppure dal codice di riserva ("rec");
      serve solo ad avvolgere la DEK. Su Firestore arrivano solo le DEK già avvolte.
+     I due segreti stanno nel Google Drive dell'utente, mai su Firebase.
    - Ogni cifratura usa un IV nuovo e casuale; additionalData lega il dato a uid, percorso, chiave e versione.
-   Passphrase, codice e chiavi in chiaro non vengono mai inviati, salvati o scritti nei log.
+   Segreti e chiavi in chiaro non arrivano mai a Firebase e non finiscono nei log.
    ===================================================================== */
 const Vault = (() => {
   const te = new TextEncoder(), td = new TextDecoder('utf-8', { fatal: true });
@@ -911,7 +963,7 @@ const Vault = (() => {
   const hex = u => [...u].map(b => b.toString(16).padStart(2, '0')).join('');
   const normPass = p => String(p || '').normalize('NFKC').trim().replace(/\s+/g, ' ');
   const B32 = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-  /* codice di recupero: 32 simboli da 5 bit = 160 bit casuali */
+  /* codice di riserva: 32 simboli da 5 bit = 160 bit casuali */
   const newCode = () => [...rnd(32)].map(b => B32[b & 31]).join('').replace(/(.{4})(?=.)/g, '$1-');
   const normCode = c => String(c || '').toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1').replace(/[^0-9A-Z]/g, '');
   const secretOf = (kind, s) => kind === 'pass' ? normPass(s) : normCode(s);
@@ -951,26 +1003,13 @@ const Vault = (() => {
   async function dec(dek, uid, path, kid, ver, d) {
     return td.decode(await sub().decrypt({ name: 'AES-GCM', iv: d.iv, additionalData: aad(uid, path, kid, ver) }, dek, d.ct));
   }
-  function randInt(n) { const lim = Math.floor(4294967296 / n) * n, a = new Uint32Array(1); do crypto.getRandomValues(a); while (a[0] >= lim); return a[0] % n; }
-  const suggest = () => Array.from({ length: 6 }, () => WORDS[randInt(WORDS.length)]).join('-');
-  /* null = abbastanza robusta, altrimenti il motivo */
-  function weak(p, email) {
-    p = normPass(p); const low = p.toLowerCase();
-    if (p.length < 16) return 'Troppo corta: usa almeno 16 caratteri.';
-    if (new Set(low).size < 8) return 'Troppo ripetitiva: usa caratteri più vari.';
-    const me = String(email || '').toLowerCase().split('@')[0];
-    let rest = low; for (const w of ['password', 'passphrase', 'finanze', 'qwerty', 'qwertyuiop', 'asdfgh', '123456789', '12345', 'abcdef', me]) if (w && w.length > 3) rest = rest.split(w).join('');
-    if (rest.replace(/[^a-z0-9àèéìòù]/g, '').length < 10) return 'Troppo prevedibile: evita il tuo nome, sequenze e parole ovvie.';
-    const words = new Set(low.split(/[^a-zàèéìòù]+/).filter(w => w.length > 2)), kinds = [/[a-z]/, /[A-Z]/, /\d/, /[^A-Za-z0-9\s]/].filter(r => r.test(p)).length;
-    return words.size >= 4 || kinds >= 3 ? null : 'Usa almeno quattro parole diverse, oppure lettere maiuscole, minuscole, numeri e simboli.';
-  }
-  return { create, open, rewrap, enc, dec, hex, suggest, weak, normCode, normPass };
+  return { create, open, rewrap, enc, dec, hex, normCode };
 })();
 
 /* =====================================================================
    ARCHIVIO LOCALE (IndexedDB): chiavi "<uid>/…", solo dati già cifrati.
    c/<percorso> = ultima versione confermata · p/<percorso> = modifica in attesa · kd = chiavi avvolte
-   dev = chiave NON esportabile, presente solo con "Ricorda questo dispositivo"
+   dev = chiave NON esportabile e segreto principale cifrato con essa, solo sui dispositivi ricordati
    ===================================================================== */
 const Local = (() => {
   let dbp = null;
@@ -988,101 +1027,6 @@ const Local = (() => {
   };
 })();
 
-/* parole italiane per proporre passphrase casuali: 6 parole su 2048 = 66 bit (elenco pubblico BIP-39) */
-const WORDS = (
-  'abaco abbaglio abbinato abete abisso abolire abrasivo abrogato accadere accenno accusato acetone achille acido acqua acre acrilico acrobata acuto adagio addebito addome adeguato ' +
-  'aderire adipe adottare adulare affabile affetto affisso affranto aforisma afoso africano agave agente agevole aggancio agire agitare agonismo agricolo agrumeto aguzzo alabarda ' +
-  'alato albatro alberato albo albume alce alcolico alettone alfa algebra aliante alibi alimento allagato allegro allievo allodola allusivo almeno alogeno alpaca alpestre altalena ' +
-  'alterno alticcio altrove alunno alveolo alzare amalgama amanita amarena ambito ambrato ameba america ametista amico ammasso ammenda ammirare ammonito amore ampio ampliare amuleto ' +
-  'anacardo anagrafe analista anarchia anatra anca ancella ancora andare andrea anello angelo angolare angusto anima annegare annidato anno annuncio anonimo anticipo anzi apatico ' +
-  'apertura apode apparire appetito appoggio approdo appunto aprile arabica arachide aragosta araldica arancio aratura arazzo arbitro archivio ardito arenile argento argine arguto ' +
-  'aria armonia arnese arredato arringa arrosto arsenico arso artefice arzillo asciutto ascolto asepsi asettico asfalto asino asola aspirato aspro assaggio asse assoluto assurdo asta ' +
-  'astenuto astice astratto atavico ateismo atomico atono attesa attivare attorno attrito attuale ausilio austria autista autonomo autunno avanzato avere avvenire avviso avvolgere ' +
-  'azione azoto azzimo azzurro babele baccano bacino baco badessa badilata bagnato baita balcone baldo balena ballata balzano bambino bandire baraonda barbaro barca baritono barlume ' +
-  'barocco basilico basso batosta battuto baule bava bavosa becco beffa belgio belva benda benevole benigno benzina bere berlina beta bibita bici bidone bifido biga bilancia bimbo ' +
-  'binocolo biologo bipede bipolare birbante birra biscotto bisesto bisnonno bisonte bisturi bizzarro blando blatta bollito bonifico bordo bosco botanico bottino bozzolo braccio ' +
-  'bradipo brama branca bravura bretella brevetto brezza briglia brillante brindare broccolo brodo bronzina brullo bruno bubbone buca budino buffone buio bulbo buono burlone burrasca ' +
-  'bussola busta cadetto caduco calamaro calcolo calesse calibro calmo caloria cambusa camerata camicia cammino camola campale canapa candela cane canino canotto cantina capace ' +
-  'capello capitolo capogiro cappero capra capsula carapace carcassa cardo carisma carovana carretto cartolina casaccio cascata caserma caso cassone castello casuale catasta catena ' +
-  'catrame cauto cavillo cedibile cedrata cefalo celebre cellulare cena cenone centesimo ceramica cercare certo cerume cervello cesoia cespo ceto chela chiaro chicca chiedere chimera ' +
-  'china chirurgo chitarra ciao ciclismo cifrare cigno cilindro ciottolo circa cirrosi citrico cittadino ciuffo civetta civile classico clinica cloro cocco codardo codice coerente ' +
-  'cognome collare colmato colore colposo coltivato colza coma cometa commando comodo computer comune conciso condurre conferma congelare coniuge connesso conoscere consumo continuo ' +
-  'convegno coperto copione coppia copricapo corazza cordata coricato cornice corolla corpo corredo corsia cortese cosmico costante cottura covato cratere cravatta creato credere ' +
-  'cremoso crescita creta criceto crinale crisi critico croce cronaca crostata cruciale crusca cucire cuculo cugino cullato cupola curatore cursore curvo cuscino custode dado daino ' +
-  'dalmata damerino daniela dannoso danzare datato davanti davvero debutto decennio deciso declino decollo decreto dedicato definito deforme degno delegare delfino delirio delta ' +
-  'demenza denotato dentro deposito derapata derivare deroga descritto deserto desiderio desumere detersivo devoto diametro dicembre diedro difeso diffuso digerire digitale diluvio ' +
-  'dinamico dinnanzi dipinto diploma dipolo diradare dire dirotto dirupo disagio discreto disfare disgelo disposto distanza disumano dito divano divelto dividere divorato doblone ' +
-  'docente doganale dogma dolce domato domenica dominare dondolo dono dormire dote dottore dovuto dozzina drago druido dubbio dubitare ducale duna duomo duplice duraturo ebano eccesso ' +
-  'ecco eclissi economia edera edicola edile editoria educare egemonia egli egoismo egregio elaborato elargire elegante elencato eletto elevare elfico elica elmo elsa eluso emanato ' +
-  'emblema emesso emiro emotivo emozione empirico emulo endemico enduro energia enfasi enoteca entrare enzima epatite epilogo episodio epocale eppure equatore erario erba erboso erede ' +
-  'eremita erigere ermetico eroe erosivo errante esagono esame esanime esaudire esca esempio esercito esibito esigente esistere esito esofago esortato esoso espanso espresso essenza ' +
-  'esso esteso estimare estonia estroso esultare etilico etnico etrusco etto euclideo europa evaso evidenza evitato evoluto evviva fabbrica faccenda fachiro falco famiglia fanale ' +
-  'fanfara fango fantasma fare farfalla farinoso farmaco fascia fastoso fasullo faticare fato favoloso febbre fecola fede fegato felpa feltro femmina fendere fenomeno fermento ferro ' +
-  'fertile fessura festivo fetta feudo fiaba fiducia fifa figurato filo finanza finestra finire fiore fiscale fisico fiume flacone flamenco flebo flemma florido fluente fluoro fobico ' +
-  'focaccia focoso foderato foglio folata folclore folgore fondente fonetico fonia fontana forbito forchetta foresta formica fornaio foro fortezza forzare fosfato fosso fracasso frana ' +
-  'frassino fratello freccetta frenata fresco frigo frollino fronde frugale frutta fucilata fucsia fuggente fulmine fulvo fumante fumetto fumoso fune funzione fuoco furbo furgone ' +
-  'furore fuso futile gabbiano gaffe galateo gallina galoppo gambero gamma garanzia garbo garofano garzone gasdotto gasolio gastrico gatto gaudio gazebo gazzella geco gelatina gelso ' +
-  'gemello gemmato gene genitore gennaio genotipo gergo ghepardo ghiaccio ghisa giallo gilda ginepro giocare gioiello giorno giove girato girone gittata giudizio giurato giusto ' +
-  'globulo glutine gnomo gobba golf gomito gommone gonfio gonna governo gracile grado grafico grammo grande grattare gravoso grazia greca gregge grifone grigio grinza grotta gruppo ' +
-  'guadagno guaio guanto guardare gufo guidare ibernato icona identico idillio idolo idra idrico idrogeno igiene ignaro ignorato ilare illeso illogico illudere imballo imbevuto ' +
-  'imbocco imbuto immane immerso immolato impacco impeto impiego importo impronta inalare inarcare inattivo incanto incendio inchino incisivo incluso incontro incrocio incubo indagine ' +
-  'india indole inedito infatti infilare inflitto ingaggio ingegno inglese ingordo ingrosso innesco inodore inoltrare inondato insano insetto insieme insonnia insulina intasato intero ' +
-  'intonaco intuito inumidire invalido invece invito iperbole ipnotico ipotesi ippica iride irlanda ironico irrigato irrorare isolato isotopo isterico istituto istrice italia iterare ' +
-  'labbro labirinto lacca lacerato lacrima lacuna laddove lago lampo lancetta lanterna lardoso larga laringe lastra latenza latino lattuga lavagna lavoro legale leggero lembo lentezza ' +
-  'lenza leone lepre lesivo lessato lesto letterale leva levigato libero lido lievito lilla limatura limitare limpido lineare lingua liquido lira lirica lisca lite litigio livrea ' +
-  'locanda lode logica lombare londra longevo loquace lorenzo loto lotteria luce lucidato lumaca luminoso lungo lupo luppolo lusinga lusso lutto macabro macchina macero macinato ' +
-  'madama magico maglia magnete magro maiolica malafede malgrado malinteso malsano malto malumore mana mancia mandorla mangiare manifesto mannaro manovra mansarda mantide manubrio ' +
-  'mappa maratona marcire maretta marmo marsupio maschera massaia mastino materasso matricola mattone maturo mazurca meandro meccanico mecenate medesimo meditare mega melassa melis ' +
-  'melodia meninge meno mensola mercurio merenda merlo meschino mese messere mestolo metallo metodo mettere miagolare mica micelio michele microbo midollo miele migliore milano milite ' +
-  'mimosa minerale mini minore mirino mirtillo miscela missiva misto misurare mitezza mitigare mitra mittente mnemonico modello modifica modulo mogano mogio mole molosso monastero ' +
-  'monco mondina monetario monile monotono monsone montato monviso mora mordere morsicato mostro motivato motosega motto movenza movimento mozzo mucca mucosa muffa mughetto mugnaio ' +
-  'mulatto mulinello multiplo mummia munto muovere murale musa muscolo musica mutevole muto nababbo nafta nanometro narciso narice narrato nascere nastrare naturale nautica naviglio ' +
-  'nebulosa necrosi negativo negozio nemmeno neofita neretto nervo nessuno nettuno neutrale neve nevrotico nicchia ninfa nitido nobile nocivo nodo nome nomina nordico normale ' +
-  'norvegese nostrano notare notizia notturno novella nucleo nulla numero nuovo nutrire nuvola nuziale oasi obbedire obbligo obelisco oblio obolo obsoleto occasione occhio occidente ' +
-  'occorrere occultare ocra oculato odierno odorare offerta offrire offuscato oggetto oggi ognuno olandese olfatto oliato oliva ologramma oltre omaggio ombelico ombra omega omissione ' +
-  'ondoso onere onice onnivoro onorevole onta operato opinione opposto oracolo orafo ordine orecchino orefice orfano organico origine orizzonte orma ormeggio ornativo orologio orrendo ' +
-  'orribile ortensia ortica orzata orzo osare oscurare osmosi ospedale ospite ossa ossidare ostacolo oste otite otre ottagono ottimo ottobre ovale ovest ovino oviparo ovocito ovunque ' +
-  'ovviare ozio pacchetto pace pacifico padella padrone paese paga pagina palazzina palesare pallido palo palude pandoro pannello paolo paonazzo paprica parabola parcella parere ' +
-  'pargolo pari parlato parola partire parvenza parziale passivo pasticca patacca patologia pattume pavone peccato pedalare pedonale peggio peloso penare pendice penisola pennuto ' +
-  'penombra pensare pentola pepe pepita perbene percorso perdonato perforare pergamena periodo permesso perno perplesso persuaso pertugio pervaso pesatore pesista peso pestifero ' +
-  'petalo pettine petulante pezzo piacere pianta piattino piccino picozza piega pietra piffero pigiama pigolio pigro pila pilifero pillola pilota pimpante pineta pinna pinolo pioggia ' +
-  'piombo piramide piretico pirite pirolisi pitone pizzico placebo planare plasma platano plenario pochezza poderoso podismo poesia poggiare polenta poligono pollice polmonite ' +
-  'polpetta polso poltrona polvere pomice pomodoro ponte popoloso porfido poroso porpora porre portata posa positivo possesso postulato potassio potere pranzo prassi pratica precluso ' +
-  'predica prefisso pregiato prelievo premere prenotare preparato presenza pretesto prevalso prima principe privato problema procura produrre profumo progetto prolunga promessa ' +
-  'pronome proposta proroga proteso prova prudente prugna prurito psiche pubblico pudica pugilato pugno pulce pulito pulsante puntare pupazzo pupilla puro quadro qualcosa quasi ' +
-  'querela quota raccolto raddoppio radicale radunato raffica ragazzo ragione ragno ramarro ramingo ramo randagio rantolare rapato rapina rappreso rasatura raschiato rasente rassegna ' +
-  'rastrello rata ravveduto reale recepire recinto recluta recondito recupero reddito redimere regalato registro regola regresso relazione remare remoto renna replica reprimere ' +
-  'reputare resa residente responso restauro rete retina retorica rettifica revocato riassunto ribadire ribelle ribrezzo ricarica ricco ricevere riciclato ricordo ricreduto ridicolo ' +
-  'ridurre rifasare riflesso riforma rifugio rigare rigettato righello rilassato rilevato rimanere rimbalzo rimedio rimorchio rinascita rincaro rinforzo rinnovo rinomato rinsavito ' +
-  'rintocco rinuncia rinvenire riparato ripetuto ripieno riportare ripresa ripulire risata rischio riserva risibile riso rispetto ristoro risultato risvolto ritardo ritegno ritmico ' +
-  'ritrovo riunione riva riverso rivincita rivolto rizoma roba robotico robusto roccia roco rodaggio rodere roditore rogito rollio romantico rompere ronzio rosolare rospo rotante ' +
-  'rotondo rotula rovescio rubizzo rubrica ruga rullino rumine rumoroso ruolo rupe russare rustico sabato sabbiare sabotato sagoma salasso saldatura salgemma salivare salmone salone ' +
-  'saltare saluto salvo sapere sapido saporito saraceno sarcasmo sarto sassoso satellite satira satollo saturno savana savio saziato sbadiglio sbalzo sbancato sbarra sbattere sbavare ' +
-  'sbendare sbirciare sbloccato sbocciato sbrinare sbruffone sbuffare scabroso scadenza scala scambiare scandalo scapola scarso scatenare scavato scelto scenico scettro scheda schiena ' +
-  'sciarpa scienza scindere scippo sciroppo scivolo sclerare scodella scolpito scomparto sconforto scoprire scorta scossone scozzese scriba scrollare scrutinio scuderia scultore ' +
-  'scuola scuro scusare sdebitare sdoganare seccatura secondo sedano seggiola segnalato segregato seguito selciato selettivo sella selvaggio semaforo sembrare seme seminato sempre ' +
-  'senso sentire sepolto sequenza serata serbato sereno serio serpente serraglio servire sestina setola settimana sfacelo sfaldare sfamato sfarzoso sfaticato sfera sfida sfilato ' +
-  'sfinge sfocato sfoderare sfogo sfoltire sforzato sfratto sfruttato sfuggito sfumare sfuso sgabello sgarbato sgonfiare sgorbio sgrassato sguardo sibilo siccome sierra sigla signore ' +
-  'silenzio sillaba simbolo simpatico simulato sinfonia singolo sinistro sino sintesi sinusoide sipario sisma sistole situato slitta slogatura sloveno smarrito smemorato smentito ' +
-  'smeraldo smilzo smontare smottato smussato snellire snervato snodo sobbalzo sobrio soccorso sociale sodale soffitto sogno soldato solenne solido sollazzo solo solubile solvente ' +
-  'somatico somma sonda sonetto sonnifero sopire soppeso sopra sorgere sorpasso sorriso sorso sorteggio sorvolato sospiro sosta sottile spada spalla spargere spatola spavento spazzola ' +
-  'specie spedire spegnere spelatura speranza spessore spettrale spezzato spia spigoloso spillato spinoso spirale splendido sportivo sposo spranga sprecare spronato spruzzo spuntino ' +
-  'squillo sradicare srotolato stabile stacco staffa stagnare stampato stantio starnuto stasera statuto stelo steppa sterzo stiletto stima stirpe stivale stizzoso stonato storico ' +
-  'strappo stregato stridulo strozzare strutto stuccare stufo stupendo subentro succoso sudore suggerito sugo sultano suonare superbo supporto surgelato surrogato sussurro sutura ' +
-  'svagare svedese sveglio svelare svenuto svezia sviluppo svista svizzera svolta svuotare tabacco tabulato tacciare taciturno tale talismano tampone tannino tara tardivo targato ' +
-  'tariffa tarpare tartaruga tasto tattico taverna tavolata tazza teca tecnico telefono temerario tempo temuto tendone tenero tensione tentacolo teorema terme terrazzo terzetto tesi ' +
-  'tesserato testato tetro tettoia tifare tigella timbro tinto tipico tipografo tiraggio tiro titanio titolo titubante tizio tizzone toccare tollerare tolto tombola tomo tonfo ' +
-  'tonsilla topazio topologia toppa torba tornare torrone tortora toscano tossire tostatura totano trabocco trachea trafila tragedia tralcio tramonto transito trapano trarre trasloco ' +
-  'trattato trave treccia tremolio trespolo tributo tricheco trifoglio trillo trincea trio tristezza triturato trivella tromba trono troppo trottola trovare truccato tubatura tuffato ' +
-  'tulipano tumulto tunisia turbare turchino tuta tutela ubicato uccello uccisore udire uditivo uffa ufficio uguale ulisse ultimato umano umile umorismo uncinetto ungere ungherese ' +
-  'unicorno unificato unisono unitario unte uovo upupa uragano urgenza urlo usanza usato uscito usignolo usuraio utensile utilizzo utopia vacante vaccinato vagabondo vagliato valanga ' +
-  'valgo valico valletta valoroso valutare valvola vampata vangare vanitoso vano vantaggio vanvera vapore varano varcato variante vasca vedetta vedova veduto vegetale veicolo velcro ' +
-  'velina velluto veloce venato vendemmia vento verace verbale vergogna verifica vero verruca verticale vescica vessillo vestale veterano vetrina vetusto viandante vibrante vicenda ' +
-  'vichingo vicinanza vidimare vigilia vigneto vigore vile villano vimini vincitore viola vipera virgola virologo virulento viscoso visione vispo vissuto visura vita vitello vittima ' +
-  'vivanda vivido viziare voce voga volatile volere volpe voragine vulcano zampogna zanna zappato zattera zavorra zefiro zelante zelo zenzero zerbino zibetto zinco zircone zitto zolla ' +
-  'zotico zucchero zufolo zulu zuppa'
-).split(' ');
-
 /* =====================================================================
    FIREBASE: SDK dal CDN ufficiale, versione fissa. Qui passano solo dati già cifrati.
    ===================================================================== */
@@ -1094,10 +1038,11 @@ const Fb = {
     const [app, auth, fs] = await Promise.all(['app', 'auth', 'firestore'].map(n => import(FB_CDN + 'firebase-' + n + '.js')));
     const a = app.initializeApp(firebaseConfig);
     this.A = auth; this.F = fs; this.auth = auth.getAuth(a); this.auth.languageCode = 'it';
-    this.provider = new auth.GoogleAuthProvider(); this.provider.setCustomParameters({ prompt: 'select_account' });
+    this.provider = this.newProvider(); this.provider.setCustomParameters({ prompt: 'select_account' });
     /* nessuna cache su disco dell'SDK: la copia locale la gestisce l'app, cifrata e separata per utente */
     this.db = fs.initializeFirestore(a, { localCache: fs.memoryLocalCache() });
   },
+  newProvider() { const p = new this.A.GoogleAuthProvider(); p.addScope('https://www.googleapis.com/auth/drive.appdata'); p.addScope('https://www.googleapis.com/auth/drive.file'); return p; },
   ref(uid, path) { return this.F.doc(this.db, 'users/' + uid + '/' + path); },
   toDb(o) { const r = {}; for (const [k, v] of Object.entries(o)) r[k] = v instanceof Uint8Array ? this.F.Bytes.fromUint8Array(v) : v && typeof v === 'object' ? this.toDb(v) : v; return r; },
   fromDb(o) { if (!o) return null; const r = {}; for (const [k, v] of Object.entries(o)) r[k] = v && typeof v.toUint8Array === 'function' ? v.toUint8Array() : v && typeof v === 'object' && k !== 'at' ? this.fromDb(v) : v; return r; },
@@ -1138,11 +1083,150 @@ function fbMsg(e) {
     'permission-denied': 'il server ha rifiutato la richiesta: account non autorizzato o regole di Firestore non pubblicate', 'unavailable': 'manca la connessione o il server non risponde', 'timeout': 'il server non risponde',
     'offline': 'sei offline', 'network-request-failed': 'manca la connessione', 'resource-exhausted': 'quota gratuita giornaliera di Firebase esaurita', 'unauthenticated': 'la sessione è scaduta: esci e accedi di nuovo',
     'too-big': 'questo documento supera il limite di 1 MB di Firestore', 'conflict': 'c’è un conflitto con un altro dispositivo da risolvere', 'keys-changed': 'le chiavi sono state cambiate da un altro dispositivo: ricarica la pagina e riprova', 'aborted': 'il server era occupato, riprova', 'not-found': 'il database Firestore non esiste ancora: crealo dalla console Firebase', 'failed-precondition': 'Firestore non è pronto o non è configurato',
+    'g-scope': 'manca il permesso per Google Drive: nella finestra di Google lascia spuntate tutte le caselle', 'g-expired': 'il permesso di Google è scaduto: riprova', 'g-off-drive': 'Google Drive API non è attiva nel progetto: va abilitata nella console Google Cloud', 'g-off-sheets': 'Google Sheets API non è attiva nel progetto: va abilitata nella console Google Cloud', 'g-full': 'il tuo Google Drive è pieno', 'g-busy': 'Google è occupato: riprova tra poco', 'g-verify': 'la copia della chiave non è stata salvata bene su Google Drive', 'user-mismatch': 'hai scelto un account Google diverso',
+    'no-secret': 'questo dispositivo non ha una copia aggiornata della chiave: aprilo da un altro dispositivo e ripeti il controllo',
     'popup-blocked': 'il browser ha bloccato la finestra di Google: consenti i popup per questo sito', 'popup-closed-by-user': 'hai chiuso la finestra di Google prima di finire', 'cancelled-popup-request': 'c’era già una finestra di accesso aperta',
     'internal-error': 'il servizio di accesso di Google non si è caricato: controlla la connessione e le estensioni che bloccano gli script', 'unauthorized-domain': 'questo indirizzo non è tra i domini autorizzati in Firebase Authentication', 'operation-not-allowed': 'l’accesso con Google non è attivo in Firebase Authentication', 'configuration-not-found': 'Firebase Authentication non è ancora configurato',
     'web-storage-unsupported': 'il browser blocca la memoria del sito (cookie o navigazione privata)', 'operation-not-supported-in-this-environment': 'questo browser non permette l’accesso: apri il sito in Chrome o Safari', 'user-disabled': 'questo account è stato disattivato'
   };
   return M[c] || (c ? 'errore ' + c : 'errore imprevisto');
+}
+
+/* =====================================================================
+   GOOGLE DRIVE E FOGLI, con il permesso minimo: spazio nascosto dell'app (drive.appdata) e soli file creati dall'app (drive.file).
+   Il token di accesso resta in memoria, dura meno di un'ora e non viene mai salvato.
+   ===================================================================== */
+const Goo = {
+  tok: '', exp: 0,
+  take(res) { const c = Fb.A.GoogleAuthProvider.credentialFromResult(res); if (c && c.accessToken) { this.tok = c.accessToken; this.exp = Date.now() + 50 * 60000; } },
+  ok() { return !!this.tok && Date.now() < this.exp; },
+  /* da chiamare direttamente nel tocco: se serve apre la finestra di Google, sempre sullo stesso account */
+  async need() {
+    if (this.ok()) return;
+    const p = Fb.newProvider(); p.setCustomParameters({ login_hint: Gate.user.email });
+    this.take(await Fb.A.reauthenticateWithPopup(Fb.auth.currentUser, p)); if (!this.ok()) throw { code: 'g-scope' };
+  },
+  async api(url, o = {}) {
+    if (!this.ok()) throw { code: 'g-expired' };
+    let r; try { r = await withTimeout(fetch(url, { ...o, headers: { Authorization: 'Bearer ' + this.tok, ...(o.headers || {}) } }), 25000); } catch (e) { throw { code: e && e.code === 'timeout' ? 'timeout' : 'offline' }; }
+    if (r.ok) return o.text ? r.text() : r.status === 204 ? null : r.json();
+    let b = ''; try { b = JSON.stringify(await r.json()); } catch (e) { }
+    if (r.status === 401) { this.tok = ''; throw { code: 'g-expired' }; }
+    if (r.status === 404) throw { code: 'g-404' };
+    if (/SERVICE_DISABLED|accessNotConfigured/.test(b)) throw { code: /sheets/i.test(url) ? 'g-off-sheets' : 'g-off-drive' };
+    if (r.status === 403 && /insufficient|SCOPE/i.test(b)) { this.tok = ''; throw { code: 'g-scope' }; }
+    if (/storageQuotaExceeded/.test(b)) throw { code: 'g-full' };
+    throw { code: r.status === 429 || /rateLimit/i.test(b) ? 'g-busy' : 'g-' + r.status };
+  },
+  D: 'https://www.googleapis.com/drive/v3/files', U: 'https://www.googleapis.com/upload/drive/v3/files',
+  async list(q, space) { return (await this.api(`${this.D}?spaces=${space}&pageSize=50&orderBy=createdTime%20desc&fields=files(id,name,trashed)&q=${encodeURIComponent(q)}`)).files || []; },
+  read(id) { return this.api(`${this.D}/${encodeURIComponent(id)}?alt=media`, { text: true }); },
+  create(meta, text, type) {
+    const b = 'f360' + Vault.hex(crypto.getRandomValues(new Uint8Array(12)));
+    return this.api(this.U + '?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body: `--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: ${type}; charset=UTF-8\r\n\r\n${text}\r\n--${b}--` });
+  },
+  restore(id) { return this.api(`${this.D}/${encodeURIComponent(id)}?fields=id`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: '{"trashed":false}' }); },
+  del(id) { return this.api(`${this.D}/${encodeURIComponent(id)}`, { method: 'DELETE' }); }
+};
+
+/* =====================================================================
+   COPIE DELLA CHIAVE. La chiave dei dati è avvolta due volte su Firestore, con due segreti casuali indipendenti:
+   - segreto principale (256 bit): spazio nascosto dell'app nel Drive dell'utente e, cifrato, sui suoi dispositivi;
+   - codice di riserva (160 bit): file ben visibile nel Drive dell'utente.
+   Entrambi viaggiano anche dentro i dati cifrati (settings.ks e settings.kr), così ogni dispositivo aperto può ricreare le copie uguali.
+   Ne basta uno per aprire i dati. Se una copia sparisce viene ricreata. Nessun segreto passa da Firebase.
+   Si cancella una copia vecchia solo dopo aver salvato e riletto quella nuova.
+   ===================================================================== */
+const Keys = {
+  HID: 'finanze360-chiave.json', VIS: 'Finanze 360 - chiave di riserva (NON ELIMINARE).txt',
+  newSecret: () => Vault.hex(crypto.getRandomValues(new Uint8Array(32))),
+  visText: (kid, code) => `FINANZE 360 - CHIAVE DI RISERVA\r\n\r\nNon eliminare questo file e non condividerlo con nessuno.\r\nServe a riaprire i tuoi dati se la copia principale della chiave va persa.\r\nPuoi anche stamparlo e conservarlo in un posto sicuro.\r\n\r\nCodice: ${code}\r\nArchivio: ${kid}\r\n`,
+  codeIn: t => { const m = /((?:[0-9A-Z]{4}-){7}[0-9A-Z]{4})/.exec(String(t || '').toUpperCase()); return m ? m[1] : ''; },
+  async readAll(kid) {
+    const out = { hid: [], vis: [] };
+    const [h, v] = await Promise.all([Goo.list(`name = '${this.HID}' and trashed = false`, 'appDataFolder'), Goo.list("appProperties has { key='f360' and value='chiave' }", 'drive')]);
+    for (const f of h) { try { const j = JSON.parse(await Goo.read(f.id)); if (j && j.kid === kid && typeof j.s === 'string') out.hid.push({ id: f.id, s: j.s }); } catch (e) { if (e && e.code && e.code !== 'g-404') throw e; } }
+    for (const f of v) { try { const t = await Goo.read(f.id), c = this.codeIn(t); if (c && t.includes(kid)) out.vis.push({ id: f.id, s: c, trashed: !!f.trashed }); } catch (e) { if (e && e.code && e.code !== 'g-404') throw e; } }
+    return out;
+  },
+  /* salva e rilegge: se quello che torna non è identico, è come se non fosse stato salvato */
+  async putHidden(kid, s) { const f = await Goo.create({ name: this.HID, parents: ['appDataFolder'] }, JSON.stringify({ app: 'finanze360', kid, s }), 'application/json'); if (JSON.parse(await Goo.read(f.id)).s !== s) throw { code: 'g-verify' }; return f.id; },
+  async putVisible(kid, c) { const f = await Goo.create({ name: this.VIS, mimeType: 'text/plain', description: 'Non eliminare: serve a riaprire i dati di Finanze 360', appProperties: { f360: 'chiave' } }, this.visText(kid, c), 'text/plain'); if (this.codeIn(await Goo.read(f.id)) !== c) throw { code: 'g-verify' }; return f.id; },
+  async works(kdoc, uid, kind, s) { try { return await Vault.open(kdoc, uid, kind, s, false); } catch (e) { if (e && e.code === 'wrong-secret') return null; throw e; } },
+  /* segreti conservati dentro le impostazioni cifrate: li legge chi ha già aperto la chiave dei dati */
+  async peek(uid, kdoc, dek) { try { const s = await Fb.F.getDocFromServer(Fb.ref(uid, 'fin/meta')), d = s.exists() ? Fb.fromDb(s.data()) : null, m = d && JSON.parse(await Vault.dec(dek, uid, 'fin/meta', kdoc.kid, d.ver, d)); return (m && m.settings) || {}; } catch (e) { if (e && typeof e.code === 'string') throw e; return {}; } },
+  async first(kdoc, uid, kind, list) { for (const s of new Set(list.filter(Boolean))) if (await this.works(kdoc, uid, kind, s)) return s; return ''; },
+  /* controlla le due copie e ricrea quella mancante con lo STESSO segreto: un codice stampato resta valido.
+     Un segreto nuovo si genera solo se quello vecchio non è più recuperabile da nessuna parte. */
+  async heal(uid, kdoc, ks, kr) {
+    const a = await this.readAll(kdoc.kid), fixed = []; let s = await this.first(kdoc, uid, 'pass', [...ks, ...a.hid.map(x => x.s)]), c = await this.first(kdoc, uid, 'rec', [...kr, ...a.vis.map(x => x.s)]), r = null;
+    if (!s && !c) throw { code: 'no-secret' };
+    if (!s) { s = this.newSecret(); r = await Vault.rewrap(kdoc, uid, 'rec', c, { pass: s }); } else if (!c) { r = await Vault.rewrap(kdoc, uid, 'pass', s, { code: true }); c = r.code; }
+    const same = (x, y) => Vault.normCode(x) === Vault.normCode(y), h = a.hid.find(x => x.s === s), v = a.vis.find(x => same(x.s, c) && !x.trashed) || a.vis.find(x => same(x.s, c));
+    if (!h) { await this.putHidden(kdoc.kid, s); fixed.push('nascosta'); }
+    if (!v) { await this.putVisible(kdoc.kid, c); fixed.push('di riserva'); } else if (v.trashed) { await Goo.restore(v.id); fixed.push('di riserva'); }
+    if (r) { await Gate.saveKeys(r.kdoc); kdoc = r.kdoc; }
+    for (const x of [...a.hid, ...a.vis]) if (x !== h && x !== v) try { await Goo.del(x.id); } catch (e) { }
+    return { kdoc, fixed, secret: s, code: c };
+  }
+};
+
+/* =====================================================================
+   PREZZI: un foglio creato dall'app nel Drive dell'utente chiede le quotazioni a Google Finance.
+   Nel foglio finiscono solo le sigle, mai quantità o importi.
+   ===================================================================== */
+const PXF = { busy: false };
+const PX_FX = ['USD', 'GBP', 'CHF', 'SEK', 'DKK', 'NOK', 'PLN', 'CAD', 'AUD', 'JPY', 'HKD'];
+function pxSpec(h) {
+  const raw = String(h.isin || '').toUpperCase().trim(), [tk, cur] = raw.split('@');
+  /* il sito di Google Finance mostra SIGLA:BORSA, i Fogli vogliono BORSA:SIGLA: provo entrambi */
+  if (/^[A-Z0-9.\-]+:[A-Z0-9.\-]+$/.test(tk)) return { tk, rev: /^CURRENCY:/.test(tk) ? '' : tk.split(':').reverse().join(':'), cur: cur || '' };
+  if (h.cat === 'Crypto') { const c = [tk, String(h.name).toUpperCase().trim()].find(x => /^[A-Z0-9]{2,6}$/.test(x)); if (c) return { tk: 'CURRENCY:' + c + 'EUR', alt: 'CURRENCY:' + c + 'USD', cur: 'EUR' }; }
+  return null;
+}
+async function pxSheet(fresh) {
+  const st = settings(); if (st.pxSheet && !fresh) return st.pxSheet;
+  const r = await Goo.api('https://sheets.googleapis.com/v4/spreadsheets?fields=spreadsheetId', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ properties: { title: 'Finanze 360 - prezzi (foglio automatico)', locale: 'en_US' }, sheets: [{ properties: { title: 'Prezzi' } }] }) });
+  st.pxSheet = r.spreadsheetId; commitMeta(); return r.spreadsheetId;
+}
+async function pxQuotes(tks) {
+  const rows = tks.map((t, i) => [t, `=IFERROR(GOOGLEFINANCE(A${i + 1}),"")`, /^CURRENCY:/.test(t) ? '' : `=IFERROR(GOOGLEFINANCE(A${i + 1},"currency"),"")`]), rng = `Prezzi!A1:C${rows.length}`, base = 'https://sheets.googleapis.com/v4/spreadsheets/';
+  const write = async id => { await Goo.api(`${base}${encodeURIComponent(id)}/values/${encodeURIComponent('Prezzi!A1:C500')}:clear`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); await Goo.api(`${base}${encodeURIComponent(id)}/values/${encodeURIComponent(rng)}?valueInputOption=USER_ENTERED`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values: rows }) }); return id; };
+  let id; try { id = await write(await pxSheet()); } catch (e) { if (e.code !== 'g-404' && e.code !== 'g-400') throw e; id = await write(await pxSheet(true)); }
+  let v = [];
+  for (let k = 0; k < 6; k++) {
+    await new Promise(r => setTimeout(r, k ? 2500 : 2000));
+    v = (await Goo.api(`${base}${encodeURIComponent(id)}/values/${encodeURIComponent(rng)}?valueRenderOption=UNFORMATTED_VALUE`)).values || [];
+    if (rows.every((_, i) => typeof (v[i] || [])[1] === 'number')) break;
+    if (k >= 2 && !v.some(r => /loading/i.test(String(r[1])))) break;
+  }
+  const o = {}; rows.forEach((r, i) => { const x = v[i] || []; if (typeof x[1] === 'number' && x[1] > 0) o[r[0]] = { p: x[1], cur: String(x[2] || '') }; }); return o;
+}
+async function pxFetch() {
+  if (PXF.busy) return;
+  const jobs = posHs().filter(h => !h.archived).map(h => ({ id: h.id, sp: pxSpec(h) })), tks = [...new Set(jobs.filter(j => j.sp).flatMap(j => [j.sp.tk, j.sp.alt, j.sp.rev].filter(Boolean)))];
+  if (!tks.length) return toast('Scrivi prima la sigla di almeno una posizione');
+  PXF.busy = true;
+  try {
+    await Goo.need(); render();
+    const q = await pxQuotes([...tks, ...PX_FX.map(c => 'CURRENCY:EUR' + c)]), lines = []; let ok = 0; PXF.busy = false;
+    if (Store.closed) return;
+    const toEur = (p, c) => { let d = 1; if (c === 'GBX' || c === 'GBP.' || c === 'GBPENCE') { c = 'GBP'; d = 100; } if (c === 'EUR') return p / d; const f = q['CURRENCY:EUR' + c]; return f ? p / d / f.p : NaN; };
+    for (const j of jobs) {
+      const h = H().find(x => x.id === j.id); if (!h) continue; const no = w => lines.push([h, null, w]);
+      if (!j.sp) { no(/^[A-Z]{2}[A-Z0-9]{9}\d$/.test(h.isin || '') ? 'Google non riconosce gli ISIN: scrivi la sigla e la borsa' : 'sigla da scrivere'); continue; }
+      let r = q[j.sp.tk] || q[j.sp.rev], c = j.sp.cur || (r && r.cur) || ''; if (!r && j.sp.alt && q[j.sp.alt]) { r = q[j.sp.alt]; c = 'USD'; } const m = /^CURRENCY:[A-Z0-9]+(EUR|USD)$/.exec(j.sp.tk); if (m && r && !j.sp.cur) c = m[1];
+      if (!r) { no('non trovata su Google Finance'); continue; } if (!c) { no('valuta non indicata da Google: aggiungila alla sigla, es. ' + j.sp.tk + '@EUR'); continue; }
+      const p = toEur(r.p, c.toUpperCase()); if (!(p > 0)) { no('cambio non disponibile per ' + c); continue; }
+      const last = hVal(h, lastSnap()).v, impl = p * (h.qty || 0), odd = h.qty > 0 && last > 100 && (impl > last * 2.5 || impl < last / 2.5);
+      if (odd && !settings().pxForce) { no('prezzo molto diverso da quello registrato (' + eur(p) + '): controlla la sigla, non applicato'); continue; }
+      h.price = p >= 1 ? round2(p) : Math.round(p * 1e6) / 1e6; h.priceDate = todayStr(); pxSync(h); ok++; lines.push([h, h.price, odd ? 'molto diverso dal valore registrato: controlla' : '']);
+    }
+    commitPat(); const wq = lines.filter(l => l[1] && l[0].qty > 0).length;
+    openModal(mhead('Prezzi aggiornati') + `<p class="note" style="margin:0 0 8px">${ok} prezzi trovati su ${jobs.length}. ${wq} posizioni hanno una quantità e quindi aggiornano il patrimonio${ok > wq ? ': per le altre inserisci la quantità' : ''}. Le quotazioni possono avere un ritardo.</p><div class="list">` + lines.map(([h, p, w]) => `<div class="row" style="padding:6px 2px"><div class="main1"><div class="t1">${esc(h.name)}</div><div class="t2" style="white-space:normal">${esc(h.platform || '')}${w ? (h.platform ? ' · ' : '') + esc(w) : ''}</div></div><span class="amt ${p ? '' : 'muted'}">${p ? eur(p) : '–'}</span></div>`).join('') + `</div>` + mfoot('', '<button class="btn primary" data-act="close">Ok</button>'));
+    if (ok) toastOk('Prezzi salvati');
+  } catch (e) { toast('Prezzi non aggiornati: ' + fbMsg(e)); }
+  PXF.busy = false; render();
 }
 
 /* =====================================================================
@@ -1164,6 +1248,7 @@ const WHOLE = new Set(['items', 'exp', 'pay', 'recv']); /* voci che si confronta
 function merge3(b, m, t, pref, out, path = []) {
   if (eq(m, t) || eq(b, m)) return t;
   if (eq(b, t)) return m;
+  if (path.length === 2 && path[0] === 'settings' && ['ks', 'kr', 'keyCheck', 'pxSheet'].includes(path[1])) return t || m; /* campi tecnici: mai un conflitto da mostrare */
   const clash = () => { out.push({ path, m, t }); return pref === 'mine' ? m : t; };
   if (isObj(m) && isObj(t) && !(path.length > 1 && WHOLE.has(path[path.length - 2]))) {
     const B = isObj(b) ? b : {}, r = {};
@@ -1239,7 +1324,7 @@ const Store = {
         for (const p of Object.keys(this.ver)) if (this.ver[p] && !this.ids[p.split('/')[0]].includes(p.split('/')[1])) this.gone(p);
         S.stale = false;
         if (S.meta) normalize(); else if (!this.bad.has('fin/meta')) S.needsSeed = true;
-        S.ready = true;
+        S.ready = true; Gate.markKey();
       }
       if (this.pend.size && !this.running) this.flush();
     }
@@ -1382,7 +1467,7 @@ function openConf() {
 
 function normalize() {
   const m = S.meta; m.accounts ||= []; m.categories ||= []; m.tags ||= []; m.budgets ||= {}; m.goals ||= []; m.recv ||= []; m.settings ||= {};
-  const s = m.settings; s.mode ||= 'system'; s.style ||= 'default'; s.emergencyMonths ||= 6;
+  const s = m.settings; s.mode ||= 'system'; if (!s.style || (s.style === 'default' && !s.styleSet)) s.style = 'mono'; s.emergencyMonths ||= 6;
   s.pac ||= {}; s.targets ||= {}; if (/^\d{4}-(0[1-9]|1[0-2])$/.test(s.firstMonth || '')) FIRST_LIVE = s.firstMonth; else FIRST_LIVE = '2026-01';
   S.pat ||= { holdings: [], history: {} }; S.pat.holdings ||= []; S.pat.history ||= {};
   S.pat.holdings.forEach(h => { h.values ||= {}; h.contrib ||= {}; h.link ||= []; if (h.name === 'Crediti' && h.cat === 'Liquidità' && h.credit === undefined) h.credit = true; });
@@ -1423,7 +1508,7 @@ function deleteTx(id) {
 /* ---------- theme ---------- */
 function applyTheme() {
   const s = S.meta?.settings || {};
-  const style = s.style || 'default', mode = s.mode || 'system';
+  const style = s.style || 'mono', mode = s.mode || 'system';
   const ct = style.startsWith('c:') && (s.themes || []).find(t => 'c:' + t.id === style);
   root.setAttribute('data-style', ct ? 'default' : (style.startsWith('c:') ? 'default' : style)); setThemeColors(ct ? ct.c : null);
   if (mode === 'system') root.removeAttribute('data-theme');
@@ -1431,7 +1516,7 @@ function applyTheme() {
 }
 
 /* ---------- backup: esportazione, controllo e importazione ---------- */
-function exportObj() { return { app: 'finanze360', version: 1, exportedAt: new Date().toISOString(), meta: S.meta, patrimoni: S.pat, groups: S.grp, tx: allTx().slice().sort((a, b) => a.d.localeCompare(b.d)) }; }
+function exportObj() { return { app: 'finanze360', version: 1, exportedAt: new Date().toISOString(), meta: { ...S.meta, settings: { ...S.meta.settings, ks: undefined, kr: undefined, keyCheck: undefined, pxSheet: undefined } }, patrimoni: S.pat, groups: S.grp, tx: allTx().slice().sort((a, b) => a.d.localeCompare(b.d)) }; }
 function groupTx(list) { const o = {}; for (const r of list) (o[r.d.slice(0, 7)] ||= []).push(r); return o; }
 function saveFile(filename, data, type) {
   try {
@@ -1443,21 +1528,26 @@ function saveFile(filename, data, type) {
 let EXP = null;
 function askExport(kind, fn) {
   EXP = fn; const back = MS_STATE; MS_STATE = { kind: 'exp', back };
-  openModal(mhead('Il file non è cifrato') + `<p class="fg2">Il file ${kind} contiene i tuoi dati <b>in chiaro</b>: chiunque lo apra può leggerli. Conservalo in un posto sicuro, non mandarlo per email o in chat e cancella le copie che non servono.</p>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn primary" data-act="exp-go">Scarica</button>'));
+  openModal(mhead('Il file non è cifrato') + `<p class="fg2">Il file ${kind} contiene i tuoi dati <b>in chiaro</b>: chiunque lo apra può leggerli. Conservalo in un posto sicuro, non mandarlo per email o in chat e cancella le copie che non servono.</p>` + mfoot('<button class="btn" data-act="close">Annulla</button>', (fn === exportJson && !Store.closed ? '<button class="btn" data-act="backup-drive">Salva nel mio Google Drive</button>' : '') + '<button class="btn primary" data-act="exp-go">Scarica</button>'));
+}
+const markBackup = () => { if (!Store.closed && S.meta) { settings().lastBackup = todayStr(); delete settings().backupSnooze; commitMeta(); } };
+async function backupDrive() {
+  try { await Goo.need(); toast('Salvo il backup nel tuo Google Drive…'); await Goo.create({ name: 'Finanze 360 - backup ' + todayStr() + '.json', mimeType: 'application/json', appProperties: { f360: 'backup' } }, JSON.stringify(exportObj()), 'application/json'); closeModal(); markBackup(); toast('Backup salvato nel tuo Google Drive'); }
+  catch (e) { toast('Backup non salvato: ' + fbMsg(e)); }
 }
 function exportJson() {
   if (!saveFile('finanze360-backup-' + todayStr() + '.json', JSON.stringify(exportObj()), 'application/json')) return;
-  if (!Store.closed && S.meta) { settings().lastBackup = todayStr(); delete settings().backupSnooze; commitMeta(); }
+  markBackup();
 }
 /* promemoria mensile */
 function backupBanner() {
-  const s = settings(), t = todayStr(), last = s.lastBackup || s.backupFrom || ''; if (!last || !allTx().length && !H().length) return '';
+  const s = settings(), t = todayStr(), last = s.lastBackup || s.backupFrom || ''; if (!last || !allTx().length && !H().some(h => !h.auto)) return '';
   if (dayAdd(last, 30) > t || (s.backupSnooze && s.backupSnooze > t)) return '';
-  return `<div class="banner">${ic('bell')}<span style="flex:1 1 240px"><b>È ora del backup mensile.</b> ${s.lastBackup ? 'L’ultimo è del ' + fmtDate(s.lastBackup) + '.' : 'Non ne hai ancora fatto uno.'} Se perdi passphrase e codice, un backup è l’unico modo per riavere i dati.</span><button class="btn sm primary" data-act="export-json">Esporta ora</button><button class="btn sm" data-act="backup-later">Tra una settimana</button></div>`;
+  return `<div class="banner">${ic('bell')}<span style="flex:1 1 240px"><b>È ora del backup mensile.</b> ${s.lastBackup ? 'L’ultimo è del ' + fmtDate(s.lastBackup) + '.' : 'Non ne hai ancora fatto uno.'} È la tua sicurezza in più se un giorno non riuscissi ad accedere.</span><button class="btn sm primary" data-act="export-json">Esporta ora</button><button class="btn sm" data-act="backup-later">Tra una settimana</button></div>`;
 }
 
 const RE_D = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/, RE_M = /^\d{4}-(0[1-9]|1[0-2])$/, RE_COL = /^(#[0-9a-f]{3,8}|var\(--[\w-]+\)|(rgb|hsl)a?\([\d., %]+\)|[a-z]{3,20})$/i;
-const NUMK = new Set(['m', 'open', 'amt', 'target', 'start', 'months', 'baseCost', 'baseValue', 'qty', 'price', 'of', 'platfond', 'closeDay', 'payDay', 'stampMin', 'stamp', 'monthly', 'ret', 'spread', 'birth', 'pct', 'order', 'emergencyMonths']);
+const NUMK = new Set(['m', 'open', 'amt', 'target', 'start', 'months', 'baseCost', 'baseValue', 'qty', 'price', 'of', 'platfond', 'closeDay', 'payDay', 'stampMin', 'stamp', 'monthly', 'ret', 'spread', 'birth', 'pct', 'order', 'coef', 'sost', 'inps', 'iva', 'rit', 'irpef', 'cost', 'emergencyMonths']);
 const MAPK = new Set(['values', 'contrib', 'targets', 'budgets', 'sectors', 'countries', 'sp', 'raw']), MONK = new Set(['values', 'contrib']), DATEK = new Set(['d', 'due', 'deadline', 'priceDate', 'lastBackup', 'backupFrom', 'backupSnooze']);
 /* copia i valori controllandone il tipo: i testi restano testi (l'interfaccia li mostra sempre con esc) */
 function cleanVal(x, key, depth = 0) {
@@ -1486,9 +1576,11 @@ function readBackup(text) {
   /* ogni voce deve avere un id unico: se manca lo ricavo dal contenuto, così ripetere l'importazione non crea doppioni */
   const uniq = list => { const seen = new Map(), out = []; for (const x of list) { let id = typeof x.id === 'string' && x.id ? x.id : typeof x.id === 'number' ? String(x.id) : ''; if (!id) { const h = hashId(JSON.stringify(x)); let n = 0; id = h; while (seen.has(id)) id = h + '-' + ++n; } else if (seen.has(id)) { const h = JSON.stringify({ ...x, id }); if (seen.get(id).includes(h)) continue; let n = 1; seen.get(id).push(h); const b = id; while (seen.has(id)) id = b + '-' + ++n; } const y = { ...x, id }; seen.set(id, [JSON.stringify(y)]); out.push(y); } return out; };
   const m0 = cleanVal(o.meta, 'meta'), s = isObj(m0.settings) ? m0.settings : {};
-  delete s.sheetId; delete s.sheetLast; delete s.pxForce; delete s.premiSeed;
+  delete s.sheetId; delete s.sheetLast; delete s.premiSeed; delete s.keyCheck; delete s.ks; delete s.kr; delete s.pxSheet;
   if (Array.isArray(s.themes)) s.themes = uniq(objs(s.themes)).filter(t => Array.isArray(t.c) && t.c.length === 3 && t.c.every(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))).map(t => ({ ...t, name: str(t.name) || 'Tema' })); else delete s.themes;
   if (isObj(s.catColors)) for (const k of Object.keys(s.catColors)) { if (typeof s.catColors[k] !== 'string' || !RE_COL.test(s.catColors[k])) delete s.catColors[k]; } else delete s.catColors;
+  if (isObj(s.assetColors)) for (const k of Object.keys(s.assetColors)) { if (!/^#[0-9a-f]{6}$/i.test(s.assetColors[k])) delete s.assetColors[k]; } else delete s.assetColors;
+  if (!['comm', 'inv'].includes(s.recvMode)) delete s.recvMode; if (!isObj(s.tax) || !TAX_REG[s.tax.reg]) delete s.tax;
   if (typeof s.style !== 'string' || !/^[\w:.-]{1,80}$/.test(s.style)) delete s.style; if (!['system', 'light', 'dark'].includes(s.mode)) delete s.mode;
   if (Array.isArray(s.cards)) s.cards = uniq(objs(s.cards)); else delete s.cards; if (!isObj(s.card)) delete s.card;
   if (isObj(s.pac)) { if (Array.isArray(s.pac.hz)) s.pac.hz = objs(s.pac.hz).map(h => ({ t: h.t === 'year' ? 'year' : 'age', v: num(h.v) })).filter(h => h.v > 0); else delete s.pac.hz; if (isObj(s.pac.goal)) { const g = s.pac.goal; s.pac.goal = { ...g, t: g.t === 'year' ? 'year' : 'age', v: num(g.v) }; if (!(s.pac.goal.v > 0)) delete s.pac.goal.v; } else delete s.pac.goal; } else delete s.pac;
@@ -1499,7 +1591,7 @@ function readBackup(text) {
     accounts: uniq(objs(m0.accounts)).map(a => ({ ...a, name: str(a.name) || 'Conto', kind: KINDS[a.kind] ? a.kind : 'alt' })),
     categories: uniq(objs(m0.categories)).map(c => ({ ...c, name: str(c.name) || 'Categoria', type: c.type === 'i' ? 'i' : 'e', group: str(c.group) || (c.type === 'i' ? 'Entrate' : 'Altro'), color: c.color || '#888888' })),
     goals: uniq(objs(m0.goals)).map(g => ({ ...g, name: str(g.name) || 'Salvadanaio', contribs: uniq(objs(g.contribs)).filter(c => c.d && c.amt !== undefined) })),
-    recv: uniq(objs(m0.recv)).filter(r => r.d).map(r => ({ ...r, ds: str(r.ds), lines: uniq(objs(r.lines)).map(l => ({ ...l, side: l.side === 'c' ? 'c' : 'f', amt: l.amt || 0, paid: objs(l.paid).filter(p => p.d && p.m !== undefined) })) }))
+    recv: uniq(objs(m0.recv)).filter(r => r.d).map(r => ({ ...r, ds: str(r.ds), client: str(r.client), supplier: str(r.supplier), lines: uniq(objs(r.lines)).map(l => ({ ...l, side: r.kind === 'inv' ? 'i' : l.side === 'c' ? 'c' : 'f', amt: l.amt || 0, paid: objs(l.paid).filter(p => p.d && p.m !== undefined) })) }))
   };
   const p0 = cleanVal(isObj(o.patrimoni) ? o.patrimoni : isObj(o.pat) ? o.pat : {}, ''), history = {};
   for (const [k, h] of Object.entries(isObj(p0.history) ? p0.history : {})) if (RE_M.test(k) && isObj(h)) { history[k] = {}; for (const [c, v] of Object.entries(h)) { const n = num(v); if (isFinite(n)) history[k][c] = n; } }
@@ -1524,10 +1616,10 @@ function readBackup(text) {
   if (!pac.birth) miss.push('anno di nascita (Patrimonio › Proiezione PAC)'); if (!(pac.monthly > 0)) miss.push('versamento e rendimento del PAC'); if (!(pac.goal && pac.goal.amt)) miss.push('obiettivo di patrimonio del PAC');
   if (!(pac.hz && pac.hz.length)) miss.push('orizzonti del PAC');
   if (!s.targets || !sum(Object.values(s.targets))) miss.push('allocazione obiettivo (Patrimonio › Riepilogo)'); if (!Object.keys(meta.budgets).length) miss.push('budget mensili'); if (!(s.cards && s.cards.length) && !s.card) miss.push('carta di credito (Conti)');
-  const noTk = pat.holdings.filter(h => h.cat !== 'Liquidità' && !h.archived && !h.isin).length; if (noTk) miss.push('ISIN o sigla di ' + noTk + ' posizioni (Patrimonio › Prezzi, facoltativo)');
+  const noTk = pat.holdings.filter(h => h.cat !== 'Liquidità' && !h.archived && !h.isin).length; if (noTk) miss.push('sigla di ' + noTk + ' posizioni (Patrimonio › Prezzi, facoltativo)');
   return { meta, pat, grp, tx, warn, miss, at: str(o.exportedAt).slice(0, 10) };
 }
-const appEmpty = () => !S.meta || (!allTx().length && !H().length && !S.meta.goals.length && !S.meta.recv.length && !S.grp.groups.length);
+const appEmpty = () => !S.meta || (!allTx().length && !H().some(h => !h.auto) && !S.meta.goals.length && !S.meta.recv.length && !S.grp.groups.length);
 let IMP = null;
 async function importFile(file) {
   if (!file) return;
@@ -1560,7 +1652,7 @@ async function importGo() {
     S.tx = groupTx(addMissing(allTx(), clone(d.tx)));
   }
   if (rep) { const c = S.meta.settings; c.backupFrom = todayStr(); delete c.backupSnooze; if (RE_D.test(d.at)) c.lastBackup = d.at; else delete c.lastBackup; }
-  touch(); S.needsSeed = false; S.ready = true; normalize();
+  touch(); S.needsSeed = false; S.ready = true; normalize(); Gate.stamp();
   commitMeta(); commitPat(); commitGrp(); commitTx(...new Set([...old, ...Object.keys(S.tx)]));
   $$('#modal button').forEach(b => b.disabled = true); const tot = Store.pend.size, t = setInterval(() => Gate.msg(`Cifro e salvo… ${tot - Store.pend.size} di ${tot}`, false), 200); IMP = null;
   try { await Store.saved(); clearInterval(t); closeModal(); toast('Importazione completata e salvata: ' + allTx().length + ' movimenti'); }
@@ -1568,8 +1660,9 @@ async function importGo() {
   render();
 }
 /* primo avvio senza backup: conti e categorie generiche, tutte modificabili */
-function startEmpty() {
-  const d = EMPTY_SEED(); S.meta = d.meta; S.pat = d.patrimoni; S.grp = { groups: [] }; S.tx = {}; touch(); S.needsSeed = false; S.ready = true; normalize();
+function startEmpty() { const d = EMPTY_SEED(); d.patrimoni.holdings = [liqHold(d.meta.accounts.map(a => a.id))]; seedApply(d); toastOk('Conti e categorie pronti: modificali quando vuoi'); }
+function seedApply(d) {
+  S.meta = d.meta; S.pat = d.patrimoni; S.grp = { groups: [] }; S.tx = {}; touch(); S.needsSeed = false; S.ready = true; normalize(); Gate.stamp();
   commitMeta(); commitPat(); commitGrp(); render();
 }
 function dataRegister() {
@@ -1758,19 +1851,24 @@ const BRAND = {
   'altro': '#9AA0A6',
   'beni di consumo discrezionali': '#E0762F', 'beni di prima necessità': '#7DA83A', 'comunicazione': '#D94A8C', 'energia': '#8A5A3C', 'finanza': '#2F62B5', 'immobiliare': '#B5A04A', 'industria': '#64748B', 'materiali': '#12A594', 'salute': '#E24B4B', 'tecnologia': '#7C5CF0', 'utilities': '#2BA8F0', 'criptovalute': '#F7A21B', 'beni da collezione': '#A0522D',
   'stati uniti': '#2F62B5', 'cina': '#D93636', 'giappone': '#E86A92', 'regno unito': '#1E3A8A', 'germania': '#B08D2A', 'francia': '#4C8DF0', 'india': '#F28C28', 'canada': '#B3261E', 'svizzera': '#C2185B', 'paesi bassi': '#E8A33D', 'taiwan': '#12A594', 'corea del sud': '#7C5CF0', 'australia': '#2E9D5B', 'brasile': '#7DA83A', 'arabia saudita': '#0E7C5A', 'sudafrica': '#8A5A3C', 'globale (crypto)': '#F7A21B',
-  'altri paesi': '#9AA0A6', 'non classificato': '#9AA0A6', 'n/d': '#9AA0A6'
+  'altri paesi': '#9AA0A6', 'da completare': '#9AA0A6', 'senza paese': '#B9AFA2'
 };
+/* colori riconoscibili delle criptovalute più diffuse; l'ordine è quello usato nelle liste */
+const COINS = { btc: '#F7931A', eth: '#627EEA', usdt: '#26A17B', xrp: '#7A8CA3', bnb: '#EFC220', sol: '#14C98B', usdc: '#2775CA', trx: '#E5342B', doge: '#C2A633', ada: '#2F5FD0', bch: '#0AC18E', link: '#3A62E0', xlm: '#14B6E7', xmr: '#FF6600', ltc: '#8E9BB0', hbar: '#8C8F99', sui: '#4DA2FF', avax: '#E84142', ton: '#0098EA', shib: '#F0721F', dot: '#E6007A', uni: '#FF4FA3', aave: '#B6509E', near: '#00C08B', etc: '#3AB83A', pepe: '#4C9540', apt: '#06B6A4', icp: '#29ABE2', arb: '#28A0F0', pol: '#8247E5', matic: '#8247E5', atom: '#6F7BC8', algo: '#5E6A71', vet: '#15BDFF', fil: '#0090FF', op: '#FF4040', inj: '#00A3FF', fet: '#7A5CFF', rndr: '#D1361F', grt: '#6F4CD2', imx: '#17B5CB', sand: '#04ADEF', mana: '#FF2D55', axs: '#2BA8F0', gala: '#9AA7B8', theta: '#2AB8E6', cro: '#1F4FA8', egld: '#23C9B8', mkr: '#1AAB9B', crv: '#D64545' };
+const COIN_ORDER = Object.keys(COINS);
+const hslHex = (h, sa, l) => { const f = n => { const k = (n + h / 30) % 12, a = sa * Math.min(l, 1 - l); return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
 const FALLBACK = ['#2F62B5', '#12A594', '#C2185B', '#6D8F2A', '#A0522D', '#00838F', '#E0762F', '#AFB42B', '#2E9D5B', '#B5A04A', '#D84315', '#3F6F9F', '#8E24AA', '#7A8B99'];
 const lcn = n => String(n || '').trim().toLowerCase();
 /* colore stabile: noto -> colore di riferimento; altrimenti il primo libero in base all'ordine in cui compare nel patrimonio (mai due uguali) */
 function stdColor(name) {
-  const k = lcn(name); if (BRAND[k]) return BRAND[k];
+  const k = lcn(name), own = S.meta && settings().assetColors && settings().assetColors[k]; if (own) return own; if (BRAND[k]) return BRAND[k]; if (COINS[k]) return COINS[k];
   const names = [];
-  try { for (const h of H()) { if (h.cat === 'Liquidità') continue; for (const n of [h.name, h.platform]) { const q = lcn(n); if (q && !BRAND[q] && !names.includes(q)) names.push(q); } } } catch (e) { }
+  try { for (const h of H()) { if (h.cat === 'Liquidità') continue; for (const n of [h.name, h.platform]) { const q = lcn(n); if (q && !BRAND[q] && !COINS[q] && !names.includes(q)) names.push(q); } } } catch (e) { }
   let i = names.indexOf(k); if (i < 0) { let hh = 0; for (let j = 0; j < k.length; j++) hh = (hh * 31 + k.charCodeAt(j)) >>> 0; i = hh; }
-  return FALLBACK[i % FALLBACK.length];
+  /* finiti i colori pronti, tinte sempre diverse */
+  return i < FALLBACK.length ? FALLBACK[i] : hslHex((i * 137.508) % 360, 0.52, 0.5 + (i % 3) * 0.07);
 }
-/* ordine standard: categorie come CATS; strumenti = categoria, poi ordine di inserimento; piattaforme: ordine in cui compaiono; settori/paesi: alfabetico, "Altri/Non classificato" in coda */
+/* ordine standard: categorie come CATS; strumenti = categoria, poi ordine di inserimento; crypto: le più diffuse prima; piattaforme: ordine in cui compaiono; settori/paesi: alfabetico, "Altri/Da completare" in coda */
 function stdRank(ns) {
   const hs = (() => { try { return H(); } catch (e) { return []; } })();
   const seen = []; const catOfName = {};
@@ -1778,11 +1876,11 @@ function stdRank(ns) {
   return it => {
     const k = lcn(it.label || it.id);
     if (ns === 'plat') { return k === 'altro' ? 9e6 : 1000 + (hs.findIndex(h => lcn(h.platform) === k) + 1); }
-    if (ns === 'inst') { const c = catOfName[k], ci = Math.max(0, CATS.indexOf(c)); return ci * 1e5 + 1000 + seen.indexOf(k); }
+    if (ns === 'inst') { const c = catOfName[k], ci = Math.max(0, CATS.indexOf(c)); const co = c === 'Crypto' ? COIN_ORDER.indexOf(k) : -1; return ci * 1e5 + (co >= 0 ? co : 1000 + seen.indexOf(k)); }
     return 0;
   };
 }
-const TAILS = ['altri paesi', 'non classificato', 'n/d', 'altro'];
+const TAILS = ['altri paesi', 'senza paese', 'da completare', 'altro'];
 function donutItems(items, otherLabel = 'Altre', o = {}) {
   let arr = items.filter(i => i.v > 0.004);
   if (o.fixed) {
@@ -1798,6 +1896,7 @@ function donutItems(items, otherLabel = 'Altre', o = {}) {
   const slices = top.slice();
   if (rest.length) { const v = sum(rest, i => i.v); slices.push({ label: otherLabel + ` (${rest.length})`, v, color: 'var(--muted)', pc: tot ? v / tot : 0, other: true }); }
   const rows = arr.map(i => ({ ...i, color: col(i), pc: tot ? i.v / tot : 0 }));
+  if (isMono()) { const own = x => (o && (o.ns === 'inst' || o.ns === 'plat') && settings().assetColors || {})[lcn(x.label)]; slices.forEach((x, i) => { x.color = own(x) || monoC(i, slices.length); }); rows.forEach((x, i) => { x.color = own(x) || monoC(Math.min(i, slices.length - 1), slices.length); }); }
   return { tot, slices, rows };
 }
 function donutHolder(slices, o = {}) {
@@ -1838,7 +1937,7 @@ function compList(rows, o = {}) {
   const fmt = o.fmt || eur;
   return `<div class="clist">` + rows.map(r => {
     const open = o.open && o.open(r), exp = o.expand ? `<button class="chev ${open ? 'on' : ''}" data-act="${o.expand}" data-id="${esc(r.id ?? r.label)}" aria-expanded="${!!open}" aria-label="Dettagli di ${esc(r.label)}">${ic('right')}</button>` : '';
-    return `<div class="cblock"><div class="crow"><i class="dot" style="background:${esc(r.color)}"></i><span class="nm">${esc(r.label)}${r.note ? `<small class="nsub">${esc(r.note)}</small>` : ''}</span><span class="pc">${r.pc >= 0.995 ? '100' : r.pc * 100 < 1 ? '<1' : Math.round(r.pc * 100)}%</span><span class="num">${fmt(r.v)}</span>${exp}</div>${open ? `<div class="cdet">${o.detail(r)}</div>` : ''}</div>`;
+    return `<div class="cblock"><div class="crow">${o.pick ? `<label class="dot dotp" style="background:${esc(r.color)}" title="Cambia colore"><input type="color" data-act-change="asset-color" data-name="${esc(r.label)}" value="${esc(isMono() ? stdColor(r.label) : r.color)}" aria-label="Colore di ${esc(r.label)}"></label>` : `<i class="dot" style="background:${esc(r.color)}"></i>`}<span class="nm">${esc(r.label)}${r.note ? `<small class="nsub">${esc(r.note)}</small>` : ''}</span><span class="pc">${r.pc >= 0.995 ? '100' : r.pc * 100 < 1 ? '<1' : Math.round(r.pc * 100)}%</span><span class="num">${fmt(r.v)}</span>${exp}</div>${open ? `<div class="cdet">${o.detail(r)}</div>` : ''}</div>`;
   }).join('') + `</div>`;
 }
 
@@ -1912,13 +2011,13 @@ function skeleton() {
     (S.slow || S.loadErr ? `<p class="note${S.loadErr ? ' bad' : ''}">${S.loadErr ? 'Impossibile leggere i dati: ' + esc(fbMsg(S.loadErr)) + '.' : 'Il caricamento sta richiedendo più del previsto: i dati compariranno appena il cloud risponde.'}</p><button class="btn" data-act="reload-page">Riprova</button>` : '');
 }
 function onboarding() {
+  if (WZ) return wzView();
   return `<div class="hero"><h2>Benvenuto in Finanze 360</h2>
-  <p>Parti da zero con conti e categorie generiche, che poi modifichi come vuoi, oppure importa un backup .json esportato dall’app.</p>
+  <p>Ti guido passo per passo: conti, categorie, budget e obiettivi. Servono pochi minuti e puoi saltare quello che non ti interessa.</p>
   <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-    <button class="btn primary" data-act="start-empty">Parti da zero</button>
-    <label class="btn" for="impfile">${ic('up')}Importa dati</label>
+    <button class="btn primary" data-act="wz-start">Inizia la configurazione guidata</button>
   </div>
-  <input type="file" id="impfile" accept=".json,application/json" class="sr" data-act-change="import-file"><p class="note" style="margin-top:20px">${esc(Store.email)} · <button class="glink" data-act="logout">Esci</button></p></div>`;
+  <input type="file" id="impfile" accept=".json,application/json" class="sr" data-act-change="import-file"><p class="note" style="margin:26px 0 10px">Oppure</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><label class="btn" for="impfile">${ic('up')}Importa un backup</label><button class="btn" data-act="start-empty">Salta, uso conti e categorie standard</button></div><p class="note" style="margin-top:20px">${esc(Store.email)} · <button class="glink" data-act="logout">Esci</button></p></div>`;
 }
 function renderShell() {
   const v = UI.view, ready = S.ready && !S.needsSeed && !!S.meta, al = ready ? cardAlerts().length : 0;
@@ -1941,7 +2040,7 @@ function renderShell() {
 function openMore() {
   const al = cardAlerts().length, md = settings().mode || 'system';
   const tile = (k, l, i, d, b) => `<button class="tile" data-act="nav-close" data-v="${k}">${ic(i)}<b>${l}</b><span class="note">${d}</span>${b ? `<span class="badge">${b}</span>` : ''}</button>`;
-  openModal(mhead('Altro') + `<div class="tiles">${tile('budget', 'Budget', 'target', 'Limiti di spesa')}${tile('goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio')}${tile('groups', 'Gruppi', 'users', 'Spese condivise, stile Splid')}${tile('stats', 'Medie', 'bars', 'Entrate e uscite medie')}${tile('recv', 'Da incassare', 'inbox', 'Commissioni in arrivo')}${tile('accounts', 'Conti', 'wallet', al ? 'Promemoria carta' : 'Saldi e carta', al)}${tile('settings', 'Impostazioni', 'sliders', 'Tema, categorie, backup')}</div>` +
+  openModal(mhead('Altro') + `<div class="tiles">${tile('budget', 'Budget', 'target', 'Limiti di spesa')}${tile('goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio')}${tile('groups', 'Gruppi', 'users', 'Spese condivise, stile Splid')}${tile('stats', 'Medie', 'bars', 'Entrate e uscite medie')}${tile('recv', 'Da incassare', 'inbox', 'Fatture e commissioni')}${tile('accounts', 'Conti', 'wallet', al ? 'Promemoria carta' : 'Saldi e carta', al)}${tile('settings', 'Impostazioni', 'sliders', 'Tema, categorie, backup')}</div>` +
     `<div class="lab" style="margin:16px 0 6px">Aspetto</div><div class="seg full">${[['system', 'Sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, l]) => `<button data-act="set-mode" data-v="${k}" aria-pressed="${md === k}">${l}</button>`).join('')}</div>` +
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><span class="note">Dati cifrati e sincronizzati.</span><button class="btn sm" data-act="logout">Esci</button></div>`);
 }
@@ -2040,11 +2139,11 @@ function budgetStatus(spent, budget) {
 
 function compBlock(items, o = {}) {
   const d = donutItems(items, o.other, o); if (!d.tot) return '<div class="empty">Nessun dato</div>';
-  return `<div class="dgrid ${o.side ? 'dside' : ''}">${donutHolder(d.slices, { center: o.center, sub: o.sub, fmt: o.fmt, h: o.h })}${compList(d.rows, { fmt: o.fmt, expand: o.expand, open: o.open, detail: o.detail })}</div>`;
+  return `<div class="dgrid ${o.side ? 'dside' : ''}">${donutHolder(d.slices, { center: o.center, sub: o.sub, fmt: o.fmt, h: o.h })}${compList(d.rows, { fmt: o.fmt, expand: o.expand, open: o.open, detail: o.detail, pick: o.ns === 'inst' || o.ns === 'plat' })}</div>`;
 }
 function recvCard() {
   const T = rcTotals(); if (!T.n) return '';
-  return `<div class="card"><div class="ch"><h3>Da incassare</h3><button class="btn sm" data-act="nav" data-v="recv">Apri</button></div><div class="num" style="font-size:24px;font-weight:600">${eur(T.open)}</div><div class="note">${T.n} commissioni in attesa${T.late > 0 ? ` · <span class="bad">${eur(T.late)} in ritardo</span>` : ''}</div></div>`;
+  return `<div class="card"><div class="ch"><h3>Da incassare</h3><button class="btn sm" data-act="nav" data-v="recv">Apri</button></div><div class="num" style="font-size:24px;font-weight:600">${eur(T.open)}</div><div class="note">${T.n} ${T.n === 1 ? 'incasso' : 'incassi'} in attesa${T.late > 0 ? ` · <span class="bad">${eur(T.late)} in ritardo</span>` : ''}</div></div>`;
 }
 function stackBar(items, otherLabel) {
   const d = donutItems(items, otherLabel || 'Altre');
@@ -2395,7 +2494,7 @@ function wealthAnalysis() {
   const scopeSeg = `<div class="seg" role="group" aria-label="Ambito"><button data-act="wscope" data-v="etf" aria-pressed="${sc === 'etf'}">Solo Stock-ETF</button><button data-act="wscope" data-v="inv" aria-pressed="${sc === 'inv'}">Tutti gli investimenti</button></div>`;
   const srcs = H().filter(h => h.geoSrc && hVal(h, M).v > 0.005);
   const cov = Math.min(sec.cover, geo.cover);
-  const geoNote = `<p class="note" style="margin:0 0 12px">Settori e paesi sono la trasparenza degli ETF (look-through): ogni ETF è spezzato nelle sue quote. ${srcs.length ? 'Le quote sono indicative e non si aggiornano da sole: correggile aprendo la voce da “Aggiorna il mese”.' : ''} ${cov < 0.995 ? `Classificato il ${pct(cov, 0)} dell'importo: il resto compare come “Non classificato”.` : ''}</p>`;
+  const geoNote = `<p class="note" style="margin:0 0 12px">Settori e paesi sono la trasparenza degli ETF (look-through): ogni ETF è spezzato nelle sue quote. ${srcs.length ? 'Le quote sono indicative e non si aggiornano da sole: correggile aprendo la voce da “Aggiorna il mese”.' : ''} ${cov < 0.995 ? `Classificato il ${pct(cov, 0)} dell'importo. “Da completare” sono le voci in cui non hai ancora scritto settori o paesi: aprile da “Aggiorna il mese”.` : ''}${geo.items.some(i => i.id === 'Senza paese') ? ' “Senza paese” sono gli investimenti che non appartengono a un paese, come i beni da collezione.' : ''}</p>`;
   const secC = card('Per settore', 'look-through', compBlock(sec.items, { fixed: true, ns: 'alpha', side: true, center: eur0(sec.tot), sub: sc === 'etf' ? 'Stock-ETF' : 'investito' }));
   const geoC = card('Per paese', 'look-through', compBlock(geo.items, { fixed: true, ns: 'alpha', side: true, center: eur0(geo.tot), sub: sc === 'etf' ? 'Stock-ETF' : 'investito' }));
   return kp + `<div class="grid g-2">${comp}${ins}</div><div class="grid g-2">${etfC}${cryC}</div>${plat}` +
@@ -2464,7 +2563,8 @@ function wealthPac() {
 
 /* ---------- Impostazioni ---------- */
 const STYLE_INFO = {
-  default: ['Predefinito', 'Minimal, con tocchi di arancione', ['#f6f6f4', '#cc4b17', '#1d3f7a']],
+  mono: ['Monocromatico', 'Neutro, con pulsanti e grafici in arancio', ['#f3f3f3', '#cb450c', '#111111']],
+  default: ['Classico', 'Minimal, con tocchi di arancione e blu', ['#f6f6f4', '#cc4b17', '#1d3f7a']],
   batman: ['Batman', 'Nero e giallo, spigoli netti', ['#0d0d0f', '#f5c400', '#8fa3b8']],
   ironman: ['Iron Man', 'Stile tecnologico: rosso, oro e ciano', ['#050c15', '#e8333f', '#38c8f5']]
 };
@@ -2479,7 +2579,8 @@ VIEWS.settings = function () {
   const catCard = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Categorie</h3><button class="btn sm primary" data-act="new-cat">${ic('plus')}Nuova</button></div><div class="grid g-2" style="margin:0;align-items:start"><div><div class="lab">Spese</div><div class="list">${catList('e')}</div></div><div><div class="lab">Entrate</div><div class="list">${catList('i')}</div></div></div></div>`;
   const tagCard = `<div class="card"><div class="ch"><h3>Tag</h3><span class="sub">tocca un tag per rinominarlo o eliminarlo</span></div><div class="chips">${tags.map(([t, n]) => `<button class="chip" data-act="edit-tag" data-t="${esc(t)}">#${esc(t)} <span class="muted">${n}</span></button>`).join('') || '<span class="note">Nessun tag</span>'}</div></div>`;
   const giftSet = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Spese offerte</h3></div><label class="toggle" style="margin-bottom:10px"><input type="checkbox" ${giftOn() ? 'checked' : ''} data-act-change="set-gifts">Tieni traccia di quanto offro agli altri (card "Offerto" e riga "di cui offerti" nelle categorie)</label><label class="toggle" style="${giftOn() ? '' : 'opacity:.5'}"><input type="checkbox" ${settings().giftWho !== false ? 'checked' : ''} ${giftOn() ? '' : 'disabled'} data-act-change="set-giftwho">Mostra il riepilogo per persona (pulsante “Per persona” e nomi nell’elenco; il nome si può comunque sempre inserire)</label><p class="note" style="margin:8px 0 0">Spegnendo le opzioni i dati già inseriti non vengono cancellati: restano nascosti e tornano visibili se le riaccendi.</p></div>`;
-  return look + prefs + giftSet + macroColorsCard() + data + accountCard() + catCard + tagCard;
+  const guide = `<div class="card" style="margin-bottom:14px"><div class="ch" style="margin:0"><h3>Guida rapida</h3><button class="btn sm" data-act="guide-open">Apri</button></div></div>`;
+  return guide + look + prefs + giftSet + macroColorsCard() + assetColorsCard() + data + accountCard() + catCard + tagCard;
 };
 
 /* ---------- andamento mensile e composizione nel tempo ---------- */
@@ -2510,14 +2611,24 @@ function wealthMonthly() {
 }
 function wealthHist() {
   const ms = wMonthsOfYear(); if (!ms.length) return '';
-  const cats = CATS.filter(c => ms.some(m => (portfolio(m).cats[c]?.value || 0) > 0.005));
-  const series = cats.map(c => ({ name: c, color: fixedColor({ label: c }), vals: ms.map(m => Math.max(0, portfolio(m).cats[c]?.value || 0)) }));
+  const cats = CATS.filter(c => ms.some(m => (portfolio(m).cats[c]?.value || 0) > 0.005)), cc = (c, i) => isMono() ? monoC(i, cats.length) : fixedColor({ label: c });
+  const series = cats.map((c, i) => ({ name: c, color: cc(c, i), vals: ms.map(m => Math.max(0, portfolio(m).cats[c]?.value || 0)) }));
   const pc = UI.wHist === 'p';
-  const tbl = `<div class="scroll" style="margin-top:12px"><table class="tbl dense"><tr><th>Composizione % per mese</th>${ms.map(m => `<th>${mShort(m)}</th>`).join('')}</tr>${cats.map(c => `<tr><td><span class="dot" style="display:inline-block;background:${esc(fixedColor({ label: c }))};margin-right:8px"></span>${c}</td>${ms.map(m => { const p = portfolio(m); return `<td>${p.total > 0 ? pct((p.cats[c]?.value || 0) / p.total) : ''}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
+  const tbl = `<div class="scroll" style="margin-top:12px"><table class="tbl dense"><tr><th>Composizione % per mese</th>${ms.map(m => `<th>${mShort(m)}</th>`).join('')}</tr>${cats.map((c, i) => `<tr><td><span class="dot" style="display:inline-block;background:${esc(cc(c, i))};margin-right:8px"></span>${c}</td>${ms.map(m => { const p = portfolio(m); return `<td>${p.total > 0 ? pct((p.cats[c]?.value || 0) / p.total) : ''}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
   return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Composizione nel tempo</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg" role="group">${[['v', '€'], ['p', '%']].map(([k, l]) => `<button data-act="whist" data-v="${k}" aria-pressed="${(UI.wHist || 'v') === k}">${l}</button>`).join('')}</div>${yearNav()}</div></div>` +
     chartHolder('stack', { title: 'Composizione del patrimonio', labels: ms.map(mShort), tipLabels: ms.map(mLabel), series, pct: pc }, 260) + legend(series) + tbl + `</div>`;
 }
 
+/* tema monocromatico: interfaccia in bianco e nero, grafici in scala d'arancio */
+const isMono = () => root.getAttribute('data-style') === 'mono';
+const MONO_R = ['#7c2503', '#c23c06', '#f4520d', '#ff8b45', '#ffbb85', '#ffdfc2'];
+const monoC = (i, n) => { if (n < 2) return MONO_R[2]; const x = (n < 4 ? 1 + i / (n - 1) * 3 : i / (n - 1) * 5), k = Math.min(4, Math.floor(x)); return `color-mix(in srgb,${MONO_R[k + 1]} ${Math.round((x - k) * 100)}%,${MONO_R[k]})`; };
+/* un colore per strumento, uguale su tutte le piattaforme */
+function assetColorsCard() {
+  const uq = f => [...new Map(H().filter(h => h.cat !== 'Liquidità' && f(h)).map(h => [lcn(f(h)), f(h)])).values()], ins = uq(h => h.name), pl = uq(h => h.platform); if (!ins.length) return '';
+  const rk = stdRank('inst'), own = settings().assetColors || {}, one = n => `<label class="acol"><span class="dot dotp" style="background:${esc(stdColor(n))}"><input type="color" data-act-change="asset-color" data-name="${esc(n)}" value="${esc(stdColor(n))}" aria-label="Colore di ${esc(n)}"></span><span>${esc(n)}</span></label>`;
+  return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Colori degli investimenti</h3>${Object.keys(own).length ? '<button class="btn sm" data-act="asset-reset">Ripristina</button>' : ''}</div><p class="note" style="margin:0 0 12px">Tocca un pallino per cambiare colore. Vale ovunque compaia lo strumento, anche su più piattaforme. Puoi farlo anche dai grafici in Patrimonio › Diversificazione. Con il tema Monocromatico i grafici restano in arancio, tranne per i colori che scegli tu.</p><div class="lab" style="margin-bottom:6px">Strumenti</div><div class="acols">${ins.slice().sort((a, b) => rk({ label: a }) - rk({ label: b })).map(one).join('')}</div>${pl.length ? `<div class="lab" style="margin:16px 0 6px">Piattaforme</div><div class="acols">${pl.map(one).join('')}</div>` : ''}</div>`;
+}
 function macroColorsCard() {
   return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Colori del patrimonio</h3><button class="btn sm" data-act="macro-reset">Ripristina</button></div><p class="note" style="margin:0 0 10px">Scegli il colore di ogni macro sezione: lo usano ciambelle, istogrammi e tabelle.</p><div class="frow">${CATS.map(c => `<label class="field"><span class="lab"><span class="dot" style="display:inline-block;background:${esc(fixedColor({ label: c }))};margin-right:6px"></span>${c}</span><input type="color" data-act-change="macro-color" data-cat="${esc(c)}" value="${esc(macroColor(c) || '#888888')}"></label>`).join('')}</div></div>`;
 }
@@ -3273,7 +3384,7 @@ function themeRegister() {
     'theme-new': () => openTheme(null),
     'theme-edit': el => openTheme(el.dataset.id),
     'theme-save': themeSave,
-    'theme-del': el => arm(el, () => { const st = settings(), id = MS_STATE.id; st.themes = (st.themes || []).filter(x => x.id !== id); if (st.style === 'c:' + id) st.style = 'default'; MS_STATE = null; closeModal(); applyTheme(); commitMeta(); toastOk('Tema eliminato'); render(); })
+    'theme-del': el => arm(el, () => { const st = settings(), id = MS_STATE.id; st.themes = (st.themes || []).filter(x => x.id !== id); if (st.style === 'c:' + id) st.style = 'mono'; MS_STATE = null; closeModal(); applyTheme(); commitMeta(); toastOk('Tema eliminato'); render(); })
   });
 }
 
@@ -3385,16 +3496,16 @@ function wealthPrices() {
     if (live !== null) { T.live += live; T.last += last; }
     const d = live !== null ? live - last : NaN;
     return `<tr><td>${esc(h.name)}<span class="sub">${esc(h.platform || '')} · ${esc(h.cat)}</span></td>` +
-      `<td><input value="${esc(h.isin || '')}" placeholder="ISIN / ticker" data-act-change="px-isin" data-id="${esc(h.id)}" style="min-width:128px" autocomplete="off" aria-label="ISIN ${esc(h.name)}"></td>` +
+      `<td><input value="${esc(h.isin || '')}" placeholder="BORSA:SIGLA" data-act-change="px-isin" data-id="${esc(h.id)}" style="min-width:128px" autocomplete="off" aria-label="ISIN ${esc(h.name)}"></td>` +
       `<td><div style="display:flex;gap:4px;align-items:center"><input value="${h.qty || ''}" inputmode="decimal" placeholder="0" data-act-change="px-qty" data-id="${esc(h.id)}" style="width:92px" aria-label="Quantità ${esc(h.name)}"><button class="btn sm" data-act="pxadd-open" data-id="${esc(h.id)}" aria-label="Aggiungi acquisto o vendita ${esc(h.name)}" title="Aggiungi acquisto / vendita">+</button></div></td>` +
       `<td><input value="${h.price || ''}" inputmode="decimal" placeholder="0,00" data-act-change="px-price" data-id="${esc(h.id)}" style="width:92px" aria-label="Prezzo ${esc(h.name)}"><span class="sub">${h.priceDate ? 'al ' + fmtShort(h.priceDate) : ''}</span></td>` +
       `<td class="num">${live !== null ? eur(live) : '–'}</td><td class="num">${live !== null ? pEur(d) : ''}</td></tr>`;
   }).join('');
   const sync = settings().liveSync !== false;
-  return `<div class="banner">${ic('alert')}<span>Scrivi quantità e prezzo di ogni posizione: il valore si calcola da solo. Usa il <b>+</b> accanto alla quantità per registrare un acquisto o una vendita. I prezzi si inseriscono a mano.</span></div>` +
-    `<div class="toolbar"><label class="toggle"><input type="checkbox" data-act-change="px-sync" ${sync ? 'checked' : ''}>Aggiorna in automatico il valore del mese quando cambio un prezzo (diventa la fotografia di fine mese)</label><button class="btn" data-act="px-apply">Applica a ${mLabel(UI.month)}</button></div>` +
+  return `<div class="banner">${ic('alert')}<span>“Aggiorna prezzi” chiede le quotazioni a Google Finance con un foglio creato dall’app nel tuo Drive. Per ogni posizione cerca il titolo su google.com/finance e copia la <b>sigla con la borsa</b>, per esempio <code>SIGLA:BORSA</code> (va bene anche al contrario). Per le crypto basta la sigla della moneta. Il patrimonio cambia solo per le posizioni con una <b>quantità</b>: il <b>+</b> registra acquisti e vendite. I prezzi si possono sempre scrivere a mano.</span></div>` +
+    `<div class="toolbar"><label class="toggle"><input type="checkbox" data-act-change="px-sync" ${sync ? 'checked' : ''}>Aggiorna in automatico il valore del mese quando cambio un prezzo (diventa la fotografia di fine mese)</label><label class="toggle"><input type="checkbox" data-act-change="px-force" ${settings().pxForce ? 'checked' : ''}>Accetta anche i prezzi molto diversi dall’ultimo valore</label><button class="btn" data-act="px-apply">Applica a ${mLabel(UI.month)}</button><button class="btn primary" data-act="px-fetch" ${PXF.busy ? 'disabled' : ''}>${PXF.busy ? 'Cerco i prezzi…' : 'Aggiorna prezzi'}</button></div>` +
     `<div class="grid g-kpi" style="margin-bottom:14px">${kpi('Valore ai prezzi inseriti', eur0(T.live), 'posizioni con quantità e prezzo')}${kpi('Rispetto all’ultima chiusura', pEur(T.live - T.last), pPct(T.last > 0 ? (T.live - T.last) / T.last : NaN))}</div>` +
-    `<div class="card"><div class="ch"><h3>Prezzi</h3><span class="sub">valore = quantità × prezzo</span></div><div class="scroll"><table class="tbl dense"><tr><th>Posizione</th><th>ISIN / ticker</th><th>Quantità</th><th>Prezzo €</th><th class="num">Valore</th><th class="num">vs ultima chiusura</th></tr>${rows}</table></div></div>`;
+    `<div class="card"><div class="ch"><h3>Prezzi</h3><span class="sub">valore = quantità × prezzo</span></div><div class="scroll"><table class="tbl dense"><tr><th>Posizione</th><th>Sigla</th><th>Quantità</th><th>Prezzo €</th><th class="num">Valore</th><th class="num">vs ultima chiusura</th></tr>${rows}</table></div></div>`;
 }
 
 function pxAddOpen(id) {
@@ -3439,6 +3550,7 @@ function positionsRegister() {
     'px-isin': el => { const h = H().find(x => x.id === el.dataset.id); h.isin = el.value.trim().toUpperCase(); commitPat(); },
     'px-qty': el => { const h = H().find(x => x.id === el.dataset.id), n = num(el.value); h.qty = isFinite(n) && n > 0 ? n : 0; pxSync(h); commitPat(); render(); },
     'px-price': el => { const h = H().find(x => x.id === el.dataset.id), n = num(el.value); h.price = isFinite(n) && n > 0 ? n : 0; h.priceDate = todayStr(); pxSync(h); commitPat(); render(); },
+    'px-force': el => { settings().pxForce = el.checked; commitMeta(); },
     'px-sync': el => { settings().liveSync = el.checked; commitMeta(); }
   });
   document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('.prow'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ACT['pos-open'](r); } });
@@ -3451,7 +3563,7 @@ function positionsRegister() {
    Fuori dal patrimonio. All'incasso crea un'entrata nel mese in cui arrivano i soldi.
    ===================================================================== */
 const recvList = () => (S.meta && S.meta.recv) || [];
-const rcSide = l => (l.side === 'c' ? 'Cliente' : 'Fornitore');
+const rcSide = l => (l.side === 'i' ? 'Fattura' : l.side === 'c' ? 'Cliente' : 'Fornitore');
 const rcPaid = l => round2(sum(l.paid || [], p => p.m));
 const rcLeft = l => (l.void ? 0 : Math.max(0, round2(l.amt - rcPaid(l))));
 const rcOverdue = l => rcLeft(l) > 0.004 && l.due && l.due < todayStr();
@@ -3472,11 +3584,13 @@ function rcLinePill(l) {
 }
 
 VIEWS.recv = function () {
-  const T = rcTotals(), tab = UI.rcTab || 'open', ops = recvList().slice().sort((a, b) => b.d.localeCompare(a.d));
+  const T = rcTotals(), tab = UI.rcTab || 'open', mode = recvMode(), inv = mode === 'inv', TX = invTax(), hasInv = recvList().some(isInv), ops = recvList().slice().sort((a, b) => b.d.localeCompare(a.d));
+  if (!mode) return recvChooser();
   const list = ops.filter(o => (tab === 'open') === rcOpenOp(o));
-  const kp = `<div class="grid g-kpi" style="margin-bottom:14px">${kpi('Da incassare', eur(T.open), `${T.n} commissioni in attesa`)}${kpi('In ritardo', `<span class="${T.late > 0 ? 'bad' : ''}">${eur(T.late)}</span>`, 'oltre la data prevista')}${kpi('Incassato quest’anno', eur(T.got), '')}</div>`;
-  const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap"><div class="seg big" role="tablist">${[['open', 'Aperte'], ['done', 'Chiuse']].map(([k, l]) => `<button role="tab" data-act="rc-tab" data-v="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><button class="btn primary" data-act="rc-new">${ic('plus')}Nuova vendita</button></div>`;
+  const kp = `<div class="grid g-kpi" style="margin-bottom:14px">${kpi('Da incassare', eur(T.open), T.n === 1 ? 'un incasso in attesa' : `${T.n} incassi in attesa`)}${kpi('In ritardo', `<span class="${T.late > 0 ? 'bad' : ''}">${eur(T.late)}</span>`, 'oltre la data prevista')}${kpi('Incassato quest’anno', eur(T.got), '')}${hasInv ? kpi('Tasse da mettere da parte', eur(TX.got), `sull’incassato dell’anno${TX.open > 0 ? `, più ${eur(TX.open)} sulle fatture aperte` : ''}`) : ''}</div>`;
+  const head = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap"><div class="seg big" role="tablist">${[['open', 'Aperte'], ['done', 'Chiuse']].map(([k, l]) => `<button role="tab" data-act="rc-tab" data-v="${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</div><button class="btn primary" data-act="rc-new">${ic('plus')}${inv ? 'Nuova fattura' : 'Nuova vendita'}</button></div>`;
   const cards = list.map(o => {
+    if (isInv(o)) return invCard(o);
     const left = round2(sum(o.lines, rcLeft));
     const lines = o.lines.map(l => {
       const lf = rcLeft(l), p = l.paid || [];
@@ -3487,8 +3601,8 @@ VIEWS.recv = function () {
     }).join('');
     return `<div class="card"><div class="ch"><div style="min-width:0"><h3>${esc(o.ds)}</h3><div class="note">${fmtDate(o.d)}${o.order ? ' · ordine ' + eur(o.order) : ''}</div></div><div style="display:flex;gap:8px;align-items:center">${left > 0.004 ? `<b class="num">${eur(left)}</b>` : ''}<button class="btn sm" data-act="rc-edit" data-id="${esc(o.id)}">${ic('edit')}Modifica</button></div></div>${lines}</div>`;
   }).join('');
-  return `<div class="note" style="margin-bottom:10px">Commissioni che devi ancora ricevere. Non sono nel patrimonio: quando arrivano i soldi premi “Incassa” e si crea l’entrata nel mese dell’incasso.</div>` + head + (tab === 'open' ? kp : '') +
-    (cards ? `<div class="grid g-2">${cards}</div>` : `<div class="card"><div class="empty">${tab === 'open' ? 'Niente da incassare. Registra una vendita con “Nuova vendita”.' : 'Nessuna operazione chiusa.'}</div></div>`);
+  return `<div class="note" style="margin-bottom:10px">${inv ? 'Fatture' : 'Commissioni'} che devi ancora ricevere. Non sono nel patrimonio: quando arrivano i soldi premi “Incassa” e si crea l’entrata nel mese dell’incasso. <button class="glink" style="padding:0" data-act="rc-mode" data-v="${inv ? 'comm' : 'inv'}">Passa ${inv ? 'alle commissioni' : 'alle fatture'}</button></div>` + head + (tab === 'open' ? kp : '') +
+    (cards ? `<div class="grid g-2">${cards}</div>` : `<div class="card"><div class="empty">${tab === 'open' ? 'Niente da incassare. Aggiungi il primo con “' + (inv ? 'Nuova fattura' : 'Nuova vendita') + '”.' : 'Nessuna operazione chiusa.'}</div></div>`);
 };
 
 /* ---------- form vendita ---------- */
@@ -3500,6 +3614,7 @@ function rcLineForm(side, l, ord) {
 }
 function openRecv(id) {
   const o = id ? recvList().find(x => x.id === id) : null;
+  if (o ? isInv(o) : recvMode() === 'inv') return openInv(id);
   MS_STATE = { kind: 'recv', id };
   const lc = o?.lines.find(l => l.side === 'c'), lf = o?.lines.find(l => l.side === 'f');
   openModal(mhead(o ? 'Modifica vendita' : 'Nuova vendita') + `<div class="form">${field('rc-ds', 'Descrizione', inp('rc-ds', o?.ds || '', 'placeholder="Es. Ordine n. 12" data-autofocus autocomplete="off"'))}` +
@@ -3549,7 +3664,8 @@ function openCash(oid, lid) {
   const o = recvList().find(x => x.id === oid), l = o && o.lines.find(x => x.id === lid); if (!l) return;
   MS_STATE = { kind: 'rccash', oid, lid };
   const ci = S.meta.categories.filter(c => c.type === 'i' && !c.archived), cur = rcIncomeCat();
-  openModal(mhead('Incassa commissione') + `<div class="form"><div class="note">${esc(o.ds)} · ${rcSide(l)} · restano ${eur(rcLeft(l))}</div>` +
+  const iv = isInv(o), sv = iv && l.amt > 0 ? round2(taxCalc(o.order || 0, o.tax).set * rcLeft(l) / l.amt) : 0;
+  openModal(mhead(iv ? 'Incassa fattura' : 'Incassa commissione') + `<div class="form">${sv > 0 ? `<div class="banner" style="margin:0">${ic('piggy')}<span>Di questi, metti da parte circa <b class="num">${eur(sv)}</b> per tasse${taxCalc(o.order || 0, o.tax).iva ? ', contributi e IVA' : ' e contributi'}.</span></div>` : ''}<div class="note">${esc(o.ds)} · ${iv ? esc(o.client) : rcSide(l)} · restano ${eur(rcLeft(l))}</div>` +
     field('rcx-m', 'Importo ricevuto (€)', `<input id="rcx-m" class="amount" inputmode="decimal" value="${String(rcLeft(l)).replace('.', ',')}" data-autofocus autocomplete="off">`) +
     field('rcx-d', 'Data in cui arrivano i soldi', `<input id="rcx-d" type="date" value="${todayStr()}">`) +
     `<div class="frow">${field('rcx-acc', 'Conto', gAccSelect('rcx-acc'))}${field('rcx-cat', 'Categoria', `<select id="rcx-cat">${ci.map(c => opt(c.id, c.name, c.id === cur)).join('')}</select>`)}</div>` +
@@ -3562,12 +3678,90 @@ function rcCashSave() {
   if (!(m > 0)) return toast('Inserisci un importo maggiore di zero');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) return toast('Scegli una data valida');
   Store.setPref('lastacc', acc); Store.setPref('rccat', cat);
-  const rec = { id: uid(), d, t: 'i', a: acc, m, c: cat, ds: 'Commissione ' + o.ds + ' (' + rcSide(l).toLowerCase() + ')', tg: [], n: 'Da incassare' };
+  const rec = { id: uid(), d, t: 'i', a: acc, m, c: cat, ds: isInv(o) ? o.ds + (o.client ? ' ' + o.client : '') : 'Commissione ' + o.ds + ' (' + rcSide(l).toLowerCase() + ')', tg: [], n: 'Da incassare' };
   saveTx(rec); (l.paid ||= []).push({ d, m, tx: rec.id });
   commitMeta(); closeModal(); toastOk('Incasso registrato'); render();
 }
 
+/* =====================================================================
+   FATTURE: incassi con il solo cliente e stima delle tasse. Stanno in S.meta.recv insieme alle commissioni:
+   { kind:'inv', client, order: compenso, tax:{reg, aliquote…}, lines:[{side:'i', amt: quanto arriva sul conto, due, paid}] }
+   Le aliquote usate restano salvate nella fattura: cambiarle dopo non altera quelle vecchie.
+   ===================================================================== */
+const TAX_REG = { none: 'Nessuna tassa', forf: 'Partita IVA forfettaria', ord: 'Partita IVA ordinaria', occ: 'Prestazione occasionale (ritenuta d’acconto)' };
+const TAX_DEF = { reg: 'none', coef: 78, sost: 15, inps: 26.07, iva: 22, rit: 20, irpef: 23, cost: 0 };
+const TAX_F = {
+  forf: [['coef', 'Coefficiente di redditività %'], ['inps', 'Contributi INPS %'], ['sost', 'Imposta sostitutiva %']],
+  ord: [['iva', 'IVA %'], ['rit', 'Ritenuta del cliente %'], ['inps', 'Contributi INPS %'], ['irpef', 'IRPEF stimata %'], ['cost', 'Costi deducibili %']],
+  occ: [['rit', 'Ritenuta del cliente %'], ['irpef', 'IRPEF stimata %']], none: []
+};
+const TAX_NOTE = {
+  forf: 'Coefficiente: dipende dall’attività (78% per molti professionisti). Imposta: 15%, oppure 5% nei primi cinque anni se ne hai i requisiti. Se hai una cassa diversa dalla Gestione separata, cambia i contributi.',
+  ord: 'IRPEF: metti l’aliquota dell’ultimo scaglione in cui cade il tuo reddito dell’anno. Se il cliente è un privato la ritenuta è 0. Addizionali regionali e comunali escluse.',
+  occ: 'La ritenuta è un anticipo dell’IRPEF: se la tua aliquota è più alta, la differenza si paga con la dichiarazione. Sopra 5.000 € lordi l’anno si aggiungono i contributi INPS, qui non calcolati.', none: ''
+};
+/* cash = arriva sul conto · set = da mettere da parte · net = resta davvero */
+function taxCalc(c, t) {
+  t = { ...TAX_DEF, ...(t || {}) }; const p = k => Math.max(0, +t[k] || 0) / 100, r = { iva: 0, rit: 0, inps: 0, imp: 0, cash: c, set: 0, net: c };
+  if (t.reg === 'forf') { const b = c * p('coef'); r.inps = round2(b * p('inps')); r.imp = round2((b - r.inps) * p('sost')); r.set = r.inps + r.imp; r.net = c - r.set; }
+  else if (t.reg === 'ord') { const b = c * (1 - Math.min(1, p('cost'))); r.iva = round2(c * p('iva')); r.rit = round2(c * p('rit')); r.inps = round2(b * p('inps')); r.imp = round2((b - r.inps) * p('irpef')); r.cash = c + r.iva - r.rit; r.set = r.iva + r.inps + r.imp - r.rit; r.net = c - r.inps - r.imp; }
+  else if (t.reg === 'occ') { r.rit = c * p('rit'); r.imp = c * p('irpef'); r.cash = c - r.rit; r.set = r.imp - r.rit; r.net = c - r.imp; }
+  for (const k in r) r[k] = round2(r[k]); r.set = Math.max(0, r.set); return r;
+}
+const isInv = o => o.kind === 'inv';
+/* da mettere da parte: sull'incassato dell'anno e su quello che deve ancora arrivare */
+function invTax() {
+  const y = todayStr().slice(0, 4); let got = 0, open = 0;
+  for (const o of recvList()) if (isInv(o)) { const s = taxCalc(o.order || 0, o.tax).set; for (const l of o.lines) if (l.amt > 0) { got += s * sum((l.paid || []).filter(p => p.d.slice(0, 4) === y), p => p.m) / l.amt; open += s * rcLeft(l) / l.amt; } }
+  return { got: round2(got), open: round2(open) };
+}
+const recvMode = () => settings().recvMode || (recvList().length ? (isInv(recvList()[recvList().length - 1]) ? 'inv' : 'comm') : '');
+function recvChooser() {
+  const c = (v, i, t, d) => `<button class="tile" data-act="rc-mode" data-v="${v}">${ic(i)}<b>${t}</b><span class="note">${d}</span></button>`;
+  return `<div class="card"><h3 style="font-size:18px;color:var(--fg)">Che cosa devi incassare?</h3><p class="fg2" style="margin:6px 0 14px">Scegli il tipo che usi di più. Puoi cambiare quando vuoi.</p><div class="tiles">${c('inv', 'list', 'Fatture e compensi', 'Un cliente ti deve pagare un lavoro. Calcolo anche quante tasse mettere da parte.')}${c('comm', 'users', 'Commissioni su vendite', 'Guadagni una percentuale dal cliente, dal fornitore o da entrambi.')}</div></div>`;
+}
+const invBreak = (r, reg) => {
+  const x = (l, v, c = '') => `<div class="invr ${c}"><span>${l}</span><b class="num">${v}</b></div>`;
+  return x('Arriva sul conto', eur(r.cash)) + (r.iva ? x('di cui IVA da versare', eur(r.iva), 'sub') : '') + (r.rit ? x('Trattenuto dal cliente', eur(r.rit), 'sub') : '') + (reg === 'none' ? '' : x(reg === 'occ' ? 'Da mettere da parte per il saldo' : 'Da mettere da parte', eur(r.set)) + (r.inps ? x('contributi stimati', eur(r.inps), 'sub') : '') + (r.imp ? x(reg === 'forf' ? 'imposta sostitutiva stimata' : 'IRPEF stimata', eur(r.imp), 'sub') : '') + x('Ti resta davvero', eur(r.net), 'tot'));
+};
+function openInv(id) {
+  const o = id ? recvList().find(x => x.id === id) : null, l = o && o.lines[0], t = { ...TAX_DEF, ...(settings().tax || {}), ...((o && o.tax) || {}) };
+  MS_STATE = { kind: 'inv', id, tax: t };
+  openModal(mhead(o ? 'Modifica fattura' : 'Nuova fattura') + `<div class="form"><div class="frow">${field('iv-cl', 'Cliente', inp('iv-cl', o?.client || '', 'data-autofocus autocomplete="off"'))}${field('iv-ds', 'Numero o descrizione', inp('iv-ds', o?.ds || '', 'placeholder="Es. Fattura 12" autocomplete="off"'))}</div>` +
+    `${field('iv-c', 'Compenso, senza IVA (€)', `<input id="iv-c" class="amount" inputmode="decimal" placeholder="0,00" value="${o && o.order ? esc(String(o.order).replace('.', ',')) : ''}" autocomplete="off">`)}<div class="frow">${field('iv-d', 'Data', `<input id="iv-d" type="date" value="${esc(o?.d || todayStr())}">`)}${field('iv-due', 'Quando prevedi l’incasso', `<input id="iv-due" type="date" value="${esc(l?.due || '')}">`)}</div>` +
+    field('iv-reg', 'Tasse', `<select id="iv-reg" data-act-change="iv-reg">${Object.entries(TAX_REG).map(([k, n]) => opt(k, n, t.reg === k)).join('')}</select>`) + `<div id="iv-x"></div></div>` +
+    mfoot(o ? `<button class="btn danger" data-act="rc-del">${ic('trash')}Elimina</button>` : '', '<button class="btn primary" data-act="iv-save">Salva</button>'));
+  invDraw(true);
+}
+function invDraw(full) {
+  if (!MS_STATE || MS_STATE.kind !== 'inv') return; const t = MS_STATE.tax, box = $('#iv-x'); if (!box) return;
+  if (full) box.innerHTML = (TAX_F[t.reg].length ? `<details class="invd" ${MS_STATE.op ? 'open' : ''}><summary>Aliquote: controllale una volta</summary><div class="invf">${TAX_F[t.reg].map(([k, n]) => field('iv-' + k, n, `<input id="iv-${k}" data-tax="${k}" inputmode="decimal" value="${esc(String(t[k]).replace('.', ','))}" autocomplete="off">`)).join('')}</div><p class="note" style="margin:8px 0 0">${TAX_NOTE[t.reg]}</p></details>` : '') + `<div class="invb" id="iv-b" aria-live="polite"></div>${t.reg === 'none' ? '' : '<p class="note" style="margin:8px 0 0">È una stima per non farti trovare impreparato, non un calcolo fiscale: per gli importi veri senti il commercialista.</p>'}`;
+  const c = num(val('iv-c')); $('#iv-b').innerHTML = c > 0 ? invBreak(taxCalc(c, t), t.reg) : '<span class="note">Scrivi il compenso per vedere la stima.</span>';
+}
+function invSave() {
+  const s = MS_STATE, c = round2(num(val('iv-c'))), cl = val('iv-cl').trim(), d = val('iv-d'); if (!cl) return toast('Scrivi il nome del cliente'); if (!(c > 0)) return toast('Inserisci il compenso'); if (!RE_D.test(d)) return toast('Scegli una data valida');
+  for (const [k, n] of TAX_F[s.tax.reg]) if (!(s.tax[k] >= 0 && s.tax[k] <= 100)) return toast('Controlla “' + n + '”: serve un numero da 0 a 100');
+  const old = s.id ? recvList().find(x => x.id === s.id) : null, o = old || { id: uid() }, p = old && old.lines[0];
+  Object.assign(o, { kind: 'inv', d, ds: val('iv-ds').trim() || 'Fattura', client: cl, supplier: '', order: c, tax: { ...s.tax }, lines: [{ id: p?.id || uid(), side: 'i', pct: null, amt: taxCalc(c, s.tax).cash, due: val('iv-due') || '', paid: p?.paid || [], void: p?.void || false }] });
+  S.meta.recv ||= []; if (!old) S.meta.recv.push(o); settings().tax = { ...s.tax }; settings().recvMode ||= 'inv';
+  commitMeta(); closeModal(); toastOk('Fattura salvata'); render();
+}
+function invCard(o) {
+  const l = o.lines[0], lf = rcLeft(l), p = l.paid || [], t = { ...TAX_DEF, ...(o.tax || {}) }, r = taxCalc(o.order || 0, t);
+  return `<div class="card"><div class="ch"><div style="min-width:0"><h3 style="color:var(--fg);font-size:15px">${esc(o.client || 'Cliente')}</h3><div class="note">${esc(o.ds)}, ${fmtDate(o.d)}</div></div><button class="btn sm" data-act="rc-edit" data-id="${esc(o.id)}">${ic('edit')}Modifica</button></div>` +
+    `<div class="invt"><b class="num">${eur(l.amt)}</b>${rcLinePill(l).replace('incassata', 'incassata')}</div><div class="note">Compenso ${eur(o.order || 0)}${l.due && lf > 0.004 ? ', previsto il ' + fmtShortY(l.due) : ''}${rcPaid(l) > 0 && lf > 0.004 ? `. Incassati ${eur(rcPaid(l))}, restano ${eur(lf)}` : ''}</div>` +
+    (p.length ? `<div class="note">Incassato: ${p.map(x => `${fmtDate(x.d)} ${eur(x.m)}`).join(', ')}</div>` : '') +
+    (t.reg === 'none' ? '' : `<div class="invs"><span>${esc(TAX_REG[t.reg] || '')}</span><span>Da parte <b class="num">${eur(r.set)}</b></span><span>Netto <b class="num">${eur(r.net)}</b></span></div>`) +
+    (lf > 0.004 ? `<button class="btn primary" style="margin-top:12px;align-self:flex-start" data-act="rc-cash" data-id="${esc(o.id)}" data-l="${esc(l.id)}">Incassa</button>` : '') + `</div>`;
+}
+function invRegister() {
+  Object.assign(ACT, { 'rc-mode': el => { settings().recvMode = el.dataset.v; commitMeta(); render(); }, 'iv-save': invSave });
+  Object.assign(CHG, { 'iv-reg': el => { MS_STATE.tax.reg = TAX_REG[el.value] ? el.value : 'none'; MS_STATE.op = true; invDraw(true); } });
+  document.addEventListener('input', e => { if (!MS_STATE || MS_STATE.kind !== 'inv') return; const k = e.target.dataset.tax; if (k) { const n = num(e.target.value); MS_STATE.tax[k] = isFinite(n) ? n : NaN; } if (k || e.target.id === 'iv-c') invDraw(); });
+}
+
 function recvRegister() {
+  invRegister();
   Object.assign(ACT, {
     'rc-tab': el => { UI.rcTab = el.dataset.v; render(); },
     'rc-new': () => openRecv(null),
@@ -3728,9 +3922,9 @@ function xlBuild() {
   /* ---- Da incassare ---- */
   const rl = recvList();
   if (rl.length) {
-    const ws10 = xlSheet(wb, 'Da incassare', 'Commissioni da incassare', stamp, [14, 34, 18, 18, 14, 10, 15, 15, 15, 14, 14]);
-    const rows = []; rl.slice().sort((a, b) => b.d.localeCompare(a.d)).forEach(o => o.lines.forEach(l => rows.push([xlDate(o.d), o.ds, o.client || '', o.supplier || '', o.order || null, l.side === 'c' ? 'Cliente' : 'Fornitore', l.pct != null ? l.pct / 100 : null, xlNum(l.amt), xlNum(rcPaid(l)), xlNum(rcLeft(l)), xlDate(l.due)])));
-    xlTable(ws10, 4, [{ h: 'Data', fmt: XL.DATE, al: 'l' }, { h: 'Operazione', al: 'l' }, { h: 'Cliente', al: 'l' }, { h: 'Fornitore', al: 'l' }, { h: 'Ordine', fmt: XL.EUR }, { h: 'Da', al: 'l' }, { h: '%', fmt: XL.PCT }, { h: 'Commissione', fmt: XL.EUR }, { h: 'Incassato', fmt: XL.EUR }, { h: 'Residuo', fmt: XL.EUR }, { h: 'Previsto', fmt: XL.DATE, al: 'l' }], rows, { freeze: [0, 4], filter: true, total: [7, 8, 9] });
+    const ws10 = xlSheet(wb, 'Da incassare', 'Da incassare', stamp, [14, 34, 18, 18, 14, 10, 15, 15, 15, 14, 14, 16]);
+    const rows = []; rl.slice().sort((a, b) => b.d.localeCompare(a.d)).forEach(o => o.lines.forEach(l => rows.push([xlDate(o.d), o.ds, o.client || '', o.supplier || '', o.order || null, rcSide(l), l.pct != null ? l.pct / 100 : null, xlNum(l.amt), xlNum(rcPaid(l)), xlNum(rcLeft(l)), xlDate(l.due), isInv(o) ? xlNum(taxCalc(o.order || 0, o.tax).set) : null])));
+    xlTable(ws10, 4, [{ h: 'Data', fmt: XL.DATE, al: 'l' }, { h: 'Operazione', al: 'l' }, { h: 'Cliente', al: 'l' }, { h: 'Fornitore', al: 'l' }, { h: 'Ordine', fmt: XL.EUR }, { h: 'Da', al: 'l' }, { h: '%', fmt: XL.PCT }, { h: 'Da ricevere', fmt: XL.EUR }, { h: 'Incassato', fmt: XL.EUR }, { h: 'Residuo', fmt: XL.EUR }, { h: 'Previsto', fmt: XL.DATE, al: 'l' }, { h: 'Tasse stimate', fmt: XL.EUR }], rows, { freeze: [0, 4], filter: true, total: [7, 8, 9] });
   }
 
   /* ---- Movimenti ---- */
@@ -4018,6 +4212,7 @@ function accSave() {
   if (!a) { a = { id: uid(), name, kind: 'liq', open: 0, inTotal: true, archived: false }; S.meta.accounts.push(a); }
   Object.assign(a, { name, kind: val('a-kind'), open: isFinite(open) ? round2(open) : 0, inTotal: chk('a-in'), archived: chk('a-arch') });
   if (a.kind === 'inv' && $('#a-liq')) { const lv = val('a-liq'); if (lv) a.liq = lv; else delete a.liq; } else if (a.kind !== 'inv') delete a.liq;
+  if (!id && a.kind === 'liq' && !a.archived) { const h = H().find(x => x.auto); if (h && !h.link.includes(a.id)) { h.link.push(a.id); commitPat(); } }
   touch(); commitMeta();
   const al = num(val('a-align'));
   if (id && isFinite(al)) {
@@ -4069,7 +4264,7 @@ function openHold(id) {
   const liqAccs = S.meta.accounts.filter(a => !a.archived);
   openModal(mhead(h ? 'Modifica voce' : 'Nuova voce') + `<div class="form">${field('h-name', 'Nome', inp('h-name', h?.name || '', 'data-autofocus autocomplete="off"'))}
     <div class="frow">${field('h-cat', 'Categoria', `<select id="h-cat">${CATS.map(c => opt(c, c, (h?.cat || 'Stock-ETF') === c)).join('')}</select>`)}${field('h-plat', 'Piattaforma', `<select id="h-plat" data-add="Nuova piattaforma…"><option value="">Nessuna</option>${plats.map(p => opt(p, p, p === (h?.platform || ''))).join('')}</select>`)}</div>
-    ${field('h-isin', 'ISIN o ticker (per i prezzi)', inp('h-isin', h?.isin || '', 'placeholder="Codice ISIN o sigla" autocomplete="off"'))}
+    ${field('h-isin', 'Sigla per i prezzi (o ISIN)', inp('h-isin', h?.isin || '', 'placeholder="BORSA:SIGLA" autocomplete="off"'))}
     <div class="frow">${field('h-cost', `Costo iniziale al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-cost', h?.baseCost || 0, 'inputmode="decimal"'))}${field('h-val', `Valore al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-val', h?.baseValue || 0, 'inputmode="decimal"'))}</div>
     <div class="field"><span class="lab">Conti collegati (il valore si calcola dai saldi)</span><div class="chips">${liqAccs.map(a => `<label class="chip"><input type="checkbox" class="h-link" value="${esc(a.id)}" ${h?.link?.includes(a.id) ? 'checked' : ''}>${esc(a.name)}</label>`).join('')}</div></div>
     ${h && h.cat !== 'Liquidità' ? `<div class="frow">${field('h-sec', 'Settori (nome e % per riga)', `<textarea id="h-sec" placeholder="Settore 60\nAltro settore 40">${esc(wStr(h?.sectors))}</textarea>`)}${field('h-geo', 'Paesi (nome e % per riga)', `<textarea id="h-geo" placeholder="Paese 60\nAltro paese 40">${esc(wStr(h?.countries))}</textarea>`)}</div><p class="note" style="margin:-6px 0 0">${h?.geoSrc ? 'Fonte: ' + esc(h.geoSrc) + '. ' : ''}Serve all'analisi per settore e paese in Patrimonio > Diversificazione; le percentuali vengono riscalate a 100.</p>` : ''}
@@ -4123,11 +4318,11 @@ function retag(from, to) {
 }
 
 /* =====================================================================
-   ACCESSO: login Google, creazione e sblocco dell'archivio cifrato, recupero, uscita
+   ACCESSO: login Google, chiave dei dati presa dal Drive dell'utente, recupero, uscita
    ===================================================================== */
 const Gate = {
-  user: null, kdoc: null, step: '', tmp: null, busy: false, leaving: false, bc: null,
-  show(html) { const g = $('#gate'); g.innerHTML = `<div class="gate"><div class="gbrand"><span class="logo" role="img" aria-label="Finanze 360"></span><b>Finanze 360</b></div>${html}</div>`; g.hidden = false; root.classList.add('locked'); const f = g.querySelector('[data-autofocus]'); if (f) f.focus(); },
+  user: null, kdoc: null, secret: '', code: '', shared: false, keyOk: '', logging: null, step: '', tmp: null, busy: false, leaving: false, bc: null,
+  show(html, bare) { const g = $('#gate'); g.innerHTML = bare ? html : `<div class="gate"><div class="gbrand"><span class="logo" role="img" aria-label="Finanze 360"></span><b>Finanze 360</b></div>${html}</div>`; g.hidden = false; root.classList.add('locked'); const f = g.querySelector('[data-autofocus]'); if (f) f.focus(); },
   hide() { const g = $('#gate'); g.hidden = true; g.innerHTML = ''; root.classList.remove('locked'); this.step = ''; this.tmp = null; },
   msg(t, bad = true) { const m = $('#gmsg'); if (m) { m.textContent = t || ''; m.classList.toggle('bad', !!bad); } },
   async work(label, f) {
@@ -4153,12 +4348,29 @@ const Gate = {
       this.user = { uid: u.uid, email: u.email || '' }; this.check();
     });
   },
+  /* l'anello in rilievo: ogni spicchio è una pila di sottili strati, alta quanto h */
+  ring() {
+    const seg = [[98, 30, '#ff7a33', '#f4520d', '#8f2a02'], [70, 16, '#fff6ea', '#ffd3aa', '#b98058'], [58, 36, '#ffc766', '#ff9a1f', '#a65300'], [82, 22, '#d9480f', '#a83306', '#4f1600'], [52, 10, '#ffab7a', '#f07f45', '#8e3c14']], C = 150, R = 112;
+    const pr = (a, r) => [C + r * Math.sin(a * Math.PI / 180), C - r * Math.cos(a * Math.PI / 180)].map(v => v.toFixed(1));
+    let a = 0; const S5 = seg.map(([w, h, c1, c2, side], i) => { const x = a + 1.6, y = a + w - 1.6, arc = r => `M${pr(x, r)} A${r},${r} 0 0 1 ${pr(y, r)}`; a += w; return { i, h, c1, c2, side, d: arc(R), hi: arc(R + 21.4) }; }), svg = (z, inner, c = '') => `<svg class="${c}" viewBox="0 0 300 300" style="--z:${z}">${inner}</svg>`;
+    let o = svg(0, `<circle cx="150" cy="150" r="112" fill="none" stroke="#000" stroke-width="56" opacity=".55"/>`, 'fl') + svg(0, '<text id="lgn" x="153" y="172" text-anchor="middle">360°</text>');
+    const step = 1.5; for (let z = 0; z <= 36; z += step) { const g = S5.filter(q => q.h > z + step / 2); if (g.length) o += svg(z, g.map(q => `<path d="${q.d}" style="stroke:color-mix(in srgb,${q.side} ${Math.round(100 - 45 * z / q.h)}%,${q.c2})"/>`).join('')); }
+    for (const q of S5) o += svg(q.h, `<defs><linearGradient id="lg${q.i}" x1="0" y1="0" x2="300" y2="300" gradientUnits="userSpaceOnUse"><stop offset=".1" stop-color="${q.c1}"/><stop offset=".9" stop-color="${q.c2}"/></linearGradient></defs><path d="${q.d}" stroke="url(#lg${q.i})"/><path class="hi" d="${q.hi}"/>`);
+    return `<div class="lgs" id="lgs" aria-hidden="true">${o}</div>`;
+  },
   login() {
     this.step = 'login';
-    this.show(`<div class="card"><h2>Accedi</h2><p class="fg2">I tuoi movimenti e il tuo patrimonio, cifrati prima di lasciare questo dispositivo: nessun altro può leggerli, nemmeno chi gestisce il sito.</p><button class="btn primary gbtn" data-act="gate-login">Accedi con Google</button><p class="note" id="gmsg" role="alert"></p></div>`);
+    this.show(`<div class="gate lgin"><div class="lg"><div class="lgm"><span class="logo"></span>Finanze 360</div><div class="lgring">${this.ring()}</div><div class="lgt"><h1>Tutti i tuoi soldi, in un giro solo.</h1><p>Conti, spese, risparmi e investimenti: tutto in un’unica app, senza saltare da una all’altra. E al sicuro, perché lo vedi solo tu.</p><button class="lgb" data-act="gate-login">Accedi con Google</button><p id="gmsg" role="alert"></p>${this.shBox()}<p class="small">Google ti chiederà il permesso di usare Drive: serve a custodire la tua chiave e il foglio dei prezzi. L’app vede solo i file che crea lei.</p></div></div></div>`, true);
+    const n = $('#lgn'), el = $('#lgs'); if (!n || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    /* un solo movimento: l'anello gira e si alza mentre il numero arriva a 360; poi segue appena il puntatore */
+    const t0 = performance.now(), lay = [...el.children].map(x => [x, +x.style.getPropertyValue('--z')]), f = t => { if (!el.isConnected) return; const p = Math.min(1, Math.max(0, (t - t0) / 1500)), e = 1 - Math.pow(1 - p, 4); for (const [x, z] of lay) if (z) x.style.setProperty('--z', (z * e).toFixed(2)); el.style.setProperty('--tx', (-150 * (1 - e)).toFixed(2)); n.textContent = Math.round(360 * e) + '°'; if (p < 1) requestAnimationFrame(f); else el.dataset.on = 1; }; requestAnimationFrame(f);
+    $('#gate').onpointermove = ev => { if (!el.dataset.on || ev.pointerType !== 'mouse') return; el.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1)'; el.style.setProperty('--tx', ((ev.clientX / innerWidth - .5) * 16).toFixed(1)); el.style.setProperty('--ty', ((.5 - ev.clientY / innerHeight) * 10).toFixed(1)); };
   },
-  /* la finestra di Google va aperta direttamente nel tocco, altrimenti i telefoni la bloccano */
-  signIn() { this.msg('Continua nella finestra di Google…', false); Fb.A.signInWithPopup(Fb.auth, Fb.provider).catch(e => this.msg('Accesso non riuscito: ' + fbMsg(e) + '.')); },
+  shBox() { return `<label class="toggle" style="margin-top:14px"><input type="checkbox" id="g-sh" ${this.shared ? 'checked' : ''}>Non è un mio dispositivo: non ricordarmi</label>`; },
+  signIn() {
+    this.shared = chk('g-sh'); this.msg('Continua nella finestra di Google…', false);
+    this.logging = Fb.A.signInWithPopup(Fb.auth, Fb.provider).then(r => Goo.take(r)).catch(e => this.msg('Accesso non riuscito: ' + fbMsg(e) + '.'));
+  },
 
   async check() {
     this.loading('Controllo il tuo archivio…'); const uid = this.user.uid;
@@ -4170,103 +4382,93 @@ const Gate = {
       try { k = await Local.get(uid + '/kd'); } catch (x) { } off = true;
       if (!k) { this.step = 'err'; return this.show(`<div class="card"><h2>Non riesco a collegarmi</h2><p class="fg2">Non posso controllare il tuo archivio: ${esc(fbMsg(e))}.</p><button class="btn primary gbtn" data-act="reload-page">Riprova</button></div>${this.who()}`); }
     }
+    if (this.logging) await this.logging; /* il permesso per Drive arriva insieme al login */
     if (!this.user || this.user.uid !== uid) return;
     if (!k) {
       /* le chiavi mancano: si crea un archivio nuovo solo se il server conferma che non ci sono dati */
       try { if (await Fb.hasData(uid)) { this.step = 'orphan'; return this.show(`<div class="card"><h2>Chiavi mancanti</h2><p class="fg2">Sul server ci sono dati cifrati ma non le chiavi per aprirli. Non li tocco. Se hai un backup, puoi eliminare tutto e ripartire da lì.</p><button class="btn danger gbtn" data-act="wipe-open">Elimina tutti i miei dati</button></div>${this.who()}`); } }
       catch (e) { this.step = 'err'; return this.show(`<div class="card"><h2>Non riesco a collegarmi</h2><p class="fg2">${esc(fbMsg(e))}.</p><button class="btn primary gbtn" data-act="reload-page">Riprova</button></div>${this.who()}`); }
       try { await Local.wipe(uid); } catch (e) { }
-      return this.setup();
+      return this.withDrive(() => this.begin());
     }
     this.kdoc = k; if (!off) try { await Local.put(uid + '/kd', k); } catch (e) { }
-    if (dev && dev.key && dev.kid === k.kid) { try { return await this.enter(dev.key, true); } catch (e) { } }
-    this.unlock();
+    if (dev && dev.key && dev.s && dev.kid === k.kid) {
+      let sec = ''; try { sec = await Vault.dec(dev.key, uid, 'local/chiave', k.kid, 0, dev.s); } catch (e) { }
+      if (sec) { this.secret = sec; await this.enter(dev.key, true); if (Goo.ok()) this.healSoon(); return; }
+    }
+    this.withDrive(() => this.openDrive());
   },
+  /* esegue f quando c'è il permesso per Drive; altrimenti lo chiede con un tocco */
+  async withDrive(f) {
+    if (!Goo.ok()) return this.resume(''); this.loading('Cerco la chiave nel tuo Google Drive…'); this.busy = true;
+    try { await f(); } catch (e) { this.badTok = /^g-/.test((e && e.code) || ''); this.resume(fbMsg(e)); }
+    this.busy = false;
+  },
+  resume(why) {
+    this.step = 'resume';
+    this.show(`<div class="card"><h2>${why ? 'Non riesco a usare Google Drive' : 'Conferma con Google'}</h2><p class="fg2">${why ? esc(why[0].toUpperCase() + why.slice(1)) + '. I tuoi dati non sono stati toccati.' : 'La chiave dei tuoi dati è nel tuo Google Drive: conferma l’accesso per usarla su questo dispositivo.'}</p><button class="btn primary gbtn" data-act="drive-go">Continua con Google</button>${this.shBox()}<p class="note" id="gmsg" role="alert"></p></div>${this.who()}`);
+  },
+  driveGo() { this.shared = chk('g-sh'); if (this.badTok) Goo.tok = ''; const p = Goo.need(); p.catch(() => { }); this.work('Continua nella finestra di Google…', async () => { await p; setTimeout(() => this.check(), 0); }); },
+  /* ---- primo accesso: prima si salvano e rileggono le due copie, solo dopo si crea l'archivio ---- */
+  async begin() {
+    this.loading('Preparo il tuo archivio protetto…'); const uid = this.user.uid, s = Keys.newSecret(), r = await Vault.create(uid, s);
+    await Keys.putHidden(r.kdoc.kid, s); await Keys.putVisible(r.kdoc.kid, r.code);
+    const o = await Fb.put(uid, 'sec/keys', 0, r.kdoc); if (o && !(o.d && o.d.kid === r.kdoc.kid)) return this.check();
+    this.keyOk = todayStr(); this.code = r.code; await this.opened(r.kdoc, s, await Vault.open(r.kdoc, uid, 'pass', s, false));
+  },
+  /* ---- dispositivo nuovo: basta una delle due copie ---- */
+  async openDrive() {
+    const uid = this.user.uid, k = this.kdoc, a = await Keys.readAll(k.kid);
+    for (const x of a.hid) { const d = await Keys.works(k, uid, 'pass', x.s); if (d) { await this.opened(k, x.s, d); this.healSoon(); return; } }
+    for (const x of a.vis) if (await Keys.works(k, uid, 'rec', x.s)) return this.renew('rec', x.s);
+    this.noKey();
+  },
+  /* si entra con il codice di riserva o con la vecchia passphrase: si ripristinano le copie senza toccare i dati */
+  async renew(kind, old) {
+    const uid = this.user.uid; let r;
+    if (kind === 'rec') { const p = await Keys.peek(uid, this.kdoc, await Vault.open(this.kdoc, uid, 'rec', old, false)); r = await Keys.heal(uid, this.kdoc, [p.ks], [p.kr, old]); }
+    else { const s = Keys.newSecret(), w = await Vault.rewrap(this.kdoc, uid, 'pass', old, { pass: s, code: true }); await Keys.putHidden(w.kdoc.kid, s); await Keys.putVisible(w.kdoc.kid, w.code); await this.saveKeys(w.kdoc); r = { kdoc: w.kdoc, secret: s, code: w.code }; }
+    this.keyOk = todayStr(); this.code = r.code; await this.opened(r.kdoc, r.secret, await Vault.open(r.kdoc, uid, 'pass', r.secret, false));
+  },
+  async opened(kdoc, s, dek) { this.kdoc = kdoc; this.secret = s; try { await Local.put(this.user.uid + '/kd', kdoc); } catch (e) { } const rem = !this.shared && await this.remember(true, dek); await this.enter(dek, rem); },
+  noKey() {
+    this.step = 'nokey';
+    this.show(`<div class="card form"><h2>Serve la chiave di riserva</h2><p class="fg2" style="margin:0">Nel tuo Google Drive non trovo una chiave valida per questi dati. Non li ho toccati. Puoi riaprirli così:</p><ul class="fg2" style="margin:0;padding-left:20px"><li>apri l’app da un dispositivo che usavi già: la chiave viene ricreata da lì;</li><li>scrivi qui il codice della chiave di riserva, se l’hai stampato o copiato;</li><li>se avevi creato una passphrase, scrivila qui: serve questa sola volta.</li></ul>${this.pw('g-rec', 'Codice o vecchia passphrase', 'data-autofocus')}<button class="btn primary gbtn" data-act="nokey-go">Apri i miei dati</button><p class="note" id="gmsg" role="alert"></p><button class="glink" data-act="drive-again">Cerca di nuovo nel Drive</button></div>${this.who()}`);
+  },
+  noKeyGo() {
+    const t = val('g-rec').trim(); if (!t) return this.msg('Scrivi il codice o la passphrase.');
+    this.work('Controllo…', async () => {
+      const uid = this.user.uid, code = Vault.normCode(t).length === 32 ? t : '';
+      const kind = code && await Keys.works(this.kdoc, uid, 'rec', code) ? 'rec' : await Keys.works(this.kdoc, uid, 'pass', t) ? 'pass' : ''; if (!kind) throw { code: 'wrong-secret', what: 'Non corrisponde: controlla e riprova.' };
+      await this.renew(kind, t);
+    });
+  },
+  /* controllo silenzioso delle copie, quando c'è già il permesso */
+  async healSoon() { try { await this.healNow(); } catch (e) { } },
+  async healNow() {
+    const k = S.meta && !S.stale ? settings() : await Keys.peek(Store.uid, Store.kdoc, Store.dek);
+    const r = await Keys.heal(Store.uid, Store.kdoc, [this.secret, k.ks], [this.code, k.kr]); if (Store.closed) return r;
+    this.code = r.code; if (r.secret !== this.secret) { this.secret = r.secret; if (Store.remember) await this.remember(true, Store.dek); }
+    if (r.kdoc !== Store.kdoc) { Store.kdoc = r.kdoc; Store.keep('kd', r.kdoc); }
+    this.keyOk = todayStr(); this.markKey(); return r;
+  },
+  /* data dell'ultimo controllo e segreto aggiornato, dentro le impostazioni cifrate */
+  stamp() { const s = settings(); if (!this.keyOk || (s.keyCheck === this.keyOk && s.ks === this.secret && (!this.code || s.kr === this.code))) return false; s.keyCheck = this.keyOk; s.ks = this.secret; if (this.code) s.kr = this.code; return true; },
+  markKey() { if (!Store.closed && S.meta && S.ready && !S.stale && this.stamp()) commitMeta(); },
   async enter(dek, remember) {
     const u = this.user; await Store.open({ uid: u.uid, email: u.email, kdoc: this.kdoc, dek, remember });
-    this.hide(); this.kdoc = null; UI.view = 'home'; render();
+    this.hide(); this.kdoc = null; UI.view = 'home'; render(); this.markKey();
   },
-  async remember(on, dek) { const k = this.user.uid + '/dev'; try { if (on) await Local.put(k, { kid: (this.kdoc || Store.kdoc).kid, key: dek }); else await Local.del(k); return true; } catch (e) { return false; } },
+  async remember(on, dek) {
+    const uid = this.user.uid, kid = (this.kdoc || Store.kdoc).kid;
+    try { if (on) await Local.put(uid + '/dev', { kid, key: dek, s: await Vault.enc(dek, uid, 'local/chiave', kid, 0, this.secret) }); else await Local.del(uid + '/dev'); return true; } catch (e) { return false; }
+  },
 
   /* ---- campi comuni ---- */
   pw: (id, label, extra = '') => `<div class="field"><label for="${esc(id)}">${label}</label><div class="pwrow"><input id="${id}" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore ${extra}><button type="button" class="iconbtn" data-act="pw-eye" data-for="${esc(id)}" aria-label="Mostra o nascondi">${ic('eye')}</button></div></div>`,
-  newPass() {
-    return `<div class="gsug"><span class="note">Proposta casuale</span><b id="g-sug" class="sel">${esc(Vault.suggest())}</b><div class="toolbar" style="margin:8px 0 0"><button type="button" class="btn sm" data-act="pw-sug">Un’altra</button><button type="button" class="btn sm" data-act="pw-use">Usa questa</button></div></div>` +
-      this.pw('g-p1', 'Nuova passphrase', 'data-autofocus') + this.pw('g-p2', 'Ripeti la passphrase') + `<p class="note" id="g-hint" style="margin:0">Almeno 16 caratteri: meglio quattro o più parole a caso.</p>`;
-  },
-  readNew(old) {
-    const a = val('g-p1'), b = val('g-p2'), w = Vault.weak(a, this.user.email);
-    if (w) { this.msg(w); return ''; }
-    if (Vault.normPass(a) !== Vault.normPass(b)) { this.msg('Le due passphrase non coincidono.'); return ''; }
-    if (old !== undefined && Vault.normPass(old) === Vault.normPass(a)) { this.msg('La nuova passphrase è uguale a quella attuale.'); return ''; }
-    return a;
-  },
-  remBox: on => `<label class="toggle"><input type="checkbox" id="g-rem" ${on ? 'checked' : ''}>Ricorda questo dispositivo (solo se è tuo e protetto da un blocco schermo)</label>`,
-  codeView(code, act, what) {
-    return `<p class="fg2">Se dimentichi la passphrase, solo questo codice può riaprire i dati. Lo vedi <b>una volta sola</b>: scrivilo su carta o nel tuo gestore di password, non in chat o email.</p><div class="gcode sel" id="g-code">${esc(code)}</div><div class="toolbar"><button type="button" class="btn sm" data-act="code-copy">${ic('copy')}Copia</button></div>` +
-      `<div class="field"><label for="g-chk">Per conferma, riscrivi gli ultimi 8 caratteri</label><input id="g-chk" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>` +
-      `<div class="gwarn">${ic('alert')}<span>Se perdi sia la passphrase sia il codice, i dati sono <b>irrecuperabili</b>: nessuno può ripristinarli.</span></div><button class="btn primary gbtn" data-act="${act}">${what}</button><p class="note" id="gmsg" role="alert"></p>`;
-  },
-  codeOk(code) { if (Vault.normCode(val('g-chk')) === Vault.normCode(code).slice(-8)) return true; this.msg('Gli ultimi 8 caratteri non corrispondono: controlla di aver salvato il codice.'); return false; },
-
-  /* ---- primo accesso ---- */
-  setup() {
-    this.step = 'setup';
-    this.show(`<div class="card form"><h2>Crea la tua passphrase</h2><p class="fg2" style="margin:0">Serve ad aprire i tuoi dati, in aggiunta all’accesso Google. Non viene mai inviata né salvata: ricordarla spetta a te.</p>${this.newPass()}${this.remBox(false)}<div class="gwarn">${ic('alert')}<span>Persi passphrase e codice di recupero, i dati sono <b>irrecuperabili</b>.</span></div><button class="btn primary gbtn" data-act="setup-go">Continua</button><p class="note" id="gmsg" role="alert"></p></div>${this.who()}`);
-  },
-  setupGo() {
-    const p = this.readNew(); if (!p) return; const rem = chk('g-rem');
-    this.work('Preparo le chiavi…', async () => {
-      const r = await Vault.create(this.user.uid, p), dek = await Vault.open(r.kdoc, this.user.uid, 'pass', p, false);
-      this.tmp = { ...r, dek, rem }; this.step = 'setup2';
-      this.show(`<div class="card form"><h2>Codice di recupero</h2>${this.codeView(r.code, 'setup-done', 'Ho salvato il codice, apri l’app')}</div>`);
-    });
-  },
-  setupDone() {
-    const t = this.tmp; if (!t || !this.codeOk(t.code)) return;
-    this.work('Creo l’archivio…', async () => {
-      const o = await Fb.put(this.user.uid, 'sec/keys', 0, t.kdoc);
-      if (o && !(o.d && o.d.kid === t.kdoc.kid)) { this.tmp = null; toast('L’archivio esiste già: è stato creato da un altro dispositivo'); return this.check(); }
-      this.kdoc = t.kdoc; try { await Local.put(this.user.uid + '/kd', t.kdoc); } catch (e) { }
-      if (t.rem) await this.remember(true, t.dek);
-      await this.enter(t.dek, t.rem);
-    });
-  },
-  /* ---- sblocco ---- */
-  unlock() {
-    this.step = 'unlock';
-    this.show(`<div class="card form"><h2>Sblocca i tuoi dati</h2>${this.pw('g-pass', 'Passphrase', 'data-autofocus')}${this.remBox(false)}<button class="btn primary gbtn" data-act="unlock-go">Sblocca</button><p class="note" id="gmsg" role="alert"></p><button class="glink" data-act="recover-open">Ho dimenticato la passphrase</button></div>${this.who()}`);
-  },
-  unlockGo() {
-    const p = val('g-pass'), rem = chk('g-rem'); if (!p) return this.msg('Scrivi la passphrase.');
-    this.work('Controllo la passphrase…', async () => {
-      let dek; try { dek = await Vault.open(this.kdoc, this.user.uid, 'pass', p, false); } catch (e) { if (e.code === 'wrong-secret') e.what = 'Passphrase errata.'; throw e; }
-      if (rem) await this.remember(true, dek);
-      await this.enter(dek, rem);
-    });
-  },
-  /* ---- recupero con il codice ---- */
-  recover() {
-    this.step = 'recover';
-    this.show(`<div class="card form"><h2>Recupera l’accesso</h2><p class="fg2" style="margin:0">Scrivi il codice di recupero e scegli una nuova passphrase. I dati restano quelli di prima.</p><div class="field"><label for="g-rec">Codice di recupero</label><input id="g-rec" autocomplete="off" autocapitalize="characters" spellcheck="false" data-autofocus></div>${this.newPass().replace('data-autofocus', '')}<button class="btn primary gbtn" data-act="recover-go">Continua</button><p class="note" id="gmsg" role="alert"></p><button class="glink" data-act="unlock-back">Torna indietro</button></div>${this.who()}`);
-  },
-  recoverGo() {
-    const c = val('g-rec'); if (Vault.normCode(c).length !== 32) return this.msg('Il codice ha 32 caratteri (8 gruppi da 4).');
-    const p = this.readNew(); if (!p) return;
-    this.work('Controllo il codice…', async () => {
-      let r; try { r = await Vault.rewrap(this.kdoc, this.user.uid, 'rec', c, { pass: p, code: true }); } catch (e) { if (e.code === 'wrong-secret') e.what = 'Codice di recupero errato.'; throw e; }
-      const dek = await Vault.open(r.kdoc, this.user.uid, 'pass', p, false);
-      this.tmp = { ...r, dek }; this.step = 'recover2';
-      this.show(`<div class="card form"><h2>Nuovo codice di recupero</h2><p class="note" style="margin:0">Il codice appena usato smette di funzionare quando confermi questo.</p>${this.codeView(r.code, 'recover-done', 'Ho salvato il codice, apri l’app')}</div>`);
-    });
-  },
   async saveKeys(kdoc) {
     const o = await Fb.put(this.user.uid, 'sec/keys', kdoc.ver - 1, kdoc);
     if (o && !(o.d && Vault.hex(o.d.pass.iv) === Vault.hex(kdoc.pass.iv) && Vault.hex(o.d.rec.iv) === Vault.hex(kdoc.rec.iv))) throw { code: 'keys-changed' };
-  },
-  recoverDone() {
-    const t = this.tmp; if (!t || !this.codeOk(t.code)) return;
-    this.work('Salvo le nuove chiavi…', async () => { await this.saveKeys(t.kdoc); this.kdoc = t.kdoc; try { await Local.put(this.user.uid + '/kd', t.kdoc); } catch (e) { } await this.enter(t.dek, false); });
   },
   /* ---- le chiavi sul server sono cambiate o sparite: archivio eliminato altrove ---- */
   reset() {
@@ -4281,6 +4483,10 @@ const Gate = {
       return openModal(mhead('Ci sono modifiche non salvate') + `<p class="fg2">${Store.pend.size === 1 ? 'Una sezione non è ancora arrivata' : Store.pend.size + ' sezioni non sono ancora arrivate'} al server: ${esc([...Store.pend.keys()].map(pathName).join(', '))}. Uscendo, la copia su questo dispositivo viene cancellata e <b>queste modifiche si perdono</b>.</p>` +
         mfoot(`<button class="btn danger" data-act="logout-force">Esci comunque</button>`, `<button class="btn" data-act="export-json">Scarica un backup</button><button class="btn primary" data-act="logout-retry">Riprova a salvare</button>`));
     }
+    if (!Store.closed && S.meta && (!settings().keyCheck || dayAdd(settings().keyCheck, 30) < todayStr())) {
+      MS_STATE = { kind: 'logout' };
+      return openModal(mhead('Prima controllo la chiave') + `<p class="fg2">Uscendo cancello la chiave da questo dispositivo. È da un po’ che non verifico le copie nel tuo Google Drive: conviene farlo ora.</p><p class="note" id="gmsg" role="alert"></p>` + mfoot('<button class="btn danger" data-act="logout-force">Esci senza controllare</button>', '<button class="btn primary" data-act="logout-check">Controlla ed esci</button>'));
+    }
     return this.leave();
   },
   async leave() {
@@ -4292,35 +4498,18 @@ const Gate = {
 };
 
 /* ---------- sicurezza dalle Impostazioni ---------- */
-function openPassChange() {
-  MS_STATE = { kind: 'pass' };
-  openModal(mhead('Cambia passphrase') + `<div class="form">${Gate.pw('g-old', 'Passphrase attuale')}${Gate.newPass().replace('data-autofocus', '')}<p class="note" style="margin:0">I dati e il codice di recupero restano validi. Se pensi che qualcuno conosca la passphrase attuale, dopo il cambio genera anche un nuovo codice.</p><p class="note" id="gmsg" role="alert"></p></div>` + mfoot('', '<button class="btn primary" data-act="pass-save">Cambia</button>'));
+function openKeys() {
+  MS_STATE = { kind: 'keys' }; const d = settings().keyCheck;
+  openModal(mhead('Chiave dei dati') + `<p class="fg2">I tuoi dati si aprono con una chiave conservata in più copie. Ne basta una; se ne sparisce una, l’app la ricrea.</p><div class="list"><div class="row"><div class="main1"><div class="t1">Spazio nascosto del tuo Google Drive</div><div class="t2" style="white-space:normal">Copia principale, invisibile e fuori dalla portata delle altre app</div></div></div><div class="row"><div class="main1"><div class="t1" style="white-space:normal">File “chiave di riserva” nel tuo Drive</div><div class="t2" style="white-space:normal">Non eliminarlo e non condividerlo. Puoi stamparlo.</div></div></div><div class="row"><div class="main1"><div class="t1">Questo dispositivo</div><div class="t2">${Store.remember ? 'Copia presente, cifrata' : 'Nessuna copia: dispositivo non ricordato'}</div></div></div></div><p class="note" id="gmsg" role="alert">${d ? 'Ultimo controllo: ' + fmtDate(d) + '.' : 'Copie non ancora controllate.'}</p>` + mfoot('', '<button class="btn primary" data-act="keys-check">Controlla ora</button>'));
 }
-function passSave() {
-  const old = val('g-old'); if (!old) return Gate.msg('Scrivi la passphrase attuale.'); const p = Gate.readNew(old); if (!p) return;
-  Gate.work('Aggiorno la chiave…', async () => {
-    let r; try { r = await Vault.rewrap(Store.kdoc, Store.uid, 'pass', old, { pass: p }); } catch (e) { if (e.code === 'wrong-secret') e.what = 'La passphrase attuale è errata.'; throw e; }
-    await Gate.saveKeys(r.kdoc); Store.kdoc = r.kdoc; Store.keep('kd', r.kdoc); closeModal(); toast('Passphrase cambiata');
-  });
-}
-function openCodeNew() {
-  MS_STATE = { kind: 'code' };
-  openModal(mhead('Nuovo codice di recupero') + `<div class="form"><p class="note" style="margin:0">Il codice attuale smetterà di funzionare.</p>${Gate.pw('g-old', 'Passphrase', 'data-autofocus')}<p class="note" id="gmsg" role="alert"></p></div>` + mfoot('', '<button class="btn primary" data-act="code-go">Genera</button>'));
-}
-function codeGo() {
-  const old = val('g-old'); if (!old) return Gate.msg('Scrivi la passphrase.');
-  Gate.work('Genero il codice…', async () => {
-    let r; try { r = await Vault.rewrap(Store.kdoc, Store.uid, 'pass', old, { code: true }); } catch (e) { if (e.code === 'wrong-secret') e.what = 'Passphrase errata.'; throw e; }
-    MS_STATE = { kind: 'code2', r }; openModal(mhead('Nuovo codice di recupero') + `<div class="form">${Gate.codeView(r.code, 'code-done', 'Ho salvato il codice')}</div>`);
-  });
-}
-function codeDone() {
-  const r = MS_STATE && MS_STATE.r; if (!r || !Gate.codeOk(r.code)) return;
-  Gate.work('Salvo…', async () => { await Gate.saveKeys(r.kdoc); Store.kdoc = r.kdoc; Store.keep('kd', r.kdoc); closeModal(); toast('Nuovo codice di recupero attivo'); });
+/* controlla le copie e poi, se richiesto, prosegue */
+function keysCheck(then) {
+  const p = Goo.need(); p.catch(() => { });
+  Gate.work('Controllo le copie…', async () => { await p; const r = await Gate.healNow(); Gate.msg(r.fixed.length ? 'Ho ricreato la copia ' + r.fixed.join(' e quella ') + '. Ora è tutto a posto.' : 'Tutte le copie sono presenti e funzionano.', false); if (then) { if (Store.pend.size) await Store.saved(); await then(); } });
 }
 function openWipe() {
   MS_STATE = { kind: 'wipe' };
-  openModal(mhead('Elimina tutti i miei dati') + `<p class="fg2">Cancello dal server e da questo dispositivo movimenti, conti, patrimonio, gruppi, impostazioni e chiavi. <b>Non si può annullare</b>, e il codice di recupero non servirà più.</p>` +
+  openModal(mhead('Elimina tutti i miei dati') + `<p class="fg2">Cancello dal server e da questo dispositivo movimenti, conti, patrimonio, gruppi, impostazioni e chiavi. <b>Non si può annullare</b>.</p>` +
     mfoot(S.meta ? `<button class="btn" data-act="export-json">Scarica prima un backup</button>` : '', `<button class="btn danger" data-act="wipe-next">Continua</button>`));
 }
 function wipeNext() {
@@ -4334,30 +4523,133 @@ function wipeGo() {
     Gate.leaving = true; Store.close();
     try { await withTimeout(Fb.wipe(uid), 60000); } catch (e) { Gate.leaving = false; closeModal(); Gate.show(`<div class="card"><h2>Cancellazione non completata</h2><p class="fg2">${esc(fbMsg(e))}. Una parte dei dati può essere ancora sul server: riapri l’app e ripeti l’operazione.</p><button class="btn primary gbtn" data-act="reload-page">Riapri</button></div>`); return; }
     try { await Local.wipe(uid); } catch (e) { }
+    try { if (Goo.ok()) { const a = await Keys.readAll((Store.kid || (Gate.kdoc || {}).kid)); for (const x of [...a.hid, ...a.vis]) await Goo.del(x.id); } } catch (e) { }
     try { Gate.bc && Gate.bc.postMessage({ out: uid }); } catch (e) { }
     /* toglie anche l'utente da Firebase Authentication; Google può richiedere un accesso recente: in quel caso resta solo l'email */
     try { await withTimeout(Fb.A.deleteUser(Fb.auth.currentUser), 8000); } catch (e) { try { await Fb.A.signOut(Fb.auth); } catch (x) { } }
-    closeModal(); Gate.show('<div class="card"><h2>Dati eliminati</h2><p class="fg2">Non resta nulla sul server né su questo dispositivo.</p><button class="btn primary gbtn" data-act="reload-page">Torna all’accesso</button></div>');
+    closeModal(); Gate.show('<div class="card"><h2>Dati eliminati</h2><p class="fg2">Non resta nulla sul server né su questo dispositivo. Se nel tuo Google Drive vedi ancora file “Finanze 360”, puoi eliminarli.</p><button class="btn primary gbtn" data-act="reload-page">Torna all’accesso</button></div>');
   });
 }
 function accountCard() {
-  return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Account e sicurezza</h3><span class="sub">${esc(Store.email)}</span></div><p class="note" style="margin:0 0 12px">I dati sono cifrati su questo dispositivo prima dell’invio. Persi passphrase e codice di recupero, sono irrecuperabili.</p>` +
-    `<label class="toggle" style="margin-bottom:12px"><input type="checkbox" data-act-change="dev-rem" ${Store.remember ? 'checked' : ''}>Ricorda questo dispositivo (non chiede la passphrase a ogni apertura)</label>` +
-    `<div class="toolbar" style="margin:0"><button class="btn" data-act="pass-open">Cambia passphrase</button><button class="btn" data-act="code-open">Nuovo codice di recupero</button><button class="btn" data-act="logout">Esci</button><button class="btn danger" data-act="wipe-open">${ic('trash')}Elimina tutti i miei dati</button></div></div>`;
+  return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Account e sicurezza</h3><span class="sub">${esc(Store.email)}</span></div><p class="note" style="margin:0 0 12px">I dati sono cifrati prima dell’invio. La chiave è nel tuo Google Drive, in due copie: chi gestisce il sito non può leggerli.</p>` +
+    `<label class="toggle" style="margin-bottom:12px"><input type="checkbox" data-act-change="dev-rem" ${Store.remember ? 'checked' : ''}>Ricorda questo dispositivo (si apre senza chiedere conferma a Google)</label>` +
+    `<div class="toolbar" style="margin:0"><button class="btn" data-act="keys-open">Controlla la chiave dei dati</button><button class="btn" data-act="logout">Esci</button><button class="btn danger" data-act="wipe-open">${ic('trash')}Elimina tutti i miei dati</button></div></div>`;
 }
 function gateRegister() {
   Object.assign(ACT, {
     'gate-login': () => Gate.signIn(), logout: () => Gate.logout(), 'logout-now': () => Gate.leave(), 'logout-force': el => arm(el, () => Gate.leave()),
     'logout-retry': async () => { closeModal(); retrySave(); try { await Store.saved(); toast('Tutto salvato: ora puoi uscire'); } catch (e) { toast('Non ancora salvato: ' + fbMsg(e)); } },
-    'setup-go': () => Gate.setupGo(), 'setup-done': () => Gate.setupDone(), 'unlock-go': () => Gate.unlockGo(), 'recover-open': () => Gate.recover(), 'unlock-back': () => Gate.unlock(), 'recover-go': () => Gate.recoverGo(), 'recover-done': () => Gate.recoverDone(),
+    'drive-go': () => Gate.driveGo(), 'drive-again': () => { Goo.tok = ''; Gate.resume(''); }, 'nokey-go': () => Gate.noKeyGo(), 'keys-open': openKeys, 'keys-check': () => keysCheck(), 'logout-check': () => keysCheck(() => Gate.leave()), 'px-fetch': pxFetch, 'backup-drive': backupDrive,
     'pw-eye': el => { const i = document.getElementById(el.dataset.for); if (i) { i.type = i.type === 'password' ? 'text' : 'password'; el.innerHTML = ic(i.type === 'password' ? 'eye' : 'eyeoff'); } },
-    'pw-sug': () => { $('#g-sug').textContent = Vault.suggest(); }, 'pw-use': () => { const s = $('#g-sug').textContent; ['g-p1', 'g-p2'].forEach(i => { const e = document.getElementById(i); e.value = s; }); Gate.msg('Annotala prima di continuare: non verrà più mostrata.', false); },
-    'code-copy': async () => { try { await navigator.clipboard.writeText($('#g-code').textContent); toast('Codice copiato: incollalo in un posto sicuro'); } catch (e) { toast('Copia non riuscita: scrivilo a mano'); } },
-    'pass-open': openPassChange, 'pass-save': passSave, 'code-open': openCodeNew, 'code-go': codeGo, 'code-done': codeDone, 'wipe-open': openWipe, 'wipe-next': wipeNext, 'wipe-go': wipeGo,
+    'wipe-open': openWipe, 'wipe-next': wipeNext, 'wipe-go': wipeGo,
     'conf-open': openConf, 'conf-pick': el => { const p = MS_STATE.path; closeModal(); Store.resolve(p, el.dataset.v); toastOk('Conflitto risolto'); if (Store.conf.size) openConf(); }
   });
-  Object.assign(CHG, { 'dev-rem': async el => { const on = el.checked, ok = await Gate.remember(on, Store.dek); Store.remember = on && ok; if (on && !ok) { el.checked = false; toast('Questo browser non permette di ricordare il dispositivo'); } else toast(on ? 'Dispositivo ricordato fino all’uscita' : 'Alla prossima apertura servirà la passphrase'); } });
-  document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !e.target.closest('#gate, #modal')) return; const k = { 'g-pass': 'unlock-go', 'g-p2': { setup: 'setup-go', recover: 'recover-go' }[Gate.step] || 'pass-save', 'g-chk': { setup2: 'setup-done', recover2: 'recover-done' }[Gate.step] || 'code-done', 'w-ok': 'wipe-go' }[e.target.id]; if (k && ACT[k]) { e.preventDefault(); ACT[k](e.target); } });
+  Object.assign(CHG, { 'dev-rem': async el => { const on = el.checked, ok = await Gate.remember(on, Store.dek); Store.remember = on && ok; if (on && !ok) { el.checked = false; toast('Questo browser non permette di ricordare il dispositivo'); } else toast(on ? 'Dispositivo ricordato fino all’uscita' : 'Alla prossima apertura servirà la conferma di Google'); } });
+  document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !e.target.closest('#gate, #modal')) return; const k = { 'g-rec': 'nokey-go', 'w-ok': 'wipe-go' }[e.target.id]; if (k && ACT[k]) { e.preventDefault(); ACT[k](e.target); } });
+}
+
+/* =====================================================================
+   CONFIGURAZIONE GUIDATA per chi parte da zero.
+   Le risposte restano in memoria (WZ): si salva tutto insieme, solo all'ultimo passo.
+   ===================================================================== */
+const WZ_CATS = [ /* nome, gruppo, già scelta */
+  ['Alimentari', 'Spese quotidiane', 1], ['Ristoranti e bar', 'Spese quotidiane', 1], ['Svago', 'Spese quotidiane', 1], ['Abbigliamento', 'Spese quotidiane', 1], ['Cura personale', 'Spese quotidiane', 0], ['Regali', 'Spese quotidiane', 0],
+  ['Affitto o mutuo', 'Casa', 1], ['Bollette', 'Casa', 1], ['Casa e arredo', 'Casa', 0], ['Carburante', 'Trasporto', 1], ['Mezzi pubblici', 'Trasporto', 1], ['Auto e moto', 'Trasporto', 0],
+  ['Salute', 'Salute', 1], ['Abbonamenti', 'Abbonamenti', 1], ['Telefono e internet', 'Abbonamenti', 1], ['Viaggi', 'Vacanze', 1], ['Studio e corsi', 'Istruzione', 0], ['Tasse e commissioni', 'Spese finanziarie', 0], ['Beneficenza', 'Beneficenza', 0], ['Figli', 'Altro', 0], ['Animali', 'Altro', 0], ['Altre spese', 'Altro', 1]
+];
+const WZ_INC = [['Stipendio', 1], ['Lavoro autonomo', 0], ['Pensione', 0], ['Regali ricevuti', 0], ['Vendite', 0], ['Interessi e dividendi', 0], ['Altre entrate', 1]];
+const WZ_INV = { 'Stock-ETF': 'Azioni, ETF e fondi', 'Bond': 'Obbligazioni e BTP', 'Crypto': 'Criptovalute', 'Real Estate': 'Immobili', 'Altri investimenti': 'Altro' };
+const WZ_STEPS = ['Conti', 'Categorie', 'Budget', 'Risparmio', 'Investimenti', 'Riepilogo'];
+let WZ = null;
+/* voce di patrimonio che segue da sola i saldi dei conti */
+const liqHold = ids => ({ id: 'conti-collegati', name: 'Conti', cat: 'Liquidità', platform: '', baseCost: 0, baseValue: 0, values: {}, contrib: {}, link: ids, credit: false, archived: false, auto: true });
+function wzStart() {
+  WZ = { step: 0, acc: [{ n: 'Conto corrente', m: '' }, { n: 'Contanti', m: '' }], e: WZ_CATS.map(([n, g, on]) => ({ n, g, on: !!on, b: '' })), i: WZ_INC.map(([n, on]) => ({ n, on: !!on })), inc: '', em: true, months: '3', gn: '', gm: '', gd: '', inv: [], err: '' };
+  wzGo(0);
+}
+function wzGo(n) { WZ.step = n; WZ.err = ''; render(); window.scrollTo(0, 0); }
+const wzNum = s => { const t = String(s || '').trim(); return t ? num(t) : 0; };
+const wzIn = (k, v, extra = '') => `<input data-wz="${k}" id="wz-${k.replace(/\./g, '-')}" value="${esc(v)}" autocomplete="off" ${extra}>`;
+const wzMoney = (k, v, lab, ph = '0,00') => wzIn(k, v, `inputmode="decimal" placeholder="${ph}" aria-label="${esc(lab)}"`);
+const wzRm = (k, i, lab) => `<button class="iconbtn" data-act="wz-rm" data-k="${k}" data-i="${i}" aria-label="Togli ${esc(lab)}">${ic('trash')}</button>`;
+const wzChips = k => `<div class="chips">${WZ[k].map((c, i) => `<button class="chip" data-act="wz-cat" data-k="${k}" data-i="${i}" aria-pressed="${c.on}">${c.on ? ic('check', 'wzc') : ''}${esc(c.n)}</button>`).join('')}</div><div class="wzadd"><input id="wz-new-${k}" placeholder="Aggiungi una tua categoria" autocomplete="off" aria-label="Nuova categoria"><button class="btn" data-act="wz-addcat" data-k="${k}">Aggiungi</button></div>`;
+function wzBudgetNote() {
+  const t = sum(WZ.e.filter(c => c.on), c => wzNum(c.b) || 0), inc = wzNum(WZ.inc) || 0;
+  return !t ? 'Nessun limite impostato: puoi farlo anche più avanti.' : `Totale dei limiti: ${eur(t)} al mese.` + (inc > 0 ? (inc - t >= 0 ? ` Ti restano ${eur(inc - t)} da risparmiare.` : ` Superano le entrate di ${eur(t - inc)}.`) : '');
+}
+const WZ_BODY = [
+  () => ['Dove tieni i tuoi soldi?', 'Un conto è qualsiasi posto in cui hai denaro: banca, contanti, carta prepagata, conto deposito. Scrivi quanto c’è oggi: da qui in poi il saldo si aggiorna con i movimenti.',
+    `<div class="wzhead"><span>Nome</span><span>Saldo di oggi €</span></div>${WZ.acc.map((a, i) => `<div class="wzrow">${wzIn(`acc.${i}.n`, a.n, 'placeholder="Nome" aria-label="Nome del conto"')}${wzMoney(`acc.${i}.m`, a.m, 'Saldo di ' + a.n)}${WZ.acc.length > 1 ? wzRm('acc', i, a.n) : '<span></span>'}</div>`).join('')}<button class="btn sm" data-act="wz-add" data-k="acc">${ic('plus')}Aggiungi un conto</button><p class="note">Non sai il saldo esatto? Metti una cifra vicina: potrai allinearlo dopo. Conti di investimento e broker vanno al passo 5.</p>`],
+  () => ['Come vuoi dividere spese ed entrate?', 'Tocca le categorie per accenderle o spegnerle. Poche e chiare funzionano meglio: potrai cambiarle quando vuoi.',
+    `<div class="lab">Spese</div>${wzChips('e')}<div class="lab" style="margin-top:18px">Entrate</div>${wzChips('i')}`],
+  () => ['Vuoi darti dei limiti di spesa?', 'Il budget è quanto vuoi spendere al massimo ogni mese in una categoria. L’app ti avvisa quando ti avvicini. Compila solo quelle che ti interessano, anche nessuna.',
+    `<div class="field"><label for="wz-inc">Quanto ti entra di solito in un mese? (facoltativo, serve solo al calcolo qui sotto)</label>${wzMoney('inc', WZ.inc, 'Entrate mensili')}</div><div class="wzbud">${WZ.e.map((c, i) => c.on ? `<label class="wzb"><span>${esc(c.n)}</span>${wzMoney(`e.${i}.b`, c.b, 'Budget ' + c.n, '–')}</label>` : '').join('')}</div><p class="fg2" id="wz-bn" style="margin:0" aria-live="polite">${esc(wzBudgetNote())}</p>`],
+  () => ['Per cosa stai risparmiando?', 'I salvadanai mostrano a che punto sei. Non spostano soldi veri: servono solo a vedere i progressi.',
+    `<label class="toggle"><input type="checkbox" data-wz="em" ${WZ.em ? 'checked' : ''}>Segui un fondo di emergenza</label><p class="note" style="margin:0">Sono i soldi per gli imprevisti. Si misura in mesi di spese: molti puntano a 3–6.</p><div class="field" style="max-width:220px"><label for="wz-months">Mesi di spese da coprire</label>${wzIn('months', WZ.months, 'inputmode="numeric"')}</div>` +
+    `<div class="lab" style="margin-top:8px">Un obiettivo preciso (facoltativo)</div><div class="field"><label for="wz-gn">Per che cosa?</label>${wzIn('gn', WZ.gn, 'placeholder="Es. Vacanza al mare"')}</div><div class="frow"><div class="field"><label for="wz-gm">Quanto serve €</label>${wzMoney('gm', WZ.gm, 'Importo obiettivo')}</div><div class="field"><label for="wz-gd">Entro quando</label>${wzIn('gd', WZ.gd, 'type="date"')}</div></div>`],
+  () => ['Hai degli investimenti?', 'Se non ne hai, vai avanti. Altrimenti scrivi una riga per ogni strumento: quanto vale oggi e quanto ci hai messo in tutto. La differenza è il tuo rendimento.',
+    WZ.inv.map((v, i) => `<div class="wzinv"><div class="wzrow two">${wzIn(`inv.${i}.n`, v.n, 'placeholder="Nome, es. Fondo azionario" aria-label="Nome dell’investimento"')}${wzRm('inv', i, v.n || 'riga')}</div><div class="field"><label for="wz-inv-${i}-c">Tipo</label><select data-wz="inv.${i}.c" id="wz-inv-${i}-c">${Object.entries(WZ_INV).map(([k, l]) => opt(k, l, v.c === k)).join('')}</select></div><div class="frow"><div class="field"><label for="wz-inv-${i}-v">Valore di oggi €</label>${wzMoney(`inv.${i}.v`, v.v, 'Valore di oggi')}</div><div class="field"><label for="wz-inv-${i}-p">Versato in tutto €</label>${wzMoney(`inv.${i}.p`, v.p, 'Versato in tutto')}</div></div></div>`).join('') + `<button class="btn sm" data-act="wz-add" data-k="inv">${ic('plus')}Aggiungi un investimento</button>`],
+  () => {
+    const on = WZ.e.filter(c => c.on), b = on.filter(c => wzNum(c.b) > 0), r = (l, v, n) => `<div class="row"><div class="main1"><div class="t1">${l}</div><div class="t2" style="white-space:normal">${v}</div></div><button class="btn sm" data-act="wz-step" data-i="${n}">Modifica</button></div>`;
+    return ['Tutto pronto', 'Controlla e conferma. Ogni cosa si può cambiare anche dopo.',
+      `<div class="list">${r('Conti', WZ.acc.filter(a => a.n.trim()).map(a => esc(a.n) + ' ' + eur(wzNum(a.m))).join(' · '), 0)}${r('Categorie', `${on.length} di spesa, ${WZ.i.filter(c => c.on).length} di entrata`, 1)}${r('Budget', b.length ? `${b.length} categorie, ${eur(sum(b, c => wzNum(c.b)))} al mese` : 'nessuno', 2)}${r('Risparmio', [WZ.em ? `fondo di emergenza di ${esc(WZ.months)} mesi` : '', WZ.gn.trim() ? `${esc(WZ.gn)} (${eur(wzNum(WZ.gm))})` : ''].filter(Boolean).join(' · ') || 'nessun obiettivo', 3)}${r('Investimenti', WZ.inv.length ? WZ.inv.map(v => esc(v.n) + ' ' + eur(wzNum(v.v))).join(' · ') : 'nessuno', 4)}</div>`];
+  }
+];
+function wzView() {
+  const s = WZ.step, [t, d, body] = WZ_BODY[s](), last = s === WZ_STEPS.length - 1;
+  return `<div class="wz"><div class="note" style="display:flex;justify-content:space-between"><span>Passo ${s + 1} di ${WZ_STEPS.length} · ${WZ_STEPS[s]}</span><button class="glink" style="padding:0" data-act="wz-quit">Esci dalla guida</button></div><div class="prog" style="margin:8px 0 16px"><i style="width:${(s + 1) / WZ_STEPS.length * 100}%"></i></div>` +
+    `<div class="card form"><h2>${t}</h2><p class="fg2" style="margin:0">${d}</p>${body}<p class="bad" id="wz-err" role="alert" style="margin:0" ${WZ.err ? '' : 'hidden'}>${esc(WZ.err)}</p><div class="mf" style="margin-top:4px"><div>${s ? '<button class="btn" data-act="wz-back">Indietro</button>' : ''}</div><div class="r"><button class="btn primary" data-act="${last ? 'wz-done' : 'wz-next'}">${last ? 'Conferma e inizia' : 'Avanti'}</button></div></div></div></div>`;
+}
+/* controlla il passo: ritorna il problema da correggere, oppure '' */
+function wzCheck(s) {
+  const badN = (v, neg) => { const n = wzNum(v); return !isFinite(n) || (!neg && n < 0); };
+  if (s === 0) {
+    WZ.acc = WZ.acc.filter(a => a.n.trim() || String(a.m).trim()); if (!WZ.acc.length) { WZ.acc = [{ n: 'Conto corrente', m: '' }]; return 'Serve almeno un conto.'; }
+    for (const a of WZ.acc) { if (!a.n.trim()) return 'Dai un nome a ogni conto.'; if (badN(a.m, true)) return `Il saldo di “${a.n}” non è un numero.`; }
+    if (new Set(WZ.acc.map(a => sgNorm(a.n.trim()))).size < WZ.acc.length) return 'Due conti hanno lo stesso nome.';
+  }
+  if (s === 1) { if (!WZ.e.some(c => c.on)) return 'Scegli almeno una categoria di spesa.'; if (!WZ.i.some(c => c.on)) return 'Scegli almeno una categoria di entrata.'; }
+  if (s === 2) { if (badN(WZ.inc)) return 'Le entrate mensili non sono un numero.'; const x = WZ.e.find(c => c.on && badN(c.b)); if (x) return `Il budget di “${x.n}” non è un numero valido.`; }
+  if (s === 3) {
+    if (WZ.em && !(wzNum(WZ.months) > 0 && wzNum(WZ.months) <= 60)) return 'Scrivi quanti mesi di spese vuoi coprire, da 1 a 60.';
+    if ((WZ.gn.trim() || String(WZ.gm).trim()) && !(WZ.gn.trim() && wzNum(WZ.gm) > 0)) return 'Per l’obiettivo servono sia il nome sia l’importo. Se non lo vuoi, svuota i campi.';
+  }
+  if (s === 4) { WZ.inv = WZ.inv.filter(v => v.n.trim() || String(v.v).trim() || String(v.p).trim()); for (const v of WZ.inv) { if (!v.n.trim()) return 'Dai un nome a ogni investimento.'; if (!(wzNum(v.v) >= 0) || !String(v.v).trim()) return `Scrivi il valore di oggi di “${v.n}”.`; if (badN(v.p)) return `Il versato di “${v.n}” non è un numero valido.`; } }
+  return '';
+}
+function wzNext() { const s = WZ.step, e = wzCheck(s); if (e) { WZ.err = e; render(); const b = $('#wz-err'); if (b) b.scrollIntoView({ block: 'center' }); return; } wzGo(s + 1); }
+function wzDone() {
+  for (let i = 0; i < 5; i++) { const e = wzCheck(i); if (e) { wzGo(i); WZ.err = e; return render(); } }
+  const d = EMPTY_SEED(), M = d.meta, w = WZ, neutral = M.categories.filter(c => c.flag);
+  M.accounts = w.acc.map(a => ({ id: uid(), name: a.n.trim(), kind: 'liq', open: round2(wzNum(a.m)), inTotal: true, archived: false }));
+  const ex = w.e.filter(c => c.on).map((c, i) => ({ id: 'e' + i, name: c.n, type: 'e', color: FALLBACK[i % FALLBACK.length], group: c.g, flag: null, archived: false }));
+  M.categories = [...ex, ...w.i.filter(c => c.on).map((c, i) => ({ id: 'i' + i, name: c.n, type: 'i', color: PAL_HEX[(i + 2) % 8], group: 'Entrate', flag: null, archived: false })), ...neutral];
+  w.e.filter(c => c.on).forEach((c, i) => { const n = wzNum(c.b); if (n > 0) M.budgets[ex[i].id] = round2(n); });
+  if (w.em) { const m = wzNum(w.months); M.settings.emergencyMonths = m; M.goals.push({ id: uid(), name: 'Fondo di emergenza', kind: 'emergency', link: 'liquidity', months: m, color: '#1baf7a', contribs: [] }); }
+  if (w.gn.trim()) M.goals.push({ id: uid(), name: w.gn.trim(), kind: 'goal', link: 'manual', target: round2(wzNum(w.gm)), start: 0, deadline: RE_D.test(w.gd) ? w.gd : '', color: '#2a78d6', notes: '', contribs: [] });
+  /* il valore di oggi vale anche come punto di partenza dell'anno: così non sembra un guadagno del mese */
+  const hold = w.inv.map(v => { const x = round2(wzNum(v.v)), p = String(v.p).trim() ? round2(wzNum(v.p)) : x; return { id: uid(), name: v.n.trim(), cat: WZ_INV[v.c] ? v.c : 'Altri investimenti', platform: '', baseCost: p, baseValue: x, values: { [curYM()]: x }, contrib: {}, link: [], credit: false, archived: false }; });
+  d.patrimoni.holdings = [liqHold(M.accounts.map(a => a.id)), ...hold];
+  WZ = null; seedApply(d); openGuide(true); toastOk('Configurazione salvata');
+}
+/* guida rapida: a fine configurazione e dalle Impostazioni */
+function openGuide(first) {
+  const r = (i, t, d) => `<div class="row" style="align-items:flex-start"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1" style="white-space:normal">${t}</div><div class="t2" style="white-space:normal">${d}</div></div></div>`;
+  openModal(mhead(first ? 'Sei pronto: ecco come si usa' : 'Guida rapida') + `<div class="list">${r('plus', 'Registra spese ed entrate', 'Premi + e scrivi importo, categoria e conto. Bastano pochi secondi, meglio se subito dopo la spesa.')}${r('swap', 'Spostare soldi non è spendere', 'Prelievi e passaggi tra i tuoi conti si registrano come Trasferimento: non contano come spesa.')}${r('users', 'Hai pagato anche per altri?', 'Nella spesa attiva “Ho pagato anche per altri”: conta solo la tua quota e l’app ricorda chi ti deve dei soldi.')}${r('trend', 'Una volta al mese', 'Se hai investimenti, apri Patrimonio › Aggiorna il mese e scrivi quanto valgono. I conti si aggiornano da soli.')}${r('card', 'Usi una carta di credito?', 'All’inizio registra le spese sul conto da cui verranno addebitate. Più avanti puoi seguirla da Conti › Aggiungi una carta di credito.')}${r('down', 'Fai un backup ogni mese', 'L’app te lo ricorda: puoi scaricarlo o salvarlo nel tuo Google Drive.')}</div>` +
+    mfoot('', first ? '<button class="btn" data-act="close">Più tardi</button><button class="btn primary" data-act="new-tx">Registra il primo movimento</button>' : '<button class="btn primary" data-act="close">Ho capito</button>'));
+}
+function wzRegister() {
+  Object.assign(ACT, {
+    'wz-start': wzStart, 'wz-next': wzNext, 'wz-back': () => wzGo(WZ.step - 1), 'wz-step': el => wzGo(+el.dataset.i), 'wz-done': wzDone, 'guide-open': () => openGuide(false),
+    'wz-quit': el => arm(el, () => { WZ = null; render(); }),
+    'wz-add': el => { const k = el.dataset.k; WZ[k].push(k === 'acc' ? { n: '', m: '' } : { n: '', c: 'Stock-ETF', v: '', p: '' }); render(); const f = document.getElementById(`wz-${k}-${WZ[k].length - 1}-n`); if (f) f.focus(); },
+    'wz-rm': el => { WZ[el.dataset.k].splice(+el.dataset.i, 1); render(); },
+    'wz-cat': el => { const c = WZ[el.dataset.k][+el.dataset.i]; c.on = !c.on; render(); },
+    'wz-addcat': el => { const k = el.dataset.k, i = document.getElementById('wz-new-' + k), n = i.value.trim(); if (!n) return; const x = WZ[k].find(c => sgNorm(c.n) === sgNorm(n)); if (x) x.on = true; else WZ[k].push({ n, g: 'Altro', on: true, b: '' }); i.value = ''; render(); }
+  });
+  const put = e => { const k = e.target.dataset && e.target.dataset.wz; if (!k || !WZ) return; const p = k.split('.'), v = e.target.type === 'checkbox' ? e.target.checked : e.target.value; if (p.length === 1) WZ[k] = v; else if (WZ[p[0]][+p[1]]) WZ[p[0]][+p[1]][p[2]] = v; const b = $('#wz-bn'); if (b) b.textContent = wzBudgetNote(); };
+  document.addEventListener('input', put); document.addEventListener('change', put);
+  document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !WZ || !e.target.closest('.wz') || e.target.tagName !== 'INPUT') return; e.preventDefault(); if (/^wz-new-/.test(e.target.id)) { const id = e.target.id; e.target.nextElementSibling.click(); document.getElementById(id)?.focus(); } else wzNext(); });
 }
 
 /* =====================================================================
@@ -4425,6 +4717,7 @@ const ACT = {
   'adv-import': () => { const cut = addM(curYM(), -12) + '-01', ms = new Set(); for (const r of allTx()) { if (r.d < cut) continue; if (r.t === 'e' && r.c === 'anticipo-e' && r.ad === undefined) { r.ad = 1; ms.add(r.d.slice(0, 7)); } else if (r.t === 'i' && r.c === 'rimborso-i' && r.rb === undefined) { r.rb = 1; ms.add(r.d.slice(0, 7)); } } touch(); ms.forEach(m => commitTx(m)); toastOk('Segnati: ora puoi collegare i rimborsi'); },
   wyear: el => { UI.wYear = String(+wYear() + +el.dataset.d); render(); },
   whist: el => { UI.wHist = el.dataset.v; render(); },
+  'asset-reset': el => arm(el, () => { delete settings().assetColors; commitMeta(); }),
   'macro-reset': () => { delete settings().catColors; commitMeta(); },
   ppick: () => { PP = { y: +UI.month.slice(0, 4) }; openModal(ppHtml()); },
   'pp-y': el => { PP.y += +el.dataset.d; openModal(ppHtml()); },
@@ -4445,7 +4738,7 @@ const ACT = {
   'export-csv': () => askExport('CSV', () => saveFile('movimenti-' + todayStr() + '.csv', csvOf(txFiltered()), 'text/csv')),
   'export-csv-all': () => askExport('CSV', () => saveFile('movimenti-' + todayStr() + '.csv', csvOf(sortedTx()), 'text/csv')),
   'set-mode': el => { settings().mode = el.dataset.v; applyTheme(); commitMeta(); },
-  'set-style': el => { settings().style = el.dataset.v; applyTheme(); commitMeta(); },
+  'set-style': el => { settings().style = el.dataset.v; settings().styleSet = true; applyTheme(); commitMeta(); },
   'new-acc': () => openAcc(null), 'edit-acc': el => openAcc(el.dataset.id), 'acc-save': accSave,
   'acc-tx': () => { const id = MS_STATE.id; closeModal(); UI.f = { ...UI.f, acc: id, type: 'all', cat: '', tag: '', q: '' }; UI.per.kind = 'all'; goView('tx'); },
   'acc-del': el => arm(el, () => { S.meta.accounts = S.meta.accounts.filter(a => a.id !== MS_STATE.id); commitMeta(); closeModal(); toastOk('Conto eliminato'); }),
@@ -4465,6 +4758,7 @@ const ACT = {
   'tag-del': el => arm(el, () => { retag(MS_STATE.t, ''); closeModal(); toastOk('Tag eliminato'); })
 };
 const CHG = {
+  'asset-color': el => { if (/^#[0-9a-f]{6}$/i.test(el.value)) { (settings().assetColors ||= {})[lcn(el.dataset.name)] = el.value; commitMeta(); } },
   'macro-color': el => { (settings().catColors ||= {})[el.dataset.cat] = el.value; commitMeta(); },
   'adv-toggle': el => { const b = document.getElementById(el.id === 'tx-ad' ? 'tx-adx' : 'tx-rbx'); if (b) b.hidden = !el.checked; advNote(); },
   'adv-who': el => { const l = document.getElementById('tx-lkl'); if (l) { const cur = readLks(); l.innerHTML = rbListHtml(el.value, cur); advNote(); } },
@@ -4514,7 +4808,7 @@ window.addEventListener('resize', () => { clearTimeout(rsT); rsT = setTimeout(()
 
 
 root.classList.toggle('priv', PRIV);
-gRegister(); themeRegister(); positionsRegister(); recvRegister(); excelRegister(); giftRegister(); statsRegister(); cardRegister(); kbRegister(); dsRegister(); dataRegister(); gateRegister();
+gRegister(); themeRegister(); positionsRegister(); recvRegister(); excelRegister(); giftRegister(); statsRegister(); cardRegister(); kbRegister(); dsRegister(); dataRegister(); gateRegister(); wzRegister();
 applyTheme(); Gate.start();
 </script>
 
