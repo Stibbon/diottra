@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-y9aeF0TztiInYjpSO+C4LytTBnj23GcAcPQQA41Et6o=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2YRTNtZG49F8bEY3TVbKnSQHK/zh4PpTwMBUbtNMCuo=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -568,8 +568,8 @@ button.row{transition:background .15s}
 .lgm{font-size:21px;letter-spacing:.2em;color:var(--fg)}
 .lgi{position:relative;aspect-ratio:1/.86;container-type:inline-size;perspective:1700px;perspective-origin:50% 12%}
 /* la diottra in rilievo: quadrante in basso, corona spessa, indice sospeso sopra. --z = altezza dello strato */
-.lgp{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1;translate:-50% -54%;transform-style:preserve-3d;transform:rotateX(calc(var(--ty,0)*1deg)) rotateY(calc(var(--tx,0)*1deg));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.lgs,.lgs .al{position:absolute;inset:0;transform-style:preserve-3d}.lgs{transform:rotateX(47deg) rotateZ(-6deg)}
+.lgp{position:absolute;left:50%;top:50%;width:100%;aspect-ratio:1;translate:-50% -54%;transform-style:preserve-3d}
+.lgs,.lgs .al{position:absolute;inset:0;transform-style:preserve-3d}.lgs{transform:rotateX(47deg) rotateZ(-6deg)}.lgs .al{transform:rotateZ(calc(var(--a,0)*1deg));transition:transform .8s cubic-bezier(.25,1.25,.4,1)}
 .lgs i{position:absolute;inset:0;transform:translateZ(calc(var(--z)*.165cqw))}
 .lgs .gs{inset:-6%;background:radial-gradient(closest-side,rgba(0,0,0,.85) 62%,rgba(0,0,0,.5) 80%,transparent);transform:translateZ(-2.4cqw) translate(3%,5%)}
 .lgs .dl{background:var(--quad) center/contain no-repeat;clip-path:circle(37%)}
@@ -586,10 +586,10 @@ button.row{transition:background .15s}
 .lgb:hover{filter:brightness(1.1)}.lgb:active{filter:brightness(.94)}.lgb:focus-visible,#gate .lg input:focus-visible{outline:3px solid #ffb98a;outline-offset:3px}
 #gate .lg .toggle{margin:0!important;color:var(--fg2);font-size:14px}#gate .lg .toggle input{accent-color:#d9541a;box-shadow:none}
 #gate .lg .small{font-size:13.5px;color:var(--fg2);display:flex;align-items:center;gap:8px}#gate .lg .small .ic{width:16px;height:16px;flex:none}#gate .lg #gmsg{color:#ffb98a;font-weight:600;font-size:15px}#gate .lg #gmsg:empty{display:none}
-@media(min-width:760px){#gate .lg{grid-template:auto auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,6vw,96px);row-gap:28px}.lgi{grid-row:1/3;width:min(108%,96vh,700px);justify-self:center}.lgm{align-self:end;font-size:24px}.lgt{align-self:start;gap:24px}.lgt h1{font-size:clamp(38px,4.5vw,62px)}.lgt p{font-size:17px}}
+@media(min-width:760px){#gate .lg{grid-template:auto auto/minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(28px,6vw,96px);row-gap:28px}.lgi{grid-row:1/3;width:min(100%,94vh,680px);justify-self:center}.lgm{align-self:end;font-size:24px}.lgt{align-self:start;gap:24px}.lgt h1{font-size:clamp(38px,4.5vw,62px)}.lgt p{font-size:17px}}
 @media(max-width:759px){#gate .gate.lgin{align-content:start;padding-block:22px 28px}#gate .lg{justify-items:center;gap:20px}.lgi{width:min(86vw,360px,44vh);margin:-6px 0 -4px}.lgt{gap:16px;width:100%;justify-items:center;text-align:center}.lgt h1{font-size:clamp(31px,9vw,44px)}}
-/* si apre di fronte, piatta come il simbolo; poi si inclina, prende spessore e l'indice cerca la direzione */
-@media(prefers-reduced-motion:no-preference){.lgs{animation:apri 2.1s cubic-bezier(.45,.05,.15,1) .25s backwards}@keyframes apri{from{transform:rotateX(0deg) rotateZ(0deg) scaleZ(.02)}}.lgs .al{animation:mira 2.6s cubic-bezier(.3,.05,.15,1) .25s backwards}@keyframes mira{0%{transform:rotateZ(-225deg)}64%{transform:rotateZ(10deg)}85%{transform:rotateZ(-2.5deg)}100%{transform:none}}}
+/* si muove solo l'ago: cerca la direzione, la supera di poco e si ferma */
+@media(prefers-reduced-motion:no-preference){.lgs .al{animation:mira 2.6s cubic-bezier(.3,.05,.15,1) .25s backwards}@keyframes mira{0%{transform:rotateZ(-225deg)}64%{transform:rotateZ(10deg)}85%{transform:rotateZ(-2.5deg)}100%{transform:rotateZ(0deg)}}}
 .pxalt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.pxalt .btn{flex-direction:column;align-items:flex-start;gap:2px;height:auto;padding:8px 12px;text-align:left}
 #nostart{position:fixed;inset:0;display:grid;place-content:center;padding:24px;text-align:center;opacity:0;animation:nostart .3s 8s forwards}@keyframes nostart{to{opacity:1}}
 /* accesso, sicurezza, importi nascosti */
@@ -641,12 +641,12 @@ input[type=radio]{width:18px;height:18px;min-height:0;flex:none;accent-color:var
      ╚══════════════════════════════════════════════════════════════════╝ -->
 <script type="text/plain" id="fbconf">
 const firebaseConfig = {
-  apiKey: "AIzaSyC66YwCmD3B5-Hz_O8K_meSMo6ayKnH8Zc",
-  authDomain: "finanze-360.firebaseapp.com",
-  projectId: "finanze-360",
-  storageBucket: "finanze-360.firebasestorage.app",
-  messagingSenderId: "707541410324",
-  appId: "1:707541410324:web:ce0e944773aa25f3ecfd01"
+  apiKey: "AIzaSyAhOZvEnVDAQZphhlIYxKg_ztQdQJwb6EY",
+  authDomain: "diottra-app.firebaseapp.com",
+  projectId: "diottra-app",
+  storageBucket: "diottra-app.firebasestorage.app",
+  messagingSenderId: "891279090817",
+  appId: "1:891279090817:web:c16d174bf01aeec265d980"
 };
 </script>
 <!-- ═══════════════ FINE CONFIGURAZIONE: non modificare oltre ═══════════════ -->
@@ -4415,9 +4415,13 @@ const Gate = {
   login() {
     this.step = 'login';
     this.show(`<div class="gate lgin"><div class="lg"><div class="lgm">DIOTTRA</div><div class="lgi" role="img" aria-label="Simbolo di DIOTTRA">${this.dioptra()}</div><div class="lgt"><h1><span>Tutta la tua vita finanziaria.</span> <span>Un’unica prospettiva.</span></h1><p>Dai movimenti quotidiani agli investimenti: una visione chiara per orientarti in ogni aspetto delle tue finanze.</p><button class="lgb" data-act="gate-login">Continua con Google</button><p id="gmsg" role="alert"></p>${this.shBox()}<p class="small">I tuoi dati sono protetti dalla cifratura.</p></div></div></div>`, true);
-    /* con il mouse la diottra segue appena il puntatore */
-    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const t0 = performance.now();
-    $('#gate').onpointermove = e => { const p = $('#lgp'); if (!p || e.pointerType !== 'mouse' || performance.now() - t0 < 2300) return; p.style.setProperty('--tx', ((e.clientX / innerWidth - .5) * 18).toFixed(1)); p.style.setProperty('--ty', ((.5 - e.clientY / innerHeight) * 14).toFixed(1)); };
+    /* con il mouse l'ago punta verso il puntatore. A riposo sta a 45°; il piano è inclinato di 47° e ruotato di -6°. Le due punte sono uguali: scelgo sempre il giro più corto */
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return; const t0 = performance.now(); let a = 0;
+    $('#gate').onpointermove = e => {
+      const p = $('#lgp'); if (!p || e.pointerType !== 'mouse' || performance.now() - t0 < 2900) return;
+      const r = $$('.hb', p).pop().getBoundingClientRect(), x = e.clientX - r.left - r.width / 2, y = (e.clientY - r.top - r.height / 2) / Math.cos(47 * Math.PI / 180); if (Math.hypot(x, y) < 40) return;
+      let d = (Math.atan2(x, -y) * 180 / Math.PI + 6 - 45 - a) % 180; if (d > 90) d -= 180; if (d < -90) d += 180; a += d; p.style.setProperty('--a', a.toFixed(1));
+    };
   },
   shBox() { return `<label class="toggle" style="margin-top:14px"><input type="checkbox" id="g-sh" data-act-change="g-sh" ${this.shared ? 'checked' : ''}>Non è un mio dispositivo: non ricordarmi</label>`; },
   signIn() {
