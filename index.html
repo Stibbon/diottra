@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MvLRcSw1AZbRJXGybMTXvrF5JG5PwSnxroYfkXnb7CU=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-99PZcAngLH9hneh5KnEvBVLWccYcO+YB0WMy/F9QfVE=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -597,6 +597,21 @@ button.row{transition:background .15s}
 /* selettori con ricerca: la ricerca resta ferma, scorre solo l'elenco, e con la tastiera aperta la finestra non cambia altezza a ogni lettera */
 .modal.pk{display:flex;flex-direction:column}.modal.pk>*{flex:none}.modal.pk>.plist,.modal.pk>.rbx,.rbx>#rbx-l{flex:0 1 auto;min-height:0;overflow:auto}.modal.pk>.rbx{display:flex;flex-direction:column;overflow:visible}.rbx>*{flex:none}.rbx>#rbx-l{max-height:46vh}
 .kbd .modal.pk.srch{height:100%}.kbd .rbx>#rbx-l{max-height:none}.plist,#rbx-l{overscroll-behavior:contain}.pk-g{font-size:12.5px;line-height:1.3}
+/* categorie del patrimonio e percorso */
+.ch h3{min-width:0;overflow-wrap:anywhere}
+.mcr{display:flex;align-items:center;gap:2px;border-top:1px solid var(--line)}.mcr:first-child{border-top:0}.mcr .row{flex:1;min-width:0;border:0}.mcr .iconbtn{flex:none}.mcr .iconbtn:disabled{opacity:.28}.mcr .t1,.mcr .t2{white-space:normal;overflow-wrap:anywhere}.mcr .row .dot{filter:none!important}
+.pth{max-width:760px;margin:0 auto}.pth .card{margin-bottom:14px}.pth h2{font-size:22px;line-height:1.25;margin:0;text-wrap:balance}.pth h2:focus{outline:none}.pth p{line-height:1.5}
+.plim{display:flex;gap:12px;align-items:flex-start;padding:14px;margin-bottom:14px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--radius-s);background:var(--surface);font-size:14px;line-height:1.45}.plim .ic{flex:none;margin-top:1px;color:var(--accent-ink)}.plim .glink{padding:2px 0;font-size:inherit}
+.pqo{display:grid;gap:8px;margin:18px 0 0}.pqo button{display:flex;gap:12px;align-items:center;width:100%;min-height:56px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--radius-s);background:none;color:var(--fg);font:inherit;font-size:15.5px;line-height:1.35;text-align:left;cursor:pointer}@media(hover:hover){.pqo button:hover{border-color:var(--accent)}}.pqo .rad{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--muted)}.pqo [aria-pressed=true]{border-color:var(--accent);background:var(--accent-soft)}.pqo [aria-pressed=true] .rad{border:6px solid var(--accent)}
+.pqh{display:flex;align-items:center;gap:12px;margin-bottom:16px}.pqh .prog{flex:1;height:5px}.pqh .iconbtn{margin:-6px 0 -6px -8px}
+.pgau{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:8px 26px;align-items:center}.pgau svg{width:100%;display:block}.pgau svg text{font:600 11px var(--font-body);fill:var(--muted)}.pgau svg .on{fill:var(--fg)}.pgau .lvl{font:600 27px/1.1 var(--font-head);margin:0 0 6px}@media(max-width:600px){.pgau{grid-template-columns:1fr}.pgau svg{max-width:270px;margin:0 auto}}
+.pdue{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:16px}.pdue>div{padding:12px 14px;border-radius:var(--radius-s);background:color-mix(in srgb,var(--fg) 5%,transparent)}.pdue b{display:flex;justify-content:space-between;gap:10px}.pdue b span:last-child{color:var(--accent-ink)}
+.pst{list-style:none;margin:0;padding:0}.pst>li{position:relative;padding:0 0 26px 50px}.pst>li::before{content:"";position:absolute;left:16px;top:38px;bottom:4px;width:2px;background:var(--line)}.pst>li:last-child{padding-bottom:0}.pst>li:last-child::before{display:none}
+.pst .n{position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);background:var(--surface);font:600 14px var(--font-head)}.pst .ok .n{background:var(--accent-soft);border-color:transparent;color:var(--accent-ink)}.pst .now .n{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.pst .hh{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;min-height:34px}.pst h3{margin:0;font-size:17px;color:var(--fg);text-transform:none;letter-spacing:0}.pst p{margin:6px 0 0;color:var(--fg2);font-size:14.5px}.pst p b{color:var(--fg)}.pst .prog{margin:12px 0 0;max-width:420px}.pst .toolbar{margin:12px 0 0}.pst ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;color:var(--fg2);font-size:14.5px;line-height:1.45}.pst ul b{color:var(--fg)}
+.pdr{margin-top:12px;max-width:470px}.pdr td,.pdr th{white-space:normal}.pdr th{text-transform:none;letter-spacing:0}.pdr td:not(:first-child){white-space:nowrap}.pdr :is(td,th){padding-left:4px;padding-right:4px}.pdi{display:flex;align-items:center;gap:10px;margin-top:12px}.pdi input{width:130px}
+.pgd{display:grid;gap:4px}.pgd details{border-top:1px solid var(--line)}.pgd details:first-of-type{border-top:0}.pgd summary{cursor:pointer;font-weight:600;padding:13px 0;min-height:44px;box-sizing:border-box;font-size:16px}.pgd details>div{padding:0 0 16px;display:grid;gap:10px;line-height:1.5;font-size:14.5px;color:var(--fg2)}.pgd p{margin:0}.pgd b{color:var(--fg)}.pgd dl{margin:0;display:grid;gap:12px}.pgd dt{font-weight:600;color:var(--fg)}.pgd dd{margin:2px 0 0}.pgd a{color:var(--accent-ink)}.pgd ul{margin:0;padding-left:18px;display:grid;gap:6px}
+@media(max-width:350px){.pdr :is(td,th){padding-left:1px;padding-right:1px;font-size:12px}}
 /* sottocategorie */
 .subc .chip{min-height:38px;padding:6px 13px;font-size:14px;color:var(--fg);max-width:100%;text-align:left;cursor:pointer}.subc .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.subc .chip .ic{width:14px;height:14px}.subc .chip.dash{border-style:dashed;color:var(--fg2)}
 .subn{display:flex;gap:8px;align-items:center;margin-top:8px}.subn input{flex:1;min-width:0}.subn .btn,.subn .iconbtn,.subn .note{flex:none}#k-subs>.subn:first-child{margin-top:0}
@@ -727,7 +742,7 @@ const uid = () => 'n' + Date.now().toString(36) + Math.random().toString(36).sli
 const sum = (a, f = x => x) => a.reduce((s, x) => s + f(x), 0);
 const num = v => { if (typeof v === 'number') return v; const s = String(v ?? '').trim().replace(/\s/g, '').replace(/€/g, ''); if (!s) return NaN; const t = s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s; return parseFloat(t); };
 const round2 = n => Math.round(n * 100) / 100;
-const CATS = ['Liquidità', 'Stock-ETF', 'Crypto', 'Bond', 'Real Estate', 'Altri investimenti'];
+let CATS = ['Liquidità', 'Stock-ETF', 'Crypto', 'Bond', 'Real Estate', 'Altri investimenti'];
 const KINDS = { liq: 'Liquidità', cre: 'Crediti', deb: 'Debiti e carte', inv: 'Investimenti (transito)', alt: 'Altro' };
 
 /* ---------- state ---------- */
@@ -740,7 +755,7 @@ const UI = {
 };
 const memo = new Map();
 const memoed = (k, fn) => { if (!memo.has(k)) memo.set(k, fn()); return memo.get(k); };
-const touch = () => memo.clear();
+const touch = () => { memo.clear(); macroSync(); };
 
 const A = () => memoed('A', () => new Map(S.meta.accounts.map(a => [a.id, a])));
 const C = () => memoed('C', () => new Map(S.meta.categories.map(c => [c.id, c])));
@@ -984,11 +999,11 @@ function lookThrough(M, kind, scope) {
   const acc = {}; let known = 0, tot = 0;
   for (const h of H()) {
     if (h.cat === 'Liquidità') continue;
-    if (scope === 'etf' && h.cat !== 'Stock-ETF') continue;
+    if (scope === 'etf' && catK(h.cat) !== 'stock') continue;
     const v = hVal(h, M).v; if (!(v > 0.005)) continue; tot += v;
     let w = h[kind] ? normW(h[kind]) : null;
-    if (!w && h.cat === 'Crypto') w = { [kind === 'sectors' ? 'Criptovalute' : 'Globale (crypto)']: 1 };
-    if (!w && h.cat === 'Altri investimenti') w = { [kind === 'sectors' ? 'Beni da collezione' : 'Senza paese']: 1 };
+    if (!w && catK(h.cat) === 'coin') w = { [kind === 'sectors' ? 'Criptovalute' : 'Globale (crypto)']: 1 };
+    if (!w && catK(h.cat) === 'coll') w = { [kind === 'sectors' ? 'Beni da collezione' : 'Senza paese']: 1 };
     if (w) { known += v; for (const [k, p] of Object.entries(w)) acc[k] = (acc[k] || 0) + v * p; }
     else acc['Da completare'] = (acc['Da completare'] || 0) + v;
   }
@@ -1255,10 +1270,10 @@ function pxSpec(h) {
   /* il sito di Google Finance mostra SIGLA:BORSA, i Fogli vogliono BORSA:SIGLA: provo entrambi */
   if (/^[A-Z0-9.\-]+:[A-Z0-9.\-]+$/.test(tk)) {
     const [x, y] = tk.split(':'), m = /^CURRENCY:([A-Z0-9]{2,6})(EUR|USD)$/.exec(tk);
-    return { tk, rev: x === 'CURRENCY' ? '' : y + ':' + x, cur: cur || '', coin: h.cat === 'Crypto' && m ? m[1] : '', sym: x === 'CURRENCY' ? '' : PX_EX[y] ? x : y };
+    return { tk, rev: x === 'CURRENCY' ? '' : y + ':' + x, cur: cur || '', coin: catK(h.cat) === 'coin' && m ? m[1] : '', sym: x === 'CURRENCY' ? '' : PX_EX[y] ? x : y };
   }
   const isin = PX_ISIN.test(tk);
-  if (h.cat === 'Crypto') {
+  if (catK(h.cat) === 'coin') {
     const c = [tk, String(h.name).toUpperCase().trim()].find(x => /^[A-Z0-9]{2,6}$/.test(x)); if (!isin && /^[A-Z0-9][A-Z0-9-]{6,60}$/.test(tk)) return { gid: tk.toLowerCase(), cur: 'EUR' }; /* nome lungo = identificativo CoinGecko */
     if (c) return { tk: 'CURRENCY:' + c + 'EUR', alt: 'CURRENCY:' + c + 'USD', cur: 'EUR', coin: c };
   } else if (!isin && /^[A-Z0-9.\-]{1,12}$/.test(tk)) return { sym: tk, cur: cur || '' }; /* manca la borsa: la si cerca */
@@ -1678,7 +1693,7 @@ function readBackup(text) {
   if (Array.isArray(s.themes)) s.themes = uniq(objs(s.themes)).filter(t => Array.isArray(t.c) && t.c.length === 3 && t.c.every(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))).map(t => ({ ...t, name: str(t.name) || 'Tema' })); else delete s.themes;
   if (isObj(s.catColors)) for (const k of Object.keys(s.catColors)) { if (typeof s.catColors[k] !== 'string' || !RE_COL.test(s.catColors[k])) delete s.catColors[k]; } else delete s.catColors;
   if (isObj(s.assetColors)) for (const k of Object.keys(s.assetColors)) { if (!/^#[0-9a-f]{6}$/i.test(s.assetColors[k])) delete s.assetColors[k]; } else delete s.assetColors;
-  s.tp = tpClean(s.tp); if (!s.tp) delete s.tp;
+  s.tp = tpClean(s.tp); if (!s.tp) delete s.tp; s.macro = macroClean(s.macro); if (!s.macro) delete s.macro; s.orient = pathClean(s.orient); if (!s.orient) delete s.orient;
   if (isObj(s.dsIco)) { for (const k of Object.keys(s.dsIco)) if (!icoOk(s.dsIco[k])) delete s.dsIco[k]; } else delete s.dsIco;
   if (!['comm', 'inv'].includes(s.recvMode)) delete s.recvMode; if (!isObj(s.tax) || !TAX_REG[s.tax.reg]) delete s.tax;
   if (typeof s.style !== 'string' || !/^[\w:.-]{1,80}$/.test(s.style)) delete s.style; if (!['system', 'light', 'dark'].includes(s.mode)) delete s.mode;
@@ -1694,8 +1709,8 @@ function readBackup(text) {
     recv: uniq(objs(m0.recv)).filter(r => r.d).map(r => ({ ...r, ds: str(r.ds), client: str(r.client), supplier: str(r.supplier), lines: uniq(objs(r.lines)).map(l => ({ ...l, side: r.kind === 'inv' ? 'i' : l.side === 'c' ? 'c' : 'f', amt: l.amt || 0, paid: objs(l.paid).filter(p => p.d && p.m !== undefined) })) }))
   };
   const p0 = cleanVal(isObj(o.patrimoni) ? o.patrimoni : isObj(o.pat) ? o.pat : {}, ''), history = {};
-  for (const [k, h] of Object.entries(isObj(p0.history) ? p0.history : {})) if (RE_M.test(k) && isObj(h)) { history[k] = {}; for (const [c, v] of Object.entries(h)) { const n = num(v); if (isFinite(n)) history[k][c] = n; } }
-  const pat = { ...p0, history, holdings: uniq(objs(p0.holdings)).map(h => ({ ...h, name: str(h.name) || 'Voce', cat: str(h.cat) || 'Altri investimenti', platform: str(h.platform), values: h.values || {}, contrib: h.contrib || {}, link: (Array.isArray(h.link) ? h.link : []).filter(x => typeof x === 'string') })) };
+  for (const [k, h] of Object.entries(isObj(p0.history) ? p0.history : {})) if (RE_M.test(k) && isObj(h)) { history[k] = {}; for (const [c, v] of Object.entries(h)) { const n = num(v); if (isFinite(n) && (c === LIQ || c === 'tot' || macroOkId(c))) history[k][c] = n; } }
+  const pat = { ...p0, history, holdings: uniq(objs(p0.holdings)).map(h => ({ ...h, name: str(h.name) || 'Voce', cat: h.cat === LIQ || macroOkId(h.cat) ? h.cat : 'Altri investimenti', platform: str(h.platform), values: h.values || {}, contrib: h.contrib || {}, link: (Array.isArray(h.link) ? h.link : []).filter(x => typeof x === 'string') })) };
   const g0 = cleanVal(isObj(o.groups) ? o.groups : isObj(o.grp) ? o.grp : {}, ''), grp = { ...g0, groups: uniq(objs(g0.groups)).map(g => { const people = uniq(objs(g.people)).map(p => ({ ...p, name: str(p.name) || '?' })); return { ...g, name: str(g.name) || 'Gruppo', me: str(g.me), people, exp: uniq(objs(g.exp)).filter(e => e.d && e.amt !== undefined).map(e => ({ ...e, sp: e.sp || {} })), pay: uniq(objs(g.pay)).filter(p => p.d && p.m !== undefined) }; }) };
   let bad = 0; const list = [];
   for (const r0 of o.tx) {
@@ -1746,6 +1761,7 @@ async function importGo() {
     subMerge(M.categories, n.categories); M.taxPaid = { ...(n.taxPaid || {}), ...(M.taxPaid || {}) };
     for (const k of ['accounts', 'categories', 'goals', 'recv']) M[k] = addMissing(M[k], n[k]);
     M.tags = [...new Set([...M.tags, ...n.tags])].sort((a, b) => a.localeCompare(b, 'it')); M.budgets = { ...n.budgets, ...M.budgets };
+    macroMerge(s, i, d.pat);
     for (const k of Object.keys(i)) if (s[k] === undefined) s[k] = i[k];
     if (!sum(Object.values(s.targets)) && i.targets) s.targets = i.targets; s.pac = { ...(i.pac || {}), ...s.pac }; if (i.cards) s.cards = addMissing(s.cards || [], i.cards);
     if (i.firstMonth < s.firstMonth) s.firstMonth = i.firstMonth;
@@ -1939,10 +1955,10 @@ const MAXSL = 7;
 /* items: [{label, v, id?}] -> top MAXSL coloured by rank with the validated series tokens, the rest merged in "Altre" */
 /* colore FISSO per voce: colore della categoria se esiste, altrimenti token stabile ricavato dal nome (mai dal rango) */
 const MACRO_DEF = { 'Liquidità': '#eb6834', 'Stock-ETF': '#2f62b5', 'Crypto': '#eda100', 'Bond': '#1baf7a', 'Real Estate': '#6250d6', 'Altri investimenti': '#e34948' };
-const macroColor = c => (S.meta && settings().catColors && settings().catColors[c]) || MACRO_DEF[c] || '';
+const macroColor = c => (S.meta && settings().catColors && settings().catColors[c]) || MACRO_DEF[c] || (MBY.has(c) ? macroHash(c) : '');
 function fixedColor(i) {
   if (i.color) return i.color;
-  const mc = macroColor(i.label || i.id); if (mc && CATS.includes(i.label || i.id)) return mc;
+  const mi = CATS.includes(i.id) ? i.id : i.label || i.id, mc = macroColor(mi); if (mc && CATS.includes(mi)) return mc;
   const c = i.id && S.meta ? catOf(i.id) : null; if (c && c.color) return c.color;
   const key = String(i.label || i.id || ''); let h = 0; for (let k = 0; k < key.length; k++) h = (h * 31 + key.charCodeAt(k)) >>> 0;
   return `var(--s${h % 8 + 1})`;
@@ -1977,7 +1993,7 @@ function stdRank(ns) {
   return it => {
     const k = lcn(it.label || it.id);
     if (ns === 'plat') { return k === 'altro' ? 9e6 : 1000 + (hs.findIndex(h => lcn(h.platform) === k) + 1); }
-    if (ns === 'inst') { const c = catOfName[k], ci = Math.max(0, CATS.indexOf(c)); const co = c === 'Crypto' ? COIN_ORDER.indexOf(k) : -1; return ci * 1e5 + (co >= 0 ? co : 1000 + seen.indexOf(k)); }
+    if (ns === 'inst') { const c = catOfName[k], ci = Math.max(0, CATS.indexOf(c)); const co = catK(c) === 'coin' ? COIN_ORDER.indexOf(k) : -1; return ci * 1e5 + (co >= 0 ? co : 1000 + seen.indexOf(k)); }
     return 0;
   };
 }
@@ -2046,6 +2062,7 @@ function compList(rows, o = {}) {
    UI shell: icons, navigation, render loop, modal + toast helpers
    ===================================================================== */
 const ICONS = {
+  compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M16.2 7.800l-2.200 6.200-6.200 2.200 2.200-6.200z',
   home: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10',
   list: 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01',
   eye: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6',
@@ -2081,11 +2098,11 @@ const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hid
 
 const NAV = [
   ['home', 'Panoramica', 'home'], ['tx', 'Movimenti', 'list'], ['budget', 'Budget', 'target'], ['stats', 'Medie', 'bars'],
-  ['wealth', 'Patrimonio', 'trend'], ['goals', 'Salvadanai', 'piggy'], ['groups', 'Gruppi', 'users'], ['recv', 'Da incassare', 'inbox'], ['accounts', 'Conti', 'wallet'], ['settings', 'Impostazioni', 'sliders']
+  ['wealth', 'Patrimonio', 'trend'], ['goals', 'Salvadanai', 'piggy'], ['path', 'Percorso', 'compass'], ['groups', 'Gruppi', 'users'], ['recv', 'Da incassare', 'inbox'], ['accounts', 'Conti', 'wallet'], ['settings', 'Impostazioni', 'sliders']
 ];
 const MONTH_VIEWS = new Set(['home', 'budget', 'wealth']);
-const TITLES = { home: 'Panoramica', tx: 'Movimenti', budget: 'Budget', stats: 'Medie', wealth: 'Patrimonio', goals: 'Salvadanai', groups: 'Gruppi', recv: 'Da incassare', accounts: 'Conti', settings: 'Impostazioni', more: 'Altro' };
-const MORE_VIEWS = ['budget', 'stats', 'goals', 'groups', 'recv', 'accounts', 'settings', 'more'];
+const TITLES = { home: 'Panoramica', tx: 'Movimenti', budget: 'Budget', stats: 'Medie', wealth: 'Patrimonio', goals: 'Salvadanai', path: 'Percorso', groups: 'Gruppi', recv: 'Da incassare', accounts: 'Conti', settings: 'Impostazioni', more: 'Altro' };
+const MORE_VIEWS = ['budget', 'stats', 'goals', 'path', 'groups', 'recv', 'accounts', 'settings', 'more'];
 
 let rafId = 0;
 function scheduleRender() { if (rafId) return; rafId = requestAnimationFrame(() => { rafId = 0; render(); }); }
@@ -2141,7 +2158,7 @@ function renderShell() {
 function openMore() {
   const al = cardAlerts().length, md = settings().mode || 'system';
   const tile = (k, l, i, d, b) => `<button class="tile" data-act="nav-close" data-v="${k}">${ic(i)}<b>${l}</b><span class="note">${d}</span>${b ? `<span class="badge">${b}</span>` : ''}</button>`;
-  openModal(mhead('Altro') + `<div class="tiles">${tile('budget', 'Budget', 'target', 'Limiti di spesa')}${tile('goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio')}${tile('groups', 'Gruppi', 'users', 'Spese condivise, stile Splid')}${tile('stats', 'Medie', 'bars', 'Entrate e uscite medie')}${tile('recv', 'Da incassare', 'inbox', 'Fatture e commissioni')}${tile('accounts', 'Conti', 'wallet', al ? 'Promemoria carta' : 'Saldi e carta', al)}${tile('settings', 'Impostazioni', 'sliders', 'Tema, categorie, backup')}</div>` +
+  openModal(mhead('Altro') + `<div class="tiles">${tile('budget', 'Budget', 'target', 'Limiti di spesa')}${tile('goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio')}${tile('path', 'Percorso', 'compass', 'Dal fondo di emergenza in poi')}${tile('groups', 'Gruppi', 'users', 'Spese condivise, stile Splid')}${tile('stats', 'Medie', 'bars', 'Entrate e uscite medie')}${tile('recv', 'Da incassare', 'inbox', 'Fatture e commissioni')}${tile('accounts', 'Conti', 'wallet', al ? 'Promemoria carta' : 'Saldi e carta', al)}${tile('settings', 'Impostazioni', 'sliders', 'Tema, categorie, backup')}</div>` +
     `<div class="lab" style="margin:16px 0 6px">Aspetto</div><div class="seg full">${[['system', 'Sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, l]) => `<button data-act="set-mode" data-v="${k}" aria-pressed="${md === k}">${l}</button>`).join('')}</div>` +
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><span class="note">Dati cifrati e sincronizzati.</span><button class="btn sm" data-act="logout">Esci</button></div>`);
 }
@@ -2321,15 +2338,15 @@ VIEWS.home = function () {
 
   // desktop-only
   const tg = settings().targets, tgOn = sum(CATS, c => tg[c] || 0) > 0;
-  const compItems = CATS.map(c => ({ id: c, label: c, v: Math.max(0, pf.cats[c]?.value || 0) }));
+  const compItems = CATS.map(c => ({ id: c, label: catN(c), v: Math.max(0, pf.cats[c]?.value || 0) }));
   const comp = `<div class="card desk"><div class="ch"><h3>Composizione del patrimonio</h3>${pf.est ? estPill() : ''}</div>${compBlock(compItems, { fixed: true, ns: 'cats', side: true, center: eur0(pf.total), sub: 'patrimonio' })}` +
     `<div class="scroll" style="margin-top:12px"><table class="tbl"><tr><th>Categoria</th><th>Valore</th><th>Peso</th><th>Obiettivo</th><th>Scost.</th></tr>` +
-    CATS.map((c, i) => ({ c, v: pf.cats[c]?.value || 0 })).filter(r => r.v > 0 || (tg[r.c] || 0) > 0).map(r => { const w = pf.total ? r.v / pf.total : 0, t = (tg[r.c] || 0) / 100; return `<tr><td>${r.c}</td><td>${eur0(r.v)}</td><td>${pct(w)}</td><td>${tgOn ? pct(t) : '–'}</td><td class="${tgOn && Math.abs(w - t) > 0.05 ? 'warn' : 'muted'}">${tgOn ? (w - t >= 0 ? '+' : '−') + dec(Math.abs(w - t) * 100, 1) + ' pp' : '–'}</td></tr>`; }).join('') + `</table></div></div>`;
+    CATS.map((c, i) => ({ c, v: pf.cats[c]?.value || 0 })).filter(r => r.v > 0 || (tg[r.c] || 0) > 0).map(r => { const w = pf.total ? r.v / pf.total : 0, t = (tg[r.c] || 0) / 100; return `<tr><td>${esc(catN(r.c))}</td><td>${eur0(r.v)}</td><td>${pct(w)}</td><td>${tgOn ? pct(t) : '–'}</td><td class="${tgOn && Math.abs(w - t) > 0.05 ? 'warn' : 'muted'}">${tgOn ? (w - t >= 0 ? '+' : '−') + dec(Math.abs(w - t) * 100, 1) + ' pp' : '–'}</td></tr>`; }).join('') + `</table></div></div>`;
   const it = invTotals(M);
   const retCard = `<div class="card desk"><div class="ch"><h3>Rendimento degli investimenti</h3><span class="sub">escluso liquidità</span></div>` +
     `<div class="grid g-2" style="margin:0 0 6px"><div><div class="lab">Valore attuale</div><div class="num" style="font-size:22px;font-weight:600">${eur0(it.value)}</div></div><div><div class="lab">Capitale versato</div><div class="num" style="font-size:22px;font-weight:600">${eur0(it.cost)}</div></div>` +
     `<div><div class="lab">Rendimento reale</div><div class="num ${it.ret >= 0 ? 'good' : 'bad'}" style="font-size:22px;font-weight:600">${sgn(it.ret, eur0)} <span style="font-size:14px">${isFinite(it.retPct) ? pct(it.retPct) : ''}</span></div></div><div><div class="lab">Nel mese</div><div class="num ${it.retMonth >= 0 ? 'good' : 'bad'}" style="font-size:22px;font-weight:600">${sgn(it.retMonth, eur0)}</div><div class="note">versati ${eur0(it.contrib)}</div></div></div>` +
-    `<div class="scroll"><table class="tbl"><tr><th>Categoria</th><th>Valore</th><th>Versato</th><th>Rendimento</th></tr>${CATS.filter(c => c !== 'Liquidità' && (pf.cats[c].value || pf.cats[c].cost)).map(c => { const o = pf.cats[c], r = o.value - o.cost; return `<tr><td>${c}</td><td>${eur0(o.value)}</td><td>${eur0(o.cost)}</td><td class="${r >= 0 ? 'good' : 'bad'}">${sgn(r, eur0)} · ${o.cost ? pct(r / o.cost) : '–'}</td></tr>`; }).join('')}</table></div></div>`;
+    `<div class="scroll"><table class="tbl"><tr><th>Categoria</th><th>Valore</th><th>Versato</th><th>Rendimento</th></tr>${CATS.filter(c => c !== 'Liquidità' && (pf.cats[c].value || pf.cats[c].cost)).map(c => { const o = pf.cats[c], r = o.value - o.cost; return `<tr><td>${esc(catN(c))}</td><td>${eur0(o.value)}</td><td>${eur0(o.cost)}</td><td class="${r >= 0 ? 'good' : 'bad'}">${sgn(r, eur0)} · ${o.cost ? pct(r / o.cost) : '–'}</td></tr>`; }).join('')}</table></div></div>`;
   const rateSer = ms12.map(m => { const s = monthStats(m); return isFinite(s.rate) ? s.rate * 100 : null; });
   const rateCard = `<div class="card desk"><div class="ch"><h3>Tasso di risparmio</h3><span class="sub">(entrate − spese) / entrate</span></div>` +
     chartHolder('line', { title: 'Tasso di risparmio', labels: ms12.map(mShort), tipLabels: ms12.map(mLabel), yfmt: v => Math.round(v) + '%', vfmt: v => dec(v, 1) + '%', series: [{ name: 'Tasso di risparmio', color: 'var(--s1)', vals: rateSer }] }, 200) + `</div>`;
@@ -2453,7 +2470,7 @@ VIEWS.accounts = function () {
 };
 
 VIEWS.more = function () {
-  return `<div class="card"><div class="list">${[['budget', 'Budget', 'target', 'Limiti di spesa per categoria'], ['goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio'], ['accounts', 'Conti', 'wallet', 'Saldi e conti'], ['settings', 'Impostazioni', 'sliders', 'Tema, categorie, tag, backup']].map(([k, l, i, d]) => `<button class="row" data-act="nav" data-v="${k}"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1">${l}</div><div class="t2">${d}</div></div>${ic('right')}</button>`).join('')}</div></div>`;
+  return `<div class="card"><div class="list">${[['budget', 'Budget', 'target', 'Limiti di spesa per categoria'], ['goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio'], ['path', 'Percorso', 'compass', 'Dal fondo di emergenza in poi'], ['accounts', 'Conti', 'wallet', 'Saldi e conti'], ['settings', 'Impostazioni', 'sliders', 'Tema, categorie, tag, backup']].map(([k, l, i, d]) => `<button class="row" data-act="nav" data-v="${k}"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1">${l}</div><div class="t2">${d}</div></div>${ic('right')}</button>`).join('')}</div></div>`;
 };
 
 /* =====================================================================
@@ -2540,7 +2557,7 @@ function wealthRecords() {
   const rm = live.map(m => { const it = invTotals(m), base = it.prev + it.contrib; return { t: mLabel(m), m, v: it.retMonth, p: base > 0 ? it.retMonth / base : NaN, has: it.value > 0 }; }).filter(x => x.has && isFinite(x.v));
   const sr = ms.map(m => { const st = monthStats(m); return { t: mLabel(m), m, v: st.rate, inc: st.inc, exp: st.exp }; }).filter(x => isFinite(x.v));
   const cn = live.map(m => ({ t: mLabel(m), m, v: invTotals(m).contrib })).filter(x => Math.abs(x.v) > 0.5);
-  const pos = aggPositions(last).filter(o => o.cost > 50).map(o => ({ t: o.name, v: (o.v - o.cost) / o.cost, e: o.v - o.cost, c: o.cat }));
+  const pos = aggPositions(last).filter(o => o.cost > 50).map(o => ({ t: o.name, v: (o.v - o.cost) / o.cost, e: o.v - o.cost, c: catN(o.cat) }));
   const sgnE = v => sgn(v, eur0), colr = v => v >= 0 ? 'good' : 'bad', pp = v => (v > 0 ? '+' : v < 0 ? '−' : '') + pct(Math.abs(v));
   const grid = [
     card('Patrimonio netto', 'più alto di sempre', block('Mesi con il patrimonio più alto', top(nw, 3, true), eur0) + (nw.length ? `<div class="note">Minimo: ${esc(top(nw, 1, false)[0].t)} · ${eur0(top(nw, 1, false)[0].v)}</div>` : '')),
@@ -2565,17 +2582,17 @@ function wealthSummary() {
     kpi('Versamenti del mese', eur0(it.contrib), `${ar(it.contrib - itP.contrib)} <span class="muted">vs mese prec.</span>`) +
     kpi('Tasso di risparmio', isFinite(ms.rate) ? pct(ms.rate) : '–', isFinite(ms.rate) && isFinite(msP.rate) ? `${ar((ms.rate - msP.rate) * 100, v => dec(v, 1) + ' pp')} <span class="muted">vs mese prec.</span>` : '') +
     kpi('Fondo di emergenza', isFinite(emergencyMonths(M)) ? dec(emergencyMonths(M), 1) + ' mesi' : '–', `<span class="muted">obiettivo ${settings().emergencyMonths || 6} mesi</span>`) + `</div>`;
-  if (M < FIRST_LIVE) return kp + `<div class="card"><p class="note">Per i mesi prima di ${mLabel(FIRST_LIVE)} è disponibile solo il totale per categoria.</p>${compBlock(CATS.map(c => ({ id: c, label: c, v: Math.max(0, pf.cats[c].value) })), { fixed: true, ns: 'cats', side: true, center: eur0(nw), sub: 'patrimonio' })}</div>`;
+  if (M < FIRST_LIVE) return kp + `<div class="card"><p class="note">Per i mesi prima di ${mLabel(FIRST_LIVE)} è disponibile solo il totale per categoria.</p>${compBlock(CATS.map(c => ({ id: c, label: catN(c), v: Math.max(0, pf.cats[c].value) })), { fixed: true, ns: 'cats', side: true, center: eur0(nw), sub: 'patrimonio' })}</div>`;
   const tsum = sum(CATS, c => tg[c] || 0);
-  const comp = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Composizione e obiettivi</h3>${tsum ? `<span class="pill ${Math.abs(tsum - 100) < 0.01 ? 'good' : 'warn'}">${ic(Math.abs(tsum - 100) < 0.01 ? 'check' : 'alert')}Obiettivi ${dec(tsum, 0)}%</span>` : '<span class="pill">Obiettivi da impostare</span>'}</div>${compBlock(CATS.map(c => ({ id: c, label: c, v: Math.max(0, pf.cats[c].value) })), { fixed: true, ns: 'cats', side: true, center: eur0(nw), sub: 'patrimonio' })}` +
+  const comp = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Composizione e obiettivi</h3><button class="btn sm" data-act="mc-go">Categorie</button>${tsum ? `<span class="pill ${Math.abs(tsum - 100) < 0.01 ? 'good' : 'warn'}">${ic(Math.abs(tsum - 100) < 0.01 ? 'check' : 'alert')}Obiettivi ${dec(tsum, 0)}%</span>` : '<span class="pill">Obiettivi da impostare</span>'}</div>${compBlock(CATS.map(c => ({ id: c, label: catN(c), v: Math.max(0, pf.cats[c].value) })), { fixed: true, ns: 'cats', side: true, center: eur0(nw), sub: 'patrimonio' })}` +
     `<div class="scroll" style="margin-top:12px"><table class="tbl"><tr><th>Categoria</th><th>Valore</th><th>Peso</th><th>Obiettivo %</th><th>Scost.</th><th>Obiettivo €</th><th>Da aggiungere / eccesso</th><th>Var. mese €</th><th>Var. %</th></tr>` +
-    CATS.map(c => { const v = pf.cats[c].value, w = nw ? v / nw : 0, t = (tg[c] || 0) / 100, diff = nw * t - v; return `<tr><td>${c}</td><td>${eur0(v)}</td><td>${pct(w)}</td><td><input class="pctin" id="tg-${c.replace(/\W/g, '')}" inputmode="decimal" value="${esc(tg[c] || 0)}" data-act-change="target" data-cat="${esc(c)}" aria-label="Obiettivo ${esc(c)}"></td><td>${tsum ? (w - t >= 0 ? '+' : '−') + dec(Math.abs(w - t) * 100, 1) + ' pp' : '–'}</td><td>${tsum ? eur0(nw * t) : '–'}</td><td class="${diff >= 0 || !tsum ? '' : 'warn'}">${tsum ? sgn(diff, eur0) : '–'}</td>${(() => { const pv = pPrev.has ? pPrev.cats[c].value : NaN, d = v - pv; return `<td>${ar(d)}</td><td>${pv > 0 ? ar(d / pv, x => pct(x)) : '<span class="muted">–</span>'}</td>`; })()}</tr>`; }).join('') + `<tr class="tot"><td>Totale</td><td>${eur0(nw)}</td><td>100%</td><td>${dec(tsum, 0)}%</td><td></td><td></td><td></td><td>${ar(dNw)}</td><td>${ar(isFinite(dNw) && pPrev.total ? dNw / pPrev.total : NaN, x => pct(x))}</td></tr></table></div></div>`;
+    CATS.map(c => { const v = pf.cats[c].value, w = nw ? v / nw : 0, t = (tg[c] || 0) / 100, diff = nw * t - v; return `<tr><td>${esc(catN(c))}</td><td>${eur0(v)}</td><td>${pct(w)}</td><td><input class="pctin" id="tg-${c.replace(/\W/g, '')}" inputmode="decimal" value="${esc(tg[c] || 0)}" data-act-change="target" data-cat="${esc(c)}" aria-label="Obiettivo ${esc(catN(c))}"></td><td>${tsum ? (w - t >= 0 ? '+' : '−') + dec(Math.abs(w - t) * 100, 1) + ' pp' : '–'}</td><td>${tsum ? eur0(nw * t) : '–'}</td><td class="${diff >= 0 || !tsum ? '' : 'warn'}">${tsum ? sgn(diff, eur0) : '–'}</td>${(() => { const pv = pPrev.has ? pPrev.cats[c].value : NaN, d = v - pv; return `<td>${ar(d)}</td><td>${pv > 0 ? ar(d / pv, x => pct(x)) : '<span class="muted">–</span>'}</td>`; })()}</tr>`; }).join('') + `<tr class="tot"><td>Totale</td><td>${eur0(nw)}</td><td>100%</td><td>${dec(tsum, 0)}%</td><td></td><td></td><td></td><td>${ar(dNw)}</td><td>${ar(isFinite(dNw) && pPrev.total ? dNw / pPrev.total : NaN, x => pct(x))}</td></tr></table></div><p class="note" style="margin:10px 0 0">Gli obiettivi li scegli tu. La tabella fa solo la differenza: non è un’indicazione a comprare o vendere.</p></div>`;
   const ret = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Rendimento reale per categoria</h3><span class="sub">valore − capitale versato</span></div><div class="scroll"><table class="tbl"><tr><th>Categoria</th><th>Valore</th><th>Versato</th><th>Rendimento</th><th>%</th><th>Nel mese</th><th>Versamenti</th></tr>` +
-    CATS.filter(c => c !== 'Liquidità').map(c => { const o = pf.cats[c], r = o.value - o.cost, rm = o.value - o.prev - o.contrib; return `<tr><td>${c}</td><td>${eur0(o.value)}</td><td>${eur0(o.cost)}</td><td class="${r >= 0 ? 'good' : 'bad'}">${sgn(r, eur0)}</td><td>${o.cost ? pct(r / o.cost) : '–'}</td><td class="${rm >= 0 ? 'good' : 'bad'}">${sgn(rm, eur0)}</td><td>${eur0(o.contrib)}</td></tr>`; }).join('') +
+    CATS.filter(c => c !== 'Liquidità').map(c => { const o = pf.cats[c], r = o.value - o.cost, rm = o.value - o.prev - o.contrib; return `<tr><td>${esc(catN(c))}</td><td>${eur0(o.value)}</td><td>${eur0(o.cost)}</td><td class="${r >= 0 ? 'good' : 'bad'}">${sgn(r, eur0)}</td><td>${o.cost ? pct(r / o.cost) : '–'}</td><td class="${rm >= 0 ? 'good' : 'bad'}">${sgn(rm, eur0)}</td><td>${eur0(o.contrib)}</td></tr>`; }).join('') +
     `<tr class="tot"><td>Totale investimenti</td><td>${eur0(it.value)}</td><td>${eur0(it.cost)}</td><td class="${it.ret >= 0 ? 'good' : 'bad'}">${sgn(it.ret, eur0)}</td><td>${isFinite(it.retPct) ? pct(it.retPct) : '–'}</td><td class="${it.retMonth >= 0 ? 'good' : 'bad'}">${sgn(it.retMonth, eur0)}</td><td>${eur0(it.contrib)}</td></tr></table></div></div>`;
   const pos = aggPositions(M).slice(0, 15);
   const posCard = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Posizioni principali</h3><span class="sub">aggregate per strumento</span></div><div class="scroll"><table class="tbl"><tr><th>Strumento</th><th>Valore</th><th>Peso</th><th>Versato</th><th>Rendimento</th><th>%</th><th>Nel mese</th></tr>` +
-    pos.map(o => { const r = o.v - o.cost, rm = o.v - o.prev - o.con; return `<tr><td>${esc(o.name)}<span class="sub">${esc(o.cat)}</span></td><td>${eur0(o.v)}</td><td>${pct(nw ? o.v / nw : 0)}</td><td>${eur0(o.cost)}</td><td class="${r >= 0 ? 'good' : 'bad'}">${sgn(r, eur0)}</td><td>${o.cost > 0 ? pct(r / o.cost) : '–'}</td><td class="${rm >= 0 ? 'good' : 'bad'}">${sgn(rm, eur0)}</td></tr>`; }).join('') + `</table></div></div>`;
+    pos.map(o => { const r = o.v - o.cost, rm = o.v - o.prev - o.con; return `<tr><td>${esc(o.name)}<span class="sub">${esc(catN(o.cat))}</span></td><td>${eur0(o.v)}</td><td>${pct(nw ? o.v / nw : 0)}</td><td>${eur0(o.cost)}</td><td class="${r >= 0 ? 'good' : 'bad'}">${sgn(r, eur0)}</td><td>${o.cost > 0 ? pct(r / o.cost) : '–'}</td><td class="${rm >= 0 ? 'good' : 'bad'}">${sgn(rm, eur0)}</td></tr>`; }).join('') + `</table></div></div>`;
   const ser = nwSeries(M);
   const hist = `<div class="card desk" style="margin-bottom:14px"><div class="ch"><h3>Andamento del patrimonio</h3><span class="sub">${ser.length ? 'da ' + mLabel(ser[0].m) : ''}</span></div>${chartHolder('line', { title: 'Patrimonio netto', labels: ser.map(p => mShortY(p.m)), tipLabels: ser.map(p => mLabel(p.m)), series: [{ name: 'Patrimonio', color: 'var(--s1)', vals: ser.map(p => p.v), area: true }] }, 240)}</div>`;
   return kp + hist + wealthMonthly() + wealthHist() + comp + ret + posCard;
@@ -2593,25 +2610,25 @@ function wealthAnalysis() {
   const card = (title, sub, body) => `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>${title}</h3>${sub ? `<span class="sub">${sub}</span>` : ''}</div>${body}</div>`;
   const inv = aggBy(M, () => true, h => h.name), invTot = sum(inv, i => i.v);
   const sorted = inv.slice().sort((a, b) => b.v - a.v), top = sorted[0], top3 = sum(sorted.slice(0, 3), i => i.v);
-  const etf = aggBy(M, h => h.cat === 'Stock-ETF', h => h.name), cry = aggBy(M, h => h.cat === 'Crypto', h => UI.wCryptoBy === 'plat' ? (h.platform || 'Altro') : h.name);
+  const etf = aggBy(M, h => catK(h.cat) === 'stock', h => h.name), cry = aggBy(M, h => catK(h.cat) === 'coin', h => UI.wCryptoBy === 'plat' ? (h.platform || 'Altro') : h.name);
   const etfTot = sum(etf, i => i.v), cryTot = sum(cry, i => i.v);
-  const kp = `<div class="grid g-kpi">${kpi('Investito (valore)', eur0(invTot), '<span class="muted">senza liquidità</span>')}${kpi('Posizioni attive', String(inv.length), `<span class="muted">${etf.length} ETF/azioni · ${cry.length} ${UI.wCryptoBy === 'plat' ? 'piattaforme' : 'crypto'}</span>`)}` +
+  const kp = `<div class="grid g-kpi">${kpi('Investito (valore)', eur0(invTot), '<span class="muted">senza liquidità</span>')}${kpi('Posizioni attive', String(inv.length), `<span class="muted">${[hasK('stock') ? `${etf.length} in ${esc(kindN('stock'))}` : '', hasK('coin') ? `${cry.length} ${UI.wCryptoBy === 'plat' ? 'piattaforme' : 'in ' + esc(kindN('coin'))}` : ''].filter(Boolean).join(' · ')}</span>`)}` +
     kpi('Peso maggiore', top ? pct(top.v / invTot, 0) : '–', top ? `<span class="muted">${esc(top.label)}</span>` : '') + kpi('Prime 3 posizioni', invTot ? pct(top3 / invTot, 0) : '–', '<span class="muted">concentrazione</span>') +
-    kpi('Stock-ETF / Crypto', invTot ? pct(etfTot / invTot, 0) + ' / ' + pct(cryTot / invTot, 0) : '–', '<span class="muted">sul totale investito</span>') + `</div>`;
-  const comp = card('Patrimonio per categoria', 'con la liquidità', compBlock(CATS.map(c => ({ id: c, label: c, v: Math.max(0, pf.cats[c].value) })), { fixed: true, ns: 'cats', side: true, center: eur0(pf.total), sub: 'patrimonio' }));
+    (hasK('stock') || hasK('coin') ? kpi(['stock', 'coin'].filter(hasK).map(k => esc(kindN(k))).join(' / '), invTot ? [['stock', etfTot], ['coin', cryTot]].filter(([k]) => hasK(k)).map(([, v]) => pct(v / invTot, 0)).join(' / ') : '–', '<span class="muted">sul totale investito</span>') : '') + `</div>`;
+  const comp = card('Patrimonio per categoria', 'con la liquidità', compBlock(CATS.map(c => ({ id: c, label: catN(c), v: Math.max(0, pf.cats[c].value) })), { fixed: true, ns: 'cats', side: true, center: eur0(pf.total), sub: 'patrimonio' }));
   const ins = card('Investimenti per strumento', 'aggregati tra le piattaforme', compBlock(inv, { fixed: true, ns: 'inst', side: true, center: eur0(invTot), sub: 'investito' }));
   const plat = card('Investimenti per piattaforma', 'dove sono custoditi', compBlock(aggBy(M, () => true, h => h.platform || 'Altro'), { fixed: true, ns: 'plat', side: true, center: eur0(invTot), sub: 'investito' }));
-  const etfC = card('Dentro gli Stock-ETF', 'per strumento', compBlock(etf, { fixed: true, ns: 'inst', side: true, center: eur0(etfTot), sub: 'Stock-ETF' }));
-  const cryC = card('Dentro le Crypto', `<span class="seg" role="group" style="vertical-align:middle"><button data-act="wcrypto" data-v="coin" aria-pressed="${UI.wCryptoBy === 'coin'}">Per moneta</button><button data-act="wcrypto" data-v="plat" aria-pressed="${UI.wCryptoBy === 'plat'}">Per piattaforma</button></span>`, compBlock(cry, { fixed: true, ns: UI.wCryptoBy === 'plat' ? 'plat' : 'inst', side: true, center: eur0(cryTot), sub: 'crypto' }));
-  const sc = UI.wScope === 'inv' ? 'inv' : 'etf';
+  const etfC = !hasK('stock') ? '' : card('Dentro ' + esc(kindN('stock')), 'per strumento', compBlock(etf, { fixed: true, ns: 'inst', side: true, center: eur0(etfTot), sub: kindN('stock') }));
+  const cryC = !hasK('coin') ? '' : card('Dentro ' + esc(kindN('coin')), `<span class="seg" role="group" style="vertical-align:middle"><button data-act="wcrypto" data-v="coin" aria-pressed="${UI.wCryptoBy === 'coin'}">Per moneta</button><button data-act="wcrypto" data-v="plat" aria-pressed="${UI.wCryptoBy === 'plat'}">Per piattaforma</button></span>`, compBlock(cry, { fixed: true, ns: UI.wCryptoBy === 'plat' ? 'plat' : 'inst', side: true, center: eur0(cryTot), sub: kindN('coin') }));
+  const sc = UI.wScope === 'inv' || !hasK('stock') ? 'inv' : 'etf';
   const sec = lookThrough(M, 'sectors', sc), geo = lookThrough(M, 'countries', sc);
-  const scopeSeg = `<div class="seg" role="group" aria-label="Ambito"><button data-act="wscope" data-v="etf" aria-pressed="${sc === 'etf'}">Solo Stock-ETF</button><button data-act="wscope" data-v="inv" aria-pressed="${sc === 'inv'}">Tutti gli investimenti</button></div>`;
+  const scopeSeg = !hasK('stock') ? '' : `<div class="seg" role="group" aria-label="Ambito"><button data-act="wscope" data-v="etf" aria-pressed="${sc === 'etf'}">Solo ${esc(kindN('stock'))}</button><button data-act="wscope" data-v="inv" aria-pressed="${sc === 'inv'}">Tutti gli investimenti</button></div>`;
   const srcs = H().filter(h => h.geoSrc && hVal(h, M).v > 0.005);
   const cov = Math.min(sec.cover, geo.cover);
   const geoNote = `<p class="note" style="margin:0 0 12px">Settori e paesi sono la trasparenza degli ETF (look-through): ogni ETF è spezzato nelle sue quote. ${srcs.length ? 'Le quote sono indicative e non si aggiornano da sole: correggile aprendo la voce da “Aggiorna il mese”.' : ''} ${cov < 0.995 ? `Classificato il ${pct(cov, 0)} dell'importo. “Da completare” sono le voci in cui non hai ancora scritto settori o paesi: aprile da “Aggiorna il mese”.` : ''}${geo.items.some(i => i.id === 'Senza paese') ? ' “Senza paese” sono gli investimenti che non appartengono a un paese, come i beni da collezione.' : ''}</p>`;
-  const secC = card('Per settore', 'look-through', compBlock(sec.items, { fixed: true, ns: 'alpha', side: true, center: eur0(sec.tot), sub: sc === 'etf' ? 'Stock-ETF' : 'investito' }));
-  const geoC = card('Per paese', 'look-through', compBlock(geo.items, { fixed: true, ns: 'alpha', side: true, center: eur0(geo.tot), sub: sc === 'etf' ? 'Stock-ETF' : 'investito' }));
-  return kp + `<div class="grid g-2">${comp}${ins}</div><div class="grid g-2">${etfC}${cryC}</div>${plat}` +
+  const secC = card('Per settore', 'look-through', compBlock(sec.items, { fixed: true, ns: 'alpha', side: true, center: eur0(sec.tot), sub: sc === 'etf' ? kindN('stock') : 'investito' }));
+  const geoC = card('Per paese', 'look-through', compBlock(geo.items, { fixed: true, ns: 'alpha', side: true, center: eur0(geo.tot), sub: sc === 'etf' ? kindN('stock') : 'investito' }));
+  return kp + `<div class="grid g-2">${comp}${ins}</div><div class="grid g-2">${etfC}${cryC}</div>${plat}`.replace('<div class="grid g-2"></div>', '') +
     `<div class="toolbar" style="margin-top:6px"><h3 style="font-size:15px;flex:1">Settore e paese</h3>${scopeSeg}</div>${geoNote}<div class="grid g-2">${secC}${geoC}</div>`;
 }
 function wealthUpdate() {
@@ -2626,7 +2643,7 @@ function wealthUpdate() {
         `<td><input id="hv-${esc(h.id)}" inputmode="decimal" value="${stored ? h.values[M] : ''}" placeholder="${dec(Math.abs(r.v) < 0.005 ? 0 : r.v, 2)}" data-act-change="h-val" data-id="${esc(h.id)}" aria-label="Valore ${esc(h.name)}"></td>` +
         (isLiq ? '' : `<td><input id="hc-${esc(h.id)}" inputmode="decimal" value="${h.contrib[M] || ''}" placeholder="0" data-act-change="h-con" data-id="${esc(h.id)}" aria-label="Versamento ${esc(h.name)}"></td>`) + `</tr>`;
     }).join('')).join('');
-    return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>${cat}</h3><span class="num sub">${eur0(pf.cats[cat].value)}</span></div><div class="scroll"><table class="tbl"><tr><th>Voce</th><th>Valore a fine mese</th>${isLiq ? '' : '<th>Versato nel mese</th>'}</tr>${rows}</table></div></div>`;
+    return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>${esc(catN(cat))}</h3><span class="num sub">${eur0(pf.cats[cat].value)}</span></div><div class="scroll"><table class="tbl"><tr><th>Voce</th><th>Valore a fine mese</th>${isLiq ? '' : '<th>Versato nel mese</th>'}</tr>${rows}</table></div></div>`;
   }).join('');
   return `<div class="banner">${ic('alert')}<span>Inserisci a fine mese il valore di ogni voce e quanto hai versato (negativo = vendita). Le celle vuote usano l'ultimo valore noto; la liquidità dai conti si calcola da sola.</span></div>` +
     `<div class="toolbar"><button class="btn" data-act="h-copy">${ic('copy')}Copia i valori del mese precedente</button><button class="btn primary" data-act="new-hold">${ic('plus')}Nuova voce</button></div>` +
@@ -2694,7 +2711,7 @@ VIEWS.settings = function () {
   const tagCard = `<div class="card"><div class="ch"><h3>Tag</h3><span class="sub">tocca un tag per rinominarlo o eliminarlo</span></div><div class="chips">${tags.map(([t, n]) => `<button class="chip" data-act="edit-tag" data-t="${esc(t)}">#${esc(t)} <span class="muted">${n}</span></button>`).join('') || '<span class="note">Nessun tag</span>'}</div></div>`;
   const giftSet = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Spese offerte</h3></div><label class="toggle" style="margin-bottom:10px"><input type="checkbox" ${giftOn() ? 'checked' : ''} data-act-change="set-gifts">Tieni traccia di quanto offro agli altri (card "Offerto" e riga "di cui offerti" nelle categorie)</label><label class="toggle" style="${giftOn() ? '' : 'opacity:.5'}"><input type="checkbox" ${settings().giftWho !== false ? 'checked' : ''} ${giftOn() ? '' : 'disabled'} data-act-change="set-giftwho">Mostra il riepilogo per persona (pulsante “Per persona” e nomi nell’elenco; il nome si può comunque sempre inserire)</label><p class="note" style="margin:8px 0 0">Spegnendo le opzioni i dati già inseriti non vengono cancellati: restano nascosti e tornano visibili se le riaccendi.</p></div>`;
   const guide = `<div class="card" style="margin-bottom:14px"><div class="ch" style="margin:0"><h3>Guida rapida</h3><button class="btn sm" data-act="guide-open">Apri</button></div></div>`;
-  return guide + look + prefs + giftSet + macroColorsCard() + assetColorsCard() + data + accountCard() + catCard + tagCard;
+  return guide + look + prefs + giftSet + macroCard() + assetColorsCard() + data + accountCard() + catCard + tagCard;
 };
 
 /* ---------- andamento mensile e composizione nel tempo ---------- */
@@ -2726,9 +2743,9 @@ function wealthMonthly() {
 function wealthHist() {
   const ms = wMonthsOfYear(); if (!ms.length) return '';
   const cats = CATS.filter(c => ms.some(m => (portfolio(m).cats[c]?.value || 0) > 0.005)), cc = (c, i) => isMono() ? monoC(i, cats.length) : fixedColor({ label: c });
-  const series = cats.map((c, i) => ({ name: c, color: cc(c, i), vals: ms.map(m => Math.max(0, portfolio(m).cats[c]?.value || 0)) }));
+  const series = cats.map((c, i) => ({ name: catN(c), color: cc(c, i), vals: ms.map(m => Math.max(0, portfolio(m).cats[c]?.value || 0)) }));
   const pc = UI.wHist === 'p';
-  const tbl = `<div class="scroll" style="margin-top:12px"><table class="tbl dense"><tr><th>Composizione % per mese</th>${ms.map(m => `<th>${mShort(m)}</th>`).join('')}</tr>${cats.map((c, i) => `<tr><td><span class="dot" style="display:inline-block;background:${esc(cc(c, i))};margin-right:8px"></span>${c}</td>${ms.map(m => { const p = portfolio(m); return `<td>${p.total > 0 ? pct((p.cats[c]?.value || 0) / p.total) : ''}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
+  const tbl = `<div class="scroll" style="margin-top:12px"><table class="tbl dense"><tr><th>Composizione % per mese</th>${ms.map(m => `<th>${mShort(m)}</th>`).join('')}</tr>${cats.map((c, i) => `<tr><td><span class="dot" style="display:inline-block;background:${esc(cc(c, i))};margin-right:8px"></span>${esc(catN(c))}</td>${ms.map(m => { const p = portfolio(m); return `<td>${p.total > 0 ? pct((p.cats[c]?.value || 0) / p.total) : ''}</td>`; }).join('')}</tr>`).join('')}</table></div>`;
   return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Composizione nel tempo</h3><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><div class="seg" role="group">${[['v', '€'], ['p', '%']].map(([k, l]) => `<button data-act="whist" data-v="${k}" aria-pressed="${(UI.wHist || 'v') === k}">${l}</button>`).join('')}</div>${yearNav()}</div></div>` +
     chartHolder('stack', { title: 'Composizione del patrimonio', labels: ms.map(mShort), tipLabels: ms.map(mLabel), series, pct: pc }, 260) + legend(series) + tbl + `</div>`;
 }
@@ -2742,9 +2759,6 @@ function assetColorsCard() {
   const uq = f => [...new Map(H().filter(h => h.cat !== 'Liquidità' && f(h)).map(h => [lcn(f(h)), f(h)])).values()], ins = uq(h => h.name), pl = uq(h => h.platform); if (!ins.length) return '';
   const rk = stdRank('inst'), own = settings().assetColors || {}, one = n => `<label class="acol"><span class="dot dotp" style="background:${esc(stdColor(n))}"><input type="color" data-act-change="asset-color" data-name="${esc(n)}" value="${esc(stdColor(n))}" aria-label="Colore di ${esc(n)}"></span><span>${esc(n)}</span></label>`;
   return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Colori degli investimenti</h3>${Object.keys(own).length ? '<button class="btn sm" data-act="asset-reset">Ripristina</button>' : ''}</div><p class="note" style="margin:0 0 12px">Tocca un pallino per cambiare colore. Vale ovunque compaia lo strumento, anche su più piattaforme. Puoi farlo anche dai grafici in Patrimonio › Diversificazione. Con il tema Monocromatico i grafici restano in arancio, tranne per i colori che scegli tu.</p><div class="lab" style="margin-bottom:6px">Strumenti</div><div class="acols">${ins.slice().sort((a, b) => rk({ label: a }) - rk({ label: b })).map(one).join('')}</div>${pl.length ? `<div class="lab" style="margin:16px 0 6px">Piattaforme</div><div class="acols">${pl.map(one).join('')}</div>` : ''}</div>`;
-}
-function macroColorsCard() {
-  return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Colori del patrimonio</h3><button class="btn sm" data-act="macro-reset">Ripristina</button></div><p class="note" style="margin:0 0 10px">Scegli il colore di ogni macro sezione: lo usano ciambelle, istogrammi e tabelle.</p><div class="frow">${CATS.map(c => `<label class="field"><span class="lab"><span class="dot" style="display:inline-block;background:${esc(fixedColor({ label: c }))};margin-right:6px"></span>${c}</span><input type="color" data-act-change="macro-color" data-cat="${esc(c)}" value="${esc(macroColor(c) || '#888888')}"></label>`).join('')}</div></div>`;
 }
 
 /* =====================================================================
@@ -3559,9 +3573,9 @@ function wealthPositions() {
     const list = groups[g].slice().sort((a, b) => posStats(b, ym).v - posStats(a, ym).v), s = posSum(list, ym);
     const rows = list.filter(h => posStats(h, ym).v > 0.005 || posStats(h, ym).cost > 0.005).map(h => {
       const x = posStats(h, ym);
-      return `<tr class="prow" data-act="pos-open" data-id="${esc(h.id)}" tabindex="0"><td>${esc(h.name)}<span class="sub">${mode === 'plat' ? esc(h.cat) : esc(h.platform || '')}${h.isin ? ' · ' + esc(h.isin) : ''}</span></td><td class="num">${eur0(x.v)}</td><td class="num">${pct(T.v > 0 ? x.v / T.v : NaN)}</td><td class="num">${eur0(x.cost)}</td><td class="num">${pEur(x.ret)}</td><td class="num">${pPct(x.retPct)}</td><td class="num">${pEur(x.retM)}</td><td class="num">${pPct(x.retMPct)}</td><td class="num">${pPct(x.retYPct)}</td><td>${trend(h)}</td></tr>`;
+      return `<tr class="prow" data-act="pos-open" data-id="${esc(h.id)}" tabindex="0"><td>${esc(h.name)}<span class="sub">${mode === 'plat' ? esc(catN(h.cat)) : esc(h.platform || '')}${h.isin ? ' · ' + esc(h.isin) : ''}</span></td><td class="num">${eur0(x.v)}</td><td class="num">${pct(T.v > 0 ? x.v / T.v : NaN)}</td><td class="num">${eur0(x.cost)}</td><td class="num">${pEur(x.ret)}</td><td class="num">${pPct(x.retPct)}</td><td class="num">${pEur(x.retM)}</td><td class="num">${pPct(x.retMPct)}</td><td class="num">${pPct(x.retYPct)}</td><td>${trend(h)}</td></tr>`;
     }).join('');
-    return `<tr class="grp"><td>${esc(g)}</td><td class="num">${eur0(s.v)}</td><td class="num">${pct(T.v > 0 ? s.v / T.v : NaN)}</td><td class="num">${eur0(s.cost)}</td><td class="num">${pEur(s.ret)}</td><td class="num">${pPct(s.retPct)}</td><td class="num">${pEur(s.retM)}</td><td class="num">${pPct(s.retMPct)}</td><td class="num">${pPct(s.retYPct)}</td><td></td></tr>` + rows;
+    return `<tr class="grp"><td>${esc(mode === 'plat' ? g : catN(g))}</td><td class="num">${eur0(s.v)}</td><td class="num">${pct(T.v > 0 ? s.v / T.v : NaN)}</td><td class="num">${eur0(s.cost)}</td><td class="num">${pEur(s.ret)}</td><td class="num">${pPct(s.retPct)}</td><td class="num">${pEur(s.retM)}</td><td class="num">${pPct(s.retMPct)}</td><td class="num">${pPct(s.retYPct)}</td><td></td></tr>` + rows;
   }).join('');
   return `<div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;align-items:center">${vseg}${nav}${seg}</div>${kp}` +
     `<div class="card"><div class="ch"><h3>Posizioni</h3><span class="sub">tocca una riga per il dettaglio</span></div><div class="scroll"><table class="tbl dense pos">${th}${body}</table></div><p class="note" style="margin:10px 0 0">Rendimento = valore − versato. Mese = variazione del valore al netto dei versamenti del mese, in % sul valore di inizio mese più versato. Anno e “dall’inizio” seguono lo stesso criterio (l’inizio è il 31/12/${+FIRST_LIVE.slice(0, 4) - 1}).</p></div>`;
@@ -3585,8 +3599,8 @@ function posMatrix(mode) {
   const tot = posSum(hs, last), allRow = `<tr class="grp tot"><td>Totale</td>${ms.map(m => `<td class="num">${fmt(posSum(hs, m)[met])}</td>`).join('')}<td class="num">${tail(m => posSum(hs, m))}</td></tr>`;
   const body = order.map(g => {
     const list = groups[g].slice().sort((a, b) => posStats(b, last).v - posStats(a, last).v);
-    const rows = list.filter(h => posStats(h, last).v > 0.005 || posStats(h, last).cost > 0.005).map(h => `<tr class="prow" data-act="pos-open" data-id="${esc(h.id)}" tabindex="0"><td>${esc(h.name)}<span class="sub">${mode === 'plat' ? esc(h.cat) : esc(h.platform || '')}</span></td>${ms.map(m => `<td class="num">${fmt(posStats(h, m)[met])}</td>`).join('')}<td class="num">${tail(m => posStats(h, m))}</td></tr>`).join('');
-    return `<tr class="grp"><td>${esc(g)}</td>${ms.map(m => `<td class="num">${fmt(posSum(groups[g], m)[met])}</td>`).join('')}<td class="num">${tail(m => posSum(groups[g], m))}</td></tr>` + rows;
+    const rows = list.filter(h => posStats(h, last).v > 0.005 || posStats(h, last).cost > 0.005).map(h => `<tr class="prow" data-act="pos-open" data-id="${esc(h.id)}" tabindex="0"><td>${esc(h.name)}<span class="sub">${mode === 'plat' ? esc(catN(h.cat)) : esc(h.platform || '')}</span></td>${ms.map(m => `<td class="num">${fmt(posStats(h, m)[met])}</td>`).join('')}<td class="num">${tail(m => posStats(h, m))}</td></tr>`).join('');
+    return `<tr class="grp"><td>${esc(mode === 'plat' ? g : catN(g))}</td>${ms.map(m => `<td class="num">${fmt(posSum(groups[g], m)[met])}</td>`).join('')}<td class="num">${tail(m => posSum(groups[g], m))}</td></tr>` + rows;
   }).join('');
   const chart = ['v', 'cost', 'ret'].includes(met) ? '' : '';
   return `<div class="toolbar" style="margin-bottom:12px">${mseg}</div><div class="card"><div class="ch"><h3>${POS_METRICS.find(x => x[0] === met)[1]} · tutti i mesi</h3><span class="sub">scorri a destra · tocca una riga per il dettaglio</span></div><div class="scroll"><table class="tbl dense pos mx">${th}${allRow}${body}</table></div></div>`;
@@ -3594,7 +3608,7 @@ function posMatrix(mode) {
 
 function posDetail(h) {
   const ms = posMonths(), ym = posUiMonth(), x = posStats(h, ym), S_ = ms.map(m => posStats(h, m));
-  const head = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn" data-act="pos-back">${ic('left')}Posizioni</button><div style="flex:1 1 160px"><h2 style="margin:0;font-size:18px">${esc(h.name)}</h2><div class="note">${esc(h.platform || 'Senza piattaforma')} · ${esc(h.cat)}${h.isin ? ' · ' + esc(h.isin) : ''}</div></div><button class="btn" data-act="edit-hold" data-id="${esc(h.id)}">${ic('edit')}Modifica</button></div>`;
+  const head = `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap"><button class="btn" data-act="pos-back">${ic('left')}Posizioni</button><div style="flex:1 1 160px"><h2 style="margin:0;font-size:18px">${esc(h.name)}</h2><div class="note">${esc(h.platform || 'Senza piattaforma')} · ${esc(catN(h.cat))}${h.isin ? ' · ' + esc(h.isin) : ''}</div></div><button class="btn" data-act="edit-hold" data-id="${esc(h.id)}">${ic('edit')}Modifica</button></div>`;
   const kp = `<div class="grid g-kpi" style="margin-bottom:14px">${kpi('Valore', eur0(x.v), mLabel(ym))}${kpi('Versato', eur0(x.cost), '')}${kpi('Rendimento totale', pEur(x.ret), pPct(x.retPct))}${kpi('Nel mese', pEur(x.retM), pPct(x.retMPct))}${kpi('Da inizio anno', pEur(x.retY), pPct(x.retYPct))}</div>`;
   const lab = ms.map(mShort), tip = ms.map(mLabel);
   const c1 = `<div class="card"><div class="ch"><h3>Valore e versato</h3></div>${chartHolder('line', { title: 'Valore e versato', labels: lab, tipLabels: tip, series: [{ name: 'Valore', color: 'var(--s1)', vals: S_.map(s => s.v), area: true }, { name: 'Versato', color: 'var(--s2)', vals: S_.map(s => s.cost), dash: '5 5' }] }, 230)}${legend([{ name: 'Valore', color: 'var(--s1)' }, { name: 'Versato', color: 'var(--s2)' }])}</div>`;
@@ -3616,7 +3630,7 @@ function wealthPrices() {
     const live = h.qty > 0 && h.price > 0 ? round2(h.qty * h.price) : null, last = hVal(h, lastSnap()).v;
     if (live !== null) { T.live += live; T.last += last; }
     const d = live !== null ? live - last : NaN;
-    return `<tr><td>${esc(h.name)}<span class="sub">${esc(h.platform || '')} · ${esc(h.cat)}</span></td>` +
+    return `<tr><td>${esc(h.name)}<span class="sub">${esc(h.platform || '')} · ${esc(catN(h.cat))}</span></td>` +
       `<td><input value="${esc(h.isin || '')}" placeholder="BORSA:SIGLA" data-act-change="px-isin" data-id="${esc(h.id)}" style="min-width:128px" autocomplete="off" aria-label="ISIN ${esc(h.name)}"></td>` +
       `<td><div style="display:flex;gap:4px;align-items:center"><input value="${h.qty || ''}" inputmode="decimal" placeholder="0" data-act-change="px-qty" data-id="${esc(h.id)}" style="width:92px" aria-label="Quantità ${esc(h.name)}"><button class="btn sm" data-act="pxadd-open" data-id="${esc(h.id)}" aria-label="Aggiungi acquisto o vendita ${esc(h.name)}" title="Aggiungi acquisto / vendita">+</button></div></td>` +
       `<td><input value="${h.price || ''}" inputmode="decimal" placeholder="0,00" data-act-change="px-price" data-id="${esc(h.id)}" style="width:92px" aria-label="Prezzo ${esc(h.name)}"><span class="sub">${h.priceDate ? 'al ' + fmtShort(h.priceDate) : ''}</span></td>` +
@@ -4380,8 +4394,211 @@ function subRegister() {
   document.addEventListener('keydown', e => { if (e.key !== 'Enter' || !/^(tx-subn|ks-new)$/.test(e.target.id)) return; e.preventDefault(); if (e.target.id === 'tx-subn') subTake(e.target.value); else { ksAdd(e.target.value); $('#ks-new')?.focus(); } });
 }
 
+/* =====================================================================
+   CATEGORIE DEL PATRIMONIO: settings.macro = [{ id, name, k }]. La voce salva l'id (h.cat), il nome si può cambiare senza toccare i dati.
+   Liquidità è fissa: serve a saldi, fondo di emergenza e investimenti. Finché l'elenco non viene modificato valgono quelle storiche (MACRO0).
+   k dice che cosa contiene: 'stock' e 'coin' accendono i dettagli di Diversificazione e i prezzi delle criptovalute.
+   ===================================================================== */
+const LIQ = 'Liquidità';
+const MACRO0 = [['Stock-ETF', 'Stock-ETF', 'stock'], ['Crypto', 'Crypto', 'coin'], ['Bond', 'Bond', 'bond'], ['Real Estate', 'Real Estate', 'home'], ['Altri investimenti', 'Altri investimenti', 'coll']].map(([id, name, k]) => ({ id, name, k }));
+const MACRO_NEW = () => [['Stock-ETF', 'Azioni ed ETF', 'stock'], ['Bond', 'Obbligazioni', 'bond'], ['Crypto', 'Criptovalute', 'coin'], ['Real Estate', 'Immobili', 'home'], ['Altri investimenti', 'Altri investimenti', 'altro']].map(([id, name, k]) => ({ id, name, k }));
+const MK = { stock: 'Azioni, ETF e fondi', bond: 'Obbligazioni e titoli di Stato', coin: 'Criptovalute', home: 'Immobili', coll: 'Oggetti da collezione', altro: 'Altro' };
+const MK_NOTE = { stock: 'In Diversificazione avrà il dettaglio per strumento, settore e paese.', coin: 'I prezzi si cercano con la sigla della moneta. In Diversificazione avrà il dettaglio per moneta.', coll: 'Per settore e paese conta come «Beni da collezione».' };
+const MACRO_MAX = 14, MACRO_PAL = ['#12A594', '#C2185B', '#8E24AA', '#6D8F2A', '#00838F', '#A0522D', '#3F6F9F', '#D84315', '#AFB42B', '#7A8B99'];
+let MACRO = MACRO0, MBY = new Map(MACRO0.map(c => [c.id, c]));
+/* rifà l'elenco a ogni modifica dei dati. Se una voce usa una categoria che non c'è più (due dispositivi, un vecchio backup) la categoria ricompare: nessun importo sparisce */
+function macroSync() {
+  const st = S.meta && S.meta.settings, own = st && Array.isArray(st.macro) && st.macro.length ? st.macro : MACRO0, have = new Set([LIQ, ...own.map(c => c.id)]), lost = new Set();
+  if (S.pat) { for (const h of S.pat.holdings || []) if (h.cat && !have.has(h.cat)) lost.add(h.cat); for (const o of Object.values(S.pat.history || {})) for (const k in o) if (k !== 'tot' && o[k] && !have.has(k)) lost.add(k); }
+  MACRO = lost.size ? [...own, ...[...lost].map(id => ({ ...(MACRO0.find(c => c.id === id) || { id, name: id.startsWith('mc-') ? 'Senza categoria' : id.slice(0, 40), k: 'altro' }), lost: true }))] : own;
+  MBY = new Map(MACRO.map(c => [c.id, c])); CATS = [LIQ, ...MACRO.map(c => c.id)];
+}
+const catN = id => (MBY.get(id) || {}).name || id;
+const catK = id => (MBY.get(id) || {}).k || '';
+const hasK = k => MACRO.some(c => c.k === k);
+const kindN = k => { const l = MACRO.filter(c => c.k === k); return l.length === 1 ? l[0].name : k === 'stock' ? 'Azioni e fondi' : 'Criptovalute'; };
+const macroHash = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return MACRO_PAL[h % MACRO_PAL.length]; };
+const macroOkId = id => typeof id === 'string' && id.length > 0 && id.length <= 60 && id !== LIQ && id !== 'tot' && safeKey(id);
+const macroClean = a => { const seen = new Set(), l = (Array.isArray(a) ? a : []).filter(c => isObj(c) && macroOkId(c.id) && typeof c.name === 'string' && c.name.trim() && !seen.has(c.id) && seen.add(c.id)).slice(0, MACRO_MAX).map(c => ({ id: c.id, name: c.name.trim().slice(0, 40), k: MK[c.k] ? c.k : 'altro' })); return l.length ? l : undefined; };
+/* elenco da modificare: la prima volta copia quello in uso */
+function macroOwn() { const st = settings(); if (!Array.isArray(st.macro) || !st.macro.length) st.macro = clone(MACRO0); for (const c of MACRO) if (c.lost && !st.macro.some(x => x.id === c.id)) st.macro.push({ id: c.id, name: c.name, k: c.k }); return st.macro; }
+const macroSame = (n, skip) => sgNorm(n) === sgNorm(LIQ) ? { id: LIQ } : MACRO.find(c => c.id !== skip && sgNorm(c.name) === sgNorm(n));
+const macroGuess = n => { const t = sgNorm(n); return /cripto|crypto|bitcoin|\bcoin\b/.test(t) ? 'coin' : /obblig|\bbond|\bbtp|titoli di stato/.test(t) ? 'bond' : /azion|\betf|\bfond|stock/.test(t) ? 'stock' : /immob|\bcas[ae]\b|terren|real estate/.test(t) ? 'home' : /collez|\bcarte\b|orolog|\barte\b|\bvin[oi]\b|monete/.test(t) ? 'coll' : 'altro'; };
+const macroUse = id => ({ n: H().filter(h => h.cat === id).length, hist: Object.values(S.pat.history).some(o => o[id]) });
+function macroAdd(name, k, color) {
+  const l = macroOwn(), id = 'mc-' + uid(), used = new Set(CATS.map(c => macroColor(c).toLowerCase())); l.push({ id, name, k: k || macroGuess(name) });
+  (settings().catColors ||= {})[id] = color || MACRO_PAL.find(c => !used.has(c.toLowerCase())) || macroHash(id); return id;
+}
+/* dal modulo della voce: un nome scritto a mano diventa una categoria nuova, se non c'è già */
+function macroTake(v) { if (CATS.includes(v)) return v; const n = String(v || '').trim().slice(0, 40), ex = macroSame(n); if (ex) return ex.id; if (!n || MACRO.length >= MACRO_MAX) return ''; const id = macroAdd(n); commitMeta(); return id; }
+/* importazione che aggiunge: le categorie nuove si sommano, quelle con lo stesso nome si uniscono */
+function macroMerge(s, i, pat) {
+  if (!i.macro) return; const own = s.macro || clone(MACRO0), map = new Map();
+  for (const c of i.macro) { if (own.some(x => x.id === c.id)) continue; const t = own.find(x => sgNorm(x.name) === sgNorm(c.name)); if (t) map.set(c.id, t.id); else if (own.length < MACRO_MAX) { own.push(c); if (i.catColors && i.catColors[c.id]) (s.catColors ||= {})[c.id] ||= i.catColors[c.id]; } }
+  s.macro = own; if (!map.size) return; for (const h of pat.holdings) if (map.has(h.cat)) h.cat = map.get(h.cat);
+  for (const o of [...Object.values(pat.history), i.targets || {}]) macroMove(o, map);
+}
+const macroMove = (o, map) => { for (const [a, b] of map) if (o[a] !== undefined) { o[b] = round2((o[b] || 0) + o[a]); delete o[a]; } };
+
+/* ---------- Impostazioni ---------- */
+function macroCard() {
+  const own = MACRO.filter(c => !c.lost), row = (c, i) => { const n = macroUse(c.id).n; return `<div class="mcr"><button class="row" data-act="mc-open" data-id="${esc(c.id)}"><span class="dot" style="background:${esc(fixedColor({ label: c.id }))}"></span><div class="main1"><div class="t1">${esc(c.name)}</div><div class="t2">${c.id === LIQ ? 'Fissa: serve per saldi e fondo di emergenza' : (n === 1 ? '1 voce' : n + ' voci') + (c.lost ? ' · da sistemare: dalle un nome' : MK[c.k] && MK[c.k] !== c.name && c.k !== 'altro' ? ' · ' + MK[c.k] : '')}</div></div>${ic('right')}</button>${c.id === LIQ || c.lost ? '' : `<button class="iconbtn" data-act="mc-mv" data-id="${esc(c.id)}" data-d="-1" ${i ? '' : 'disabled'} aria-label="Sposta su ${esc(c.name)}">${ic('arrowup')}</button><button class="iconbtn" data-act="mc-mv" data-id="${esc(c.id)}" data-d="1" ${i < own.length - 1 ? '' : 'disabled'} aria-label="Sposta giù ${esc(c.name)}">${ic('arrowdown')}</button>`}</div>`; };
+  return `<div class="card" id="mc-card" style="margin-bottom:14px"><div class="ch"><h3>Categorie del patrimonio</h3><button class="btn sm primary" data-act="mc-open" data-id="">${ic('plus')}Nuova</button></div><p class="note" style="margin:0 0 6px">Sono i gruppi in cui dividi gli investimenti. Tocca una categoria per cambiarne nome e colore o per eliminarla.</p><div class="list">${row({ id: LIQ, name: LIQ })}${MACRO.map(row).join('')}</div><div class="toolbar" style="margin:10px 0 0"><button class="btn sm" data-act="macro-reset">Ripristina i colori</button></div></div>`;
+}
+function openMacro(id) {
+  const c = id ? MBY.get(id) || (id === LIQ ? { id, name: LIQ } : null) : null, s = MS_STATE = { kind: 'macro', id: c ? id : '' }; if (!c && MACRO.length >= MACRO_MAX) { MS_STATE = null; return toast(`Puoi averne al massimo ${MACRO_MAX}`); }
+  const used = new Set(CATS.map(x => macroColor(x).toLowerCase())), col = c ? macroColor(id) : MACRO_PAL.find(x => !used.has(x.toLowerCase())) || MACRO_PAL[0], color = field('mc-col', 'Colore', `<input id="mc-col" type="color" value="${esc(/^#[0-9a-f]{6}$/i.test(col) ? col : '#888888')}">`) + (isMono() ? '<p class="note" style="margin:-6px 0 0">Con il tema Monocromatico i grafici restano in arancio: il colore si vede con gli altri temi.</p>' : '');
+  if (id === LIQ) return openModal(mhead(LIQ) + `<div class="form"><p class="note" style="margin:0">Questa categoria è fissa: raccoglie i soldi disponibili, da cui l’app calcola saldi e fondo di emergenza. Puoi cambiarne il colore.</p>${color}</div>` + mfoot('', '<button class="btn primary" data-act="mc-save">Salva</button>'));
+  s.auto = !c; openModal(mhead(c ? 'Modifica categoria' : 'Nuova categoria') + `<div class="form">${field('mc-name', 'Nome', inp('mc-name', c ? c.name : '', 'data-autofocus maxlength="40" autocomplete="off" placeholder="Es. Materie prime"'))}${field('mc-k', 'Che cosa contiene', `<select id="mc-k">${Object.entries(MK).map(([k, l]) => opt(k, l, (c ? c.k : 'altro') === k)).join('')}</select>`)}<p class="note" id="mc-kn" style="margin:-6px 0 0"></p>${color}</div>` +
+    mfoot(c ? `<button class="btn danger" data-act="mc-del">${ic('trash')}Elimina</button>` : '', '<button class="btn primary" data-act="mc-save">Salva</button>')); macroNote();
+}
+function macroNote() { const n = $('#mc-kn'); if (n) { n.textContent = MK_NOTE[val('mc-k')] || ''; n.hidden = !n.textContent; } }
+function macroSave() {
+  const id = MS_STATE.id, st = settings(), col = val('mc-col');
+  if (id === LIQ) { (st.catColors ||= {})[id] = col; commitMeta(); closeModal(); return toastOk('Colore salvato'); }
+  const name = val('mc-name').trim(); if (!name) return toast('Dai un nome alla categoria'); if (macroSame(name, id)) return toast('C’è già una categoria con questo nome');
+  if (!id) macroAdd(name, val('mc-k'), col); else { const c = macroOwn().find(x => x.id === id); if (!c) return closeModal(); c.name = name; c.k = val('mc-k'); if (col.toLowerCase() !== macroColor(id).toLowerCase()) (st.catColors ||= {})[id] = col; }
+  commitMeta(); closeModal(); toastOk('Categoria salvata');
+}
+function macroDel(el) {
+  const id = MS_STATE.id, c = MBY.get(id), u = macroUse(id), rest = MACRO.filter(x => x.id !== id); if (!c) return; if (!rest.length) return toast('Ne serve almeno una oltre alla Liquidità');
+  if (!u.n && !u.hist) return arm(el, () => macroDrop(id, ''));
+  openModal(mhead(`Elimina “${esc(c.name)}”`) + `<div class="form"><p style="margin:0">${u.n ? (u.n === 1 ? 'Contiene 1 voce' : `Contiene ${u.n} voci`) : 'Ha valori nei mesi passati'}. Scegli dove spostare tutto: valori, versamenti e storico restano, e il patrimonio totale non cambia.</p>${field('mc-to', 'Sposta in', `<select id="mc-to">${rest.map((x, i) => opt(x.id, x.name, !i)).join('')}</select>`)}</div>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn danger" data-act="mc-drop">Sposta ed elimina</button>'));
+  MS_STATE = { kind: 'macro', id };
+}
+function macroDrop(id, to) {
+  const st = settings(), l = macroOwn(), u = macroUse(id); if (u.n || u.hist) { if (!MBY.has(to) || to === id) return toast('Scegli dove spostare le voci'); const map = new Map([[id, to]]); for (const h of H()) if (h.cat === id) h.cat = to; for (const o of Object.values(S.pat.history)) macroMove(o, map); }
+  if (st.targets && st.targets[id] !== undefined) { if (to) macroMove(st.targets, new Map([[id, to]])); else delete st.targets[id]; }
+  if (st.catColors) delete st.catColors[id]; st.macro = l.filter(c => c.id !== id); commitMeta(); if (to) commitPat(); closeModal(); toastOk('Categoria eliminata');
+}
+function macroRegister() {
+  Object.assign(ACT, {
+    'mc-open': el => openMacro(el.dataset.id), 'mc-save': macroSave, 'mc-del': macroDel, 'mc-drop': () => macroDrop(MS_STATE.id, val('mc-to')),
+    'mc-mv': el => { const l = macroOwn(), i = l.findIndex(c => c.id === el.dataset.id), j = i + +el.dataset.d; if (i < 0 || j < 0 || j >= l.length) return; [l[i], l[j]] = [l[j], l[i]]; commitMeta(); },
+    'mc-go': () => { goView('settings'); const c = $('#mc-card'); if (c) window.scrollTo(0, c.getBoundingClientRect().top + window.scrollY - 90); },
+    'macro-reset': () => { const c = settings().catColors; if (c) { for (const k of Object.keys(c)) if (MACRO_DEF[k]) delete c[k]; commitMeta(); } }
+  });
+  /* il tipo si propone dal nome, finché non lo scegli tu */
+  document.addEventListener('input', e => { if (e.target.id !== 'mc-name' || !MS_STATE || !MS_STATE.auto) return; const k = macroGuess(e.target.value), s = $('#mc-k'); if (s.value !== k) { s.value = k; s.dispatchEvent(new Event('change', { bubbles: true, cancelable: true })); MS_STATE.auto = true; } });
+  document.addEventListener('change', e => { if (e.target.id !== 'mc-k') return; if (e.isTrusted || !e.cancelable) MS_STATE.auto = false; macroNote(); });
+}
+
+/* =====================================================================
+   PERCORSO: questionario sulla propensione al rischio e passi generali, a partire dal fondo di emergenza.
+   È materiale educativo. Per restare fuori dalla consulenza in materia di investimenti (TUF art. 1, c. 5-septies; ESMA35-43-3861):
+   - non nomina strumenti, emittenti, sigle, fondi, banche o intermediari e non rimanda a chi li vende;
+   - non legge e non valuta gli investimenti registrati: usa solo spese, liquidità e salvadanai;
+   - non propone percentuali da investire e non compila gli obiettivi di allocazione;
+   - non presenta nessuna scelta come adatta alla persona. Un avviso da solo non basta: conta ciò che il testo dice.
+   settings.orient = { d: data, a: { id domanda: indice risposta } }, cifrato come il resto.
+   ===================================================================== */
+const PQ = [
+  { id: 'c1', k: 'c', q: 'Come sono le tue entrate?', o: ['Fisse, come uno stipendio o una pensione', 'Cambiano, ma arrivano con regolarità', 'Molto variabili, o al momento non ne ho'], s: [2, 1, 0] },
+  { id: 'c2', k: 'c', q: 'Qualcuno dipende dalle tue entrate?', o: ['No', 'In parte', 'Sì, del tutto'], s: [2, 1, 0] },
+  { id: 'c3', k: 'c', stop: 'la riserva copre meno di tre mesi', q: 'Senza entrate, per quanto tempo vivresti con i soldi disponibili subito?', o: ['Meno di 3 mesi', 'Da 3 a 6 mesi', 'Più di 6 mesi'], s: [0, 1, 2], hint: () => { const m = pathEm().m; return isFinite(m) ? `Dai dati registrati nell’app risultano circa ${dec(m, 1)} mesi.` : ''; } },
+  { id: 'c4', k: 'c', stop: 'hai un debito costoso che ti pesa', q: 'Hai debiti con interessi alti, come carte a rate o prestiti personali?', o: ['No', 'Sì, ma le rate non mi pesano', 'Sì, e faccio fatica'], s: [2, 1, 0], sub: 'Il mutuo di casa non conta.' },
+  { id: 'c5', k: 'c', stop: 'potresti aver bisogno di quei soldi entro tre anni', q: 'Tra quanto potrebbero servirti i soldi che oggi non usi?', o: ['Entro 3 anni', 'Tra 3 e 10 anni', 'Tra più di 10 anni'], s: [0, 1, 2] },
+  { id: 't1', k: 't', q: 'Immagina: 10.000 € diventano 8.000 € in pochi mesi. Che cosa succede?', o: ['Non ci dormo la notte', 'Mi preoccupo, ma aspetto di capire', 'Lo avevo messo in conto'], s: [0, 1, 2] },
+  { id: 't2', k: 't', q: 'Quanto potrebbe scendere in un anno, senza che tu voglia tirarti indietro?', o: ['Poco: fino al 5%', 'Abbastanza: fino al 15%', 'Molto: 30% o più'], s: [0, 1, 2] },
+  { id: 't3', k: 't', q: 'Hai già vissuto un calo dei mercati con soldi tuoi?', o: ['No, o non ho mai investito', 'Sì, un calo breve', 'Sì, uno lungo o profondo'], s: [0, 1, 2] },
+  { id: 't4', k: 't', q: 'Che cosa conta di più per te?', o: ['Non perdere', 'Un equilibrio tra le due cose', 'Far crescere i soldi, accettando i cali'], s: [0, 1, 2] }
+];
+const PLV = ['Contenuta', 'Media', 'Alta'];
+const PLV_T = [
+  'Oggi un calo forte ti peserebbe, sul bilancio o sul morale. È una fotografia di questo momento: può cambiare quando cresce la riserva, si chiude un debito o si allunga il tempo.',
+  'Reggi qualche oscillazione, ma un calo profondo o lungo ti metterebbe in difficoltà.',
+  'Hai margine, tempo e tranquillità per attraversare cali importanti. Poterlo fare non vuol dire doverlo fare: più rischio significa anche poter perdere di più, e per anni.'
+];
+const PATH_LIMIT = 'È uno strumento educativo e generale, non una consulenza finanziaria. Non dice che cosa comprare, vendere o tenere e non valuta gli investimenti che hai registrato.';
+const pathOk = a => isObj(a) && PQ.every(q => Number.isInteger(a[q.id]) && a[q.id] >= 0 && a[q.id] < q.o.length);
+const pathClean = o => isObj(o) && RE_D.test(o.d || '') && pathOk(o.a) ? { d: o.d, a: Object.fromEntries(PQ.map(q => [q.id, o.a[q.id]])) } : undefined;
+/* due misure separate, situazione e carattere; vale la più bassa. Riserva corta, debito pesante o tempi brevi fermano la prima */
+function pathCalc(a) {
+  const pt = q => q.s[a[q.id]], lv = k => { const l = PQ.filter(q => q.k === k), x = sum(l, pt) / (2 * l.length); return x < 0.4 ? 0 : x < 0.75 ? 1 : 2; };
+  const stop = PQ.filter(q => q.stop && pt(q) === 0).map(q => q.stop), c = stop.length ? 0 : lv('c'), t = lv('t');
+  return { c, t, lv: Math.min(c, t), stop, months: a.c1 === 0 && a.c2 === 0 ? 3 : a.c1 === 2 || (a.c1 === 1 && a.c2 === 2) ? 9 : 6 };
+}
+/* solo spese e liquidità */
+function pathEm() { const ym = curYM() > lastSnap() ? curYM() : lastSnap(), avg = avgMonthlySpend(), liq = liquidityFree(ym); return { avg, liq, m: avg > 0 ? liq / avg : NaN, n: Object.keys(S.tx).filter(m => monthStats(m).exp > 0).length }; }
+
+const pathLimit = () => `<div class="plim">${ic('alert')}<div>${PATH_LIMIT} <button class="glink" data-act="path-guide">Leggi la guida</button></div></div>`;
+VIEWS.path = function () {
+  const o = pathClean(settings().orient);
+  return `<div class="pth">${UI.pq ? pathQuiz() : o ? pathPlan(o) : pathIntro()}</div>`;
+};
+function pathIntro() {
+  return pathLimit() + `<div class="card"><h2>Quanto rischio reggi, e da dove si parte</h2><p>Nove domande, due minuti. Alla fine vedi la tua propensione al rischio e un percorso generale in sette passi: spese, fondo di emergenza, debiti, obiettivi e poi le regole di base degli investimenti.</p><p class="fg2">Le risposte sono cifrate come il resto dei tuoi dati e puoi eliminarle quando vuoi.</p>` +
+    `<label class="toggle" style="margin:18px 0"><input type="checkbox" id="path-ok" ${UI.pqOk ? 'checked' : ''} data-act-change="path-ok">Ho capito: è un percorso educativo, non un consiglio di investimento, e le decisioni restano mie.</label>` +
+    `<div class="toolbar" style="margin:0"><button class="btn primary" data-act="path-start">Inizia</button><button class="btn" data-act="path-guide">Leggi la guida</button></div></div>`;
+}
+function pathQuiz() {
+  const p = UI.pq, q = PQ[p.i], h = q.hint ? q.hint() : '';
+  return `<div class="pqh"><button class="iconbtn" data-act="path-back" aria-label="Indietro">${ic('left')}</button><div class="prog"><i style="width:${(p.i + 1) / PQ.length * 100}%"></i></div><span class="note num">${p.i + 1} di ${PQ.length}</span></div>` +
+    `<div class="card"><h2 id="path-q" tabindex="-1">${q.q}</h2>${q.sub || h ? `<p class="note" style="margin:8px 0 0">${[q.sub, h].filter(Boolean).join(' ')}</p>` : ''}<div class="pqo" role="group" aria-labelledby="path-q">${q.o.map((t, i) => `<button data-act="path-pick" data-i="${i}" aria-pressed="${p.a[q.id] === i}"><span class="rad"></span><span>${t}</span></button>`).join('')}</div></div>` +
+    `<div style="text-align:center"><button class="glink" data-act="path-stop">Interrompi</button></div>`;
+}
+/* quadrante graduato con l'ago, come nel marchio */
+function pathGauge(lv) {
+  const P = (r, d) => { const a = d * Math.PI / 180; return [(120 + r * Math.cos(a)).toFixed(1), (118 - r * Math.sin(a)).toFixed(1)]; }, arc = (a, b) => `M${P(92, a)} A92,92 0 0 1 ${P(92, b)}`, deg = [152, 90, 28][lv];
+  let t = ''; for (let d = 0; d <= 180; d += 7.5) t += `M${P(d % 30 ? 78 : 73, d)} L${P(83, d)} `;
+  return `<svg viewBox="0 0 240 138" role="img" aria-label="Propensione al rischio: ${PLV[lv]}">${[[178, 122], [118, 62], [58, 2]].map(([a, b], i) => `<path d="${arc(a, b)}" fill="none" stroke="${i === lv ? 'var(--accent)' : 'var(--line)'}" stroke-width="13"/>`).join('')}<path d="${t}" stroke="var(--muted)" stroke-width="1.300" fill="none"/>` +
+    `<g transform="rotate(${90 - deg} 120 118)"><path d="M120 44 L128 118 L120 118 Z" fill="var(--accent)"/><path d="M120 44 L112 118 L120 118 Z" fill="color-mix(in srgb,var(--accent) 62%,var(--fg))"/></g><circle cx="120" cy="118" r="11" fill="var(--surface)" stroke="var(--fg)" stroke-width="3"/><circle cx="120" cy="118" r="3.500" fill="var(--accent)"/>` +
+    `<text x="22" y="134" text-anchor="middle" class="${lv === 0 ? 'on' : ''}">Bassa</text><text x="218" y="134" text-anchor="middle" class="${lv === 2 ? 'on' : ''}">Alta</text></svg>`;
+}
+function pathPlan(o) {
+  const r = pathCalc(o.a), old = dayAdd(o.d, 365) <= todayStr(), due = (t, lv, d) => `<div><b><span>${t}</span><span>${PLV[lv]}</span></b><p class="note" style="margin:4px 0 0">${d}</p></div>`;
+  const why = r.stop.length ? `Pesa soprattutto un punto: ${r.stop.join('; ')}.` : r.c === r.t ? 'Situazione e carattere vanno nella stessa direzione.' : r.c < r.t ? 'Il tuo carattere reggerebbe di più, ma la situazione di oggi lascia meno margine.' : 'La situazione lascerebbe più margine, ma un calo ti peserebbe.';
+  return (old ? `<div class="banner">${ic('bell')}<span style="flex:1 1 220px">È passato un anno dalle tue risposte: ricontrollale.</span><button class="btn sm primary" data-act="path-again">Rifai il questionario</button></div>` : '') + pathLimit() +
+    `<div class="card"><div class="ch"><h3>La tua propensione al rischio</h3><span class="sub">${fmtDate(o.d)}</span></div><div class="pgau">${pathGauge(r.lv)}<div><p class="lvl">${PLV[r.lv]}</p><p style="margin:0">${PLV_T[r.lv]}</p></div></div>` +
+    `<div class="pdue">${due('Quanto rischio puoi reggere', r.c, 'Entrate, persone a carico, riserva, debiti e tempo.')}${due('Quanto rischio sopporti', r.t, 'Come vivi i cali e che cosa hai già provato.')}</div><p class="note" style="margin:12px 0 0">Conta sempre la più bassa delle due. ${why} Non sostituisce il questionario che la banca deve farti prima di consigliarti un investimento.</p></div>` +
+    `<div class="card"><div class="ch"><h3>I passi, in ordine</h3><button class="btn sm" data-act="path-guide">Guida</button></div><ol class="pst">${pathSteps(o, r)}</ol></div>` +
+    `<div class="toolbar"><button class="btn" data-act="path-again">Rifai il questionario</button><button class="btn" data-act="path-del">Elimina le risposte</button></div>`;
+}
+function pathSteps(o, r) {
+  const E = pathEm(), tgt = settings().emergencyMonths || 6, need = r.months * E.avg, goals = S.meta.goals.filter(g => g.kind !== 'emergency'), dated = goals.filter(g => g.deadline), debt = o.a.c4;
+  const nav = (v, l) => `<button class="btn sm" data-act="nav" data-v="${v}">${l}</button>`, bar = (l, ...b) => l + (b.join('') ? `<div class="toolbar">${b.join('')}</div>` : '');
+  const amt = UI.pathAmt > 0 ? UI.pathAmt : 10000;
+  const st = [
+    { t: 'Conosci le tue spese', ok: E.n >= 3, b: E.avg > 0 ? bar(`<p>Spendi in media <b>${eur0(E.avg)}</b> al mese, senza contare le spese straordinarie.${E.n < 3 ? ' Con almeno tre mesi registrati la media diventa affidabile.' : ''}</p>`, nav('stats', 'Vedi le medie')) : bar('<p>Registra entrate e uscite per almeno tre mesi: è la base di tutti i passi che seguono.</p>', '<button class="btn sm" data-act="new-tx">Registra un movimento</button>') },
+    { t: 'Metti da parte un fondo di emergenza', ok: isFinite(E.m) && E.m >= r.months, b: bar(`<p>Sono soldi per gli imprevisti, disponibili subito e separati dal resto. La regola pratica più diffusa è da 3 a 6 mesi di spese, di più se le entrate cambiano o qualcuno dipende da te. Con le tue risposte la regola porta a <b>${r.months} mesi</b>${E.avg > 0 ? `, circa <b>${eur0(need)}</b>` : ''}.</p>` +
+      (isFinite(E.m) ? `<div class="prog ${E.m >= r.months ? 'good' : 'warn'}"><i style="width:${Math.max(0, Math.min(100, E.m / r.months * 100))}%"></i></div><p>Oggi ne copri <b>${dec(Math.max(0, E.m), 1)}</b> con ${eur0(E.liq)} di liquidità${E.liq < need ? `: mancano ${eur0(need - E.liq)}` : ''}.</p>` : ''), tgt !== r.months ? `<button class="btn sm primary" data-act="path-em" data-m="${r.months}">Usa ${r.months} mesi come obiettivo</button>` : '', nav('goals', 'Apri i salvadanai')) },
+    { t: 'Chiudi i debiti che costano di più', ok: debt === 0, b: debt === 0 ? '<p>Hai detto di non averne. Il mutuo si valuta a parte, perché di solito costa meno e dura molto di più.</p>' : `<p>Gli interessi su un debito si pagano di sicuro, il rendimento di un investimento no. Per questo, di solito, i debiti più cari vengono prima. Un ordine frequente è: una piccola riserva di un mese, poi il debito più caro, poi il resto del fondo.</p>${debt === 2 ? '<p>Se le rate ti mettono in difficoltà, parlane presto con chi ti ha fatto il prestito o con un’associazione di consumatori: prima si interviene, più strade ci sono.</p>' : ''}` },
+    { t: 'Dai una data ai tuoi obiettivi', ok: dated.length > 0, b: bar(`<p>La data conta più dell’importo, perché dice quanto tempo c’è per recuperare un calo.</p><ul><li><b>Entro 3 anni:</b> un calo può arrivare proprio quando ti servono i soldi. Qui contano stabilità e disponibilità.</li><li><b>Da 3 a 10 anni:</b> c’è spazio per qualche oscillazione, non per tutte.</li><li><b>Oltre 10 anni:</b> c’è più tempo per recuperare, ma nessuna garanzia.</li></ul>${goals.length ? `<p>${dated.length ? `Hai ${dated.length === 1 ? '1 obiettivo' : dated.length + ' obiettivi'} con una data.` : 'I tuoi salvadanai non hanno ancora una data.'}</p>` : ''}`, nav('goals', goals.length ? 'Apri i salvadanai' : 'Crea un salvadanaio')) },
+    { t: 'Guarda i cali in euro', b: `<p>Una percentuale dice poco finché non la vedi in soldi. Scrivi una cifra qualsiasi.</p><div class="pdi"><label for="path-amt" class="note">Cifra di prova €</label><input id="path-amt" inputmode="decimal" value="${esc(UI.pathAmt > 0 ? UI.pathAmt : '10000')}" data-act-change="path-amt"></div><table class="tbl pdr"><tr><th>Se scende del</th><th>Resta</th><th>Per risalire</th></tr>${[10, 20, 35, 50].map(d => `<tr><td>${d}%</td><td>${eur0(amt * (1 - d / 100))}</td><td>+${Math.round((1 / (1 - d / 100) - 1) * 100)}%</td></tr>`).join('')}</table><p>Cali vicini al 50% sulle azioni di tutto il mondo sono già successi, l’ultima volta tra il 2007 e il 2009, e per recuperare ci sono voluti anni.</p>` },
+    { t: 'Impara le regole di base prima di investire', b: `<ul><li><b>Capire:</b> se non sai spiegare come funziona e come può perdere, fermati.</li><li><b>Dividere:</b> tanti investimenti diversi pesano meno di uno solo quando va male.</li><li><b>Guardare i costi:</b> si pagano ogni anno, anche quando si perde.</li><li><b>Diffidare:</b> rendimento alto, garantito e senza rischio non esiste. È il segnale tipico delle truffe.</li><li><b>Controllare chi propone:</b> consulenti e intermediari devono essere autorizzati. Nella guida trovi dove verificarlo.</li></ul><p>Quanto investire e in che cosa non lo dice questa app: dipende da tutta la tua situazione. Per un parere personale c’è chi è iscritto all’albo dei consulenti finanziari.</p>` },
+    { t: 'Ricontrolla una volta l’anno', b: '<p>E ogni volta che cambia qualcosa di importante: lavoro, casa, figli, un debito nuovo. Dopo dodici mesi questa pagina te lo ricorda.</p>' }
+  ];
+  const now = st.findIndex(x => x.ok === false);
+  return st.map((x, i) => `<li class="${x.ok ? 'ok' : i === now ? 'now' : ''}"><span class="n" aria-hidden="true">${x.ok ? ic('check') : i + 1}</span><div class="hh"><h3>${x.t}</h3>${x.ok ? '<span class="pill good">Fatto</span>' : i === now ? '<span class="pill">Sei qui</span>' : ''}</div>${x.b}</li>`).join('');
+}
+function openPathGuide() {
+  const d = (t, h, open) => `<details${open ? ' open' : ''}><summary>${t}</summary><div>${h}</div></details>`, dl = l => `<dl>${l.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('')}</dl>`, a = (u, t) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  openModal(mhead('Guida al percorso') + `<div class="pgd">` +
+    d('Che cos’è e che cosa non è', `<p>${PATH_LIMIT}</p><p>Spiega concetti generali e li mette in ordine. Non conosce tutta la tua situazione, non propone percentuali da investire e non nomina prodotti, banche o piattaforme. DIOTTRA non è un intermediario e non è un consulente finanziario.</p><p>Le decisioni sono tue. Ogni investimento può perdere valore, e i risultati passati non garantiscono quelli futuri.</p>`, true) +
+    d('Come nasce il risultato', `<p>Le domande misurano due cose diverse. La <b>situazione</b>: entrate, persone a carico, riserva, debiti, tempo. Il <b>carattere</b>: come vivi i cali e che esperienza hai. Ogni risposta vale da 0 a 2 punti.</p><p>Il risultato è la più bassa delle due misure. Se la riserva copre meno di tre mesi, un debito costoso ti pesa o i soldi servono entro tre anni, la situazione viene considerata contenuta comunque.</p><p>È un’indicazione semplice, senza valore legale. La banca o il consulente devono farti un questionario loro, più completo, prima di consigliarti un investimento.</p>`) +
+    d('Il fondo di emergenza', `<p>Serve per gli imprevisti: un lavoro che finisce, una riparazione, una spesa medica. Per funzionare deve essere disponibile subito e non dipendere dai mercati.</p><p>L’app lo calcola dividendo la tua liquidità per la spesa media mensile, senza le spese straordinarie. I crediti verso altri non contano. Quanti mesi coprire è una scelta tua: 3, 6 o 9 sono regole pratiche, non obblighi.</p>`) +
+    d('Le parole da conoscere', dl([['Rischio', 'La possibilità di ritrovarsi con meno soldi del previsto, anche in modo definitivo.'], ['Oscillazione, o volatilità', 'Quanto il valore sale e scende nel tempo.'], ['Orizzonte', 'Il tempo che passa prima che quei soldi ti servano.'], ['Diversificare', 'Dividere tra investimenti diversi, così un problema solo pesa meno. Riduce il rischio, non lo elimina.'], ['Liquidità', 'Quanto è facile trasformare qualcosa in soldi sul conto, senza perderci.'], ['Inflazione', 'I prezzi salgono e con gli stessi soldi compri meno. Tocca anche i soldi fermi.']])) +
+    d('Le grandi famiglie di investimenti', `<p>Una descrizione uguale per tutti, che non dipende dalle tue risposte.</p>${dl([['Conti e depositi', 'Soldi in banca. Il valore non oscilla, ma l’inflazione lo consuma. Se una banca fallisce, il fondo di garanzia copre fino a 100.000 € per persona e per banca.'], ['Obbligazioni e titoli di Stato', 'Un prestito a uno Stato o a un’azienda. Il prezzo cambia con i tassi, e chi ha ricevuto il prestito può non restituirlo.'], ['Azioni', 'Una quota di un’azienda. Possono oscillare molto e perdere gran parte del valore, anche per anni.'], ['Fondi', 'Contenitori che raccolgono molti titoli. Rischiano quanto ciò che hanno dentro, e hanno costi annuali.'], ['Immobili', 'Richiedono molti soldi in una volta sola, hanno spese e tasse e non si vendono in fretta.'], ['Criptovalute', 'Oscillano moltissimo e possono perdere tutto il valore. Le tutele sono più deboli.'], ['Oro e oggetti da collezione', 'Non pagano interessi. Il valore dipende solo da quanto qualcuno è disposto a pagare.']])}`) +
+    d('Dove informarsi e chi controllare', `<ul><li>${a('https://www.quellocheconta.gov.it', 'quellocheconta.gov.it')}: il portale pubblico di educazione finanziaria.</li><li>${a('https://www.consob.it/web/investor-education', 'Consob, educazione finanziaria')}: guide, video e avvisi sulle truffe.</li><li>${a('https://www.organismocf.it', 'organismocf.it')}: l’albo dei consulenti finanziari, dove verificare se una persona è iscritta.</li></ul><p>Sono siti esterni: aprendoli esci da DIOTTRA.</p>`) +
+    d('I tuoi dati', '<p>Le risposte vengono cifrate sul tuo dispositivo prima di essere salvate, come movimenti e conti. Non le legge nessun altro e non servono a proporti nulla. Con «Elimina le risposte» spariscono subito dall’app. Restano solo nei backup che hai già scaricato.</p>') +
+    `</div>` + mfoot('', '<button class="btn primary" data-act="close">Ho capito</button>'), true);
+}
+function pathGo(i) { UI.pq.i = i; render(); window.scrollTo(0, 0); const h = $('#path-q'); if (h) h.focus({ preventScroll: true }); }
+function pathRegister() {
+  Object.assign(ACT, {
+    'path-guide': openPathGuide, 'path-stop': () => { UI.pq = null; render(); window.scrollTo(0, 0); },
+    'path-start': () => { if (!UI.pqOk) { toast('Prima spunta la casella: conferma che è un percorso educativo'); return $('#path-ok').focus(); } UI.pq = { i: 0, a: {} }; pathGo(0); },
+    'path-again': () => { const o = pathClean(settings().orient); UI.pq = { i: 0, a: o ? { ...o.a } : {} }; pathGo(0); },
+    'path-back': () => { if (UI.pq.i) pathGo(UI.pq.i - 1); else ACT['path-stop'](); },
+    'path-pick': el => { const p = UI.pq, q = PQ[p.i]; p.a[q.id] = +el.dataset.i; if (p.i < PQ.length - 1) return pathGo(p.i + 1); const o = pathClean({ d: todayStr(), a: p.a }); if (!o) return pathGo(PQ.findIndex(x => p.a[x.id] === undefined)); settings().orient = o; UI.pq = null; commitMeta(); render(); window.scrollTo(0, 0); },
+    'path-del': el => arm(el, () => { delete settings().orient; UI.pqOk = false; commitMeta(); render(); window.scrollTo(0, 0); toastOk('Risposte eliminate'); }),
+    'path-em': el => { CHG['pref-em']({ value: el.dataset.m }); toastOk('Obiettivo del fondo aggiornato'); }
+  });
+  Object.assign(CHG, { 'path-ok': el => { UI.pqOk = el.checked; }, 'path-amt': el => { const n = num(el.value.replace(/\.(?=\d{3}(\D|$))/g, '')); UI.pathAmt = n > 0 && n < 1e9 ? round2(n) : 0; render(); } });
+}
+
 function recvRegister() {
-  invRegister(); novRegister(); subRegister();
+  invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
   Object.assign(ACT, {
     'rc-tab': el => { UI.rcTab = el.dataset.v; render(); },
     'rc-new': () => openRecv(null),
@@ -4480,7 +4697,7 @@ function xlBuild() {
   kp.forEach(k => { if (k.length) { const c1 = ws1.getRow(r).getCell(1), c2 = ws1.getRow(r).getCell(2); c1.value = k[0]; c2.value = k[1]; c2.numFmt = k[2]; c2.font = { bold: !k[0].startsWith(' '), size: 11 }; c1.font = { size: 11 }; [c1, c2].forEach(c => c.border = { bottom: { style: 'thin', color: { argb: XL.LINE } } }); } r++; });
   r++; ws1.getRow(r).getCell(1).value = 'Composizione del patrimonio'; ws1.getRow(r).getCell(1).font = { bold: true, size: 12, color: { argb: XL.NAVY } }; r++;
   const tg = S.meta.settings.targets || {}, tot = pf.total || 0;
-  const catRows = CATS.filter(c => (pf.cats[c]?.value || 0) !== 0 || tg[c]).map(c => { const v = pf.cats[c]?.value || 0; return [c, xlNum(v), tot > 0 ? v / tot : null, (tg[c] || 0) / 100, tot > 0 ? v / tot - (tg[c] || 0) / 100 : null]; });
+  const catRows = CATS.filter(c => (pf.cats[c]?.value || 0) !== 0 || tg[c]).map(c => { const v = pf.cats[c]?.value || 0; return [catN(c), xlNum(v), tot > 0 ? v / tot : null, (tg[c] || 0) / 100, tot > 0 ? v / tot - (tg[c] || 0) / 100 : null]; });
   xlTable(ws1, r, [{ h: 'Categoria' }, { h: 'Valore', fmt: XL.EUR }, { h: 'Peso', fmt: XL.PCT }, { h: 'Obiettivo', fmt: XL.PCT }, { h: 'Scostamento', fmt: XL.PCT }], catRows, { total: [1, 2, 3], totalLabel: 'Totale' });
 
   /* ---- Patrimonio nel tempo ---- */
@@ -4488,13 +4705,13 @@ function xlBuild() {
   const mlist = [...hist, ...monthsRange(FIRST_LIVE, ym)];
   const ws2 = xlSheet(wb, 'Patrimonio', 'Patrimonio nel tempo', stamp + ' · valore di fine mese', [14, ...CATS.map(() => 16), 18, 16, 12]);
   const wr = mlist.map((m, i) => { const p = portfolio(m), prev = i ? portfolio(mlist[i - 1]).total : NaN; return [mShortY(m), ...CATS.map(c => xlNum(p.cats[c]?.value || 0)), xlNum(p.total), xlNum(isFinite(prev) ? p.total - prev : NaN), xlPct(prev > 0 ? p.total / prev - 1 : NaN)]; });
-  xlTable(ws2, 4, [{ h: 'Mese' }, ...CATS.map(c => ({ h: c, fmt: XL.EUR })), { h: 'Totale', fmt: XL.EUR }, { h: 'Variazione', fmt: XL.EUR }, { h: 'Var. %', fmt: XL.PCT }], wr, { freeze: [1, 4] });
+  xlTable(ws2, 4, [{ h: 'Mese' }, ...CATS.map(c => ({ h: catN(c), fmt: XL.EUR })), { h: 'Totale', fmt: XL.EUR }, { h: 'Variazione', fmt: XL.EUR }, { h: 'Var. %', fmt: XL.PCT }], wr, { freeze: [1, 4] });
 
   /* ---- Posizioni ---- */
   const hs = posHs().filter(h => !h.archived || pst(h).v > 0.005).slice().sort((a, b) => (a.platform || '').localeCompare(b.platform || '', 'it') || pst(b).v - pst(a).v);
   const ws3 = xlSheet(wb, 'Posizioni', 'Posizioni', stamp + ' · solo investimenti (liquidità esclusa) · rendimento = valore − versato · mese e anno al netto dei versamenti', [30, 20, 18, 16, 12, 12, 16, 16, 16, 11, 16, 11, 11, 10]);
   const totV = sum(hs, h => pst(h).v);
-  const pr = hs.map(h => { const x = pst(h); return [h.name, h.platform || '', h.cat, h.isin || '', h.qty > 0 ? h.qty : null, h.price > 0 ? h.price : null, xlNum(x.v), xlNum(x.cost), xlNum(x.ret), xlPct(x.retPct), xlNum(x.retM), xlPct(x.retMPct), xlPct(x.retYPct), totV > 0 ? x.v / totV : null]; });
+  const pr = hs.map(h => { const x = pst(h); return [h.name, h.platform || '', catN(h.cat), h.isin || '', h.qty > 0 ? h.qty : null, h.price > 0 ? h.price : null, xlNum(x.v), xlNum(x.cost), xlNum(x.ret), xlPct(x.retPct), xlNum(x.retM), xlPct(x.retMPct), xlPct(x.retYPct), totV > 0 ? x.v / totV : null]; });
   xlTable(ws3, 4, [{ h: 'Posizione' }, { h: 'Piattaforma', al: 'l' }, { h: 'Strumento', al: 'l' }, { h: 'ISIN / ticker', al: 'l' }, { h: 'Quantità', fmt: XL.QTY }, { h: 'Prezzo', fmt: XL.EUR }, { h: 'Valore', fmt: XL.EUR }, { h: 'Versato', fmt: XL.EUR }, { h: 'Rendimento €', fmt: XL.EUR }, { h: 'Rend. %', fmt: XL.PCT }, { h: 'Mese €', fmt: XL.EUR }, { h: 'Mese %', fmt: XL.PCT }, { h: 'Anno %', fmt: XL.PCT }, { h: 'Peso', fmt: XL.PCT }], pr,
     { freeze: [1, 4], filter: true, total: [6, 7, 8, 10, 13], totalCells: {} });
   const lastR = 4 + pr.length + 1; ws3.getCell('J' + lastR).value = { formula: `IF(H${lastR}>0,I${lastR}/H${lastR},"")`, result: sum(hs, h => pst(h).cost) > 0 ? sum(hs, h => pst(h).ret) / sum(hs, h => pst(h).cost) : '' }; ws3.getCell('J' + lastR).numFmt = XL.PCT;
@@ -4907,7 +5124,7 @@ function openHold(id) {
   const plats = [...new Set([...(settings().platforms || []), ...H().map(x => x.platform).filter(Boolean), ...(h?.platform ? [h.platform] : [])])].sort((a, b) => a.localeCompare(b, 'it'));
   const liqAccs = S.meta.accounts.filter(a => !a.archived);
   openModal(mhead(h ? 'Modifica voce' : 'Nuova voce') + `<div class="form">${field('h-name', 'Nome', inp('h-name', h?.name || '', 'data-autofocus autocomplete="off"'))}
-    <div class="frow">${field('h-cat', 'Categoria', `<select id="h-cat">${CATS.map(c => opt(c, c, (h?.cat || 'Stock-ETF') === c)).join('')}</select>`)}${field('h-plat', 'Piattaforma', `<select id="h-plat" data-add="Nuova piattaforma…"><option value="">Nessuna</option>${plats.map(p => opt(p, p, p === (h?.platform || ''))).join('')}</select>`)}</div>
+    <div class="frow">${field('h-cat', 'Categoria', `<select id="h-cat" data-add="Nuova categoria…">${CATS.map(c => opt(c, catN(c), (h?.cat || CATS[1]) === c)).join('')}</select>`)}${field('h-plat', 'Piattaforma', `<select id="h-plat" data-add="Nuova piattaforma…"><option value="">Nessuna</option>${plats.map(p => opt(p, p, p === (h?.platform || ''))).join('')}</select>`)}</div>
     ${field('h-isin', 'Sigla per i prezzi (o ISIN)', inp('h-isin', h?.isin || '', 'placeholder="BORSA:SIGLA" autocomplete="off"'))}
     <div class="frow">${field('h-cost', `Costo iniziale al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-cost', h?.baseCost || 0, 'inputmode="decimal"'))}${field('h-val', `Valore al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-val', h?.baseValue || 0, 'inputmode="decimal"'))}</div>
     <div class="field"><span class="lab">Conti collegati (il valore si calcola dai saldi)</span><div class="chips">${liqAccs.map(a => `<label class="chip"><input type="checkbox" class="h-link" value="${esc(a.id)}" ${h?.link?.includes(a.id) ? 'checked' : ''}>${esc(a.name)}</label>`).join('')}</div></div>
@@ -4917,11 +5134,11 @@ function openHold(id) {
     mfoot(h ? `<button class="btn danger" data-act="hold-del">${ic('trash')}Elimina</button>` : '', `<button class="btn primary" data-act="hold-save">Salva</button>`), true);
 }
 function holdSave() {
-  const name = val('h-name').trim(); if (!name) return toast('Dai un nome alla voce');
+  const name = val('h-name').trim(); if (!name) return toast('Dai un nome alla voce'); const hc = macroTake(val('h-cat')); if (!hc) return toast(`Puoi avere al massimo ${MACRO_MAX} categorie: scegline una dall’elenco`);
   let h = MS_STATE.id ? H().find(x => x.id === MS_STATE.id) : null;
   if (!h) { h = { id: uid(), values: {}, contrib: {}, link: [] }; H().push(h); }
   const c = num(val('h-cost')), v = num(val('h-val'));
-  Object.assign(h, { name, cat: val('h-cat'), platform: val('h-plat').trim(), baseCost: isFinite(c) ? c : 0, baseValue: isFinite(v) ? v : 0, link: $$('.h-link').filter(x => x.checked).map(x => x.value), credit: chk('h-credit'), archived: chk('h-arch'), isin: val('h-isin').trim().toUpperCase() });
+  Object.assign(h, { name, cat: hc, platform: val('h-plat').trim(), baseCost: isFinite(c) ? c : 0, baseValue: isFinite(v) ? v : 0, link: $$('.h-link').filter(x => x.checked).map(x => x.value), credit: chk('h-credit'), archived: chk('h-arch'), isin: val('h-isin').trim().toUpperCase() });
   if (document.getElementById('h-sec')) { const sec = parseW(val('h-sec')) || {}, geo = parseW(val('h-geo')) || {}; if (JSON.stringify(sec) !== JSON.stringify(h.sectors || {}) || JSON.stringify(geo) !== JSON.stringify(h.countries || {})) h.geoSrc = 'inserite da te'; h.sectors = sec; h.countries = geo; }
   { const pl = h.platform; if (pl) { const L = (settings().platforms ||= []); if (!L.includes(pl)) { L.push(pl); commitMeta(); } } }
   commitPat(); closeModal(); toastOk('Voce salvata');
@@ -5199,7 +5416,7 @@ const WZ_CATS = [ /* nome, gruppo, già scelta */
   ['Salute', 'Salute', 1], ['Abbonamenti', 'Abbonamenti', 1], ['Telefono e internet', 'Abbonamenti', 1], ['Viaggi', 'Vacanze', 1], ['Studio e corsi', 'Istruzione', 0], ['Tasse e commissioni', 'Spese finanziarie', 0], ['Beneficenza', 'Beneficenza', 0], ['Figli', 'Altro', 0], ['Animali', 'Altro', 0], ['Altre spese', 'Altro', 1]
 ];
 const WZ_INC = [['Stipendio', 1], ['Lavoro autonomo', 0], ['Pensione', 0], ['Regali ricevuti', 0], ['Vendite', 0], ['Interessi e dividendi', 0], ['Altre entrate', 1]];
-const WZ_INV = { 'Stock-ETF': 'Azioni, ETF e fondi', 'Bond': 'Obbligazioni e BTP', 'Crypto': 'Criptovalute', 'Real Estate': 'Immobili', 'Altri investimenti': 'Altro' };
+const WZ_INV = Object.fromEntries(MACRO_NEW().map(c => [c.id, c.name]));
 const WZ_STEPS = ['Conti', 'Categorie', 'Budget', 'Risparmio', 'Investimenti', 'Riepilogo'];
 let WZ = null;
 /* voce di patrimonio che segue da sola i saldi dei conti */
@@ -5283,7 +5500,7 @@ function wzRegister() {
   Object.assign(ACT, {
     'wz-start': wzStart, 'wz-next': wzNext, 'wz-back': () => wzGo(WZ.step - 1), 'wz-step': el => wzGo(+el.dataset.i), 'wz-done': wzDone, 'guide-open': () => openGuide(false),
     'wz-quit': el => arm(el, () => { WZ = null; render(); }),
-    'wz-add': el => { const k = el.dataset.k; WZ[k].push(k === 'acc' ? { n: '', m: '' } : { n: '', c: 'Stock-ETF', v: '', p: '' }); render(); const f = document.getElementById(`wz-${k}-${WZ[k].length - 1}-n`); if (f) f.focus(); },
+    'wz-add': el => { const k = el.dataset.k; WZ[k].push(k === 'acc' ? { n: '', m: '' } : { n: '', c: MACRO_NEW()[0].id, v: '', p: '' }); render(); const f = document.getElementById(`wz-${k}-${WZ[k].length - 1}-n`); if (f) f.focus(); },
     'wz-rm': el => { WZ[el.dataset.k].splice(+el.dataset.i, 1); render(); },
     'wz-cat': el => { const c = WZ[el.dataset.k][+el.dataset.i]; c.on = !c.on; render(); },
     'wz-addcat': el => { const k = el.dataset.k, i = document.getElementById('wz-new-' + k), n = i.value.trim(); if (!n) return; const x = WZ[k].find(c => sgNorm(c.n) === sgNorm(n)); if (x) x.on = true; else WZ[k].push({ n, g: 'Altro', on: true, b: '' }); i.value = ''; render(); }
@@ -5303,7 +5520,7 @@ const EMPTY_SEED = () => ({
     categories: [['Alimentari', 'Spese quotidiane'], ['Casa', 'Casa'], ['Trasporti', 'Trasporto'], ['Svago', 'Spese quotidiane'], ['Salute', 'Salute'], ['Abbonamenti', 'Abbonamenti'], ['Altro', 'Altro']].map(([n, g], i) => ({ id: 'e' + i, name: n, type: 'e', color: PAL_HEX[i % 8], group: g, flag: null, archived: false }))
       .concat([['Stipendio', 0], ['Altre entrate', 1]].map(([n, i]) => ({ id: 'i' + i, name: n, type: 'i', color: PAL_HEX[i + 2], group: 'Entrate', flag: null, archived: false })),
         [{ id: 'rettifica-e', name: 'Rettifica saldo', type: 'e', color: '#888888', group: 'Altro', flag: 'neutral', archived: false }, { id: 'rettifica-i', name: 'Rettifica saldo', type: 'i', color: '#888888', group: 'Entrate', flag: 'neutral', archived: false }]),
-    tags: [], budgets: {}, goals: [], recv: [], settings: { firstMonth: curYM().slice(0, 4) + '-01', backupFrom: todayStr(), cards: [] }
+    tags: [], budgets: {}, goals: [], recv: [], settings: { firstMonth: curYM().slice(0, 4) + '-01', backupFrom: todayStr(), cards: [], macro: MACRO_NEW() }
   }, patrimoni: { holdings: [], history: {} }, tx: []
 });
 const PAL_HEX = ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948'];
@@ -5359,7 +5576,6 @@ const ACT = {
   wyear: el => { UI.wYear = String(+wYear() + +el.dataset.d); render(); },
   whist: el => { UI.wHist = el.dataset.v; render(); },
   'asset-reset': el => arm(el, () => { delete settings().assetColors; commitMeta(); }),
-  'macro-reset': () => { delete settings().catColors; commitMeta(); },
   ppick: () => { PP = { y: +UI.month.slice(0, 4) }; openModal(ppHtml()); },
   'pp-y': el => { PP.y += +el.dataset.d; openModal(ppHtml()); },
   'pp-m': el => ppMonth(el.dataset.ym),
@@ -5400,7 +5616,6 @@ const ACT = {
 };
 const CHG = {
   'asset-color': el => { if (/^#[0-9a-f]{6}$/i.test(el.value)) { (settings().assetColors ||= {})[lcn(el.dataset.name)] = el.value; commitMeta(); } },
-  'macro-color': el => { (settings().catColors ||= {})[el.dataset.cat] = el.value; commitMeta(); },
   'adv-toggle': el => { const b = document.getElementById(el.id === 'tx-ad' ? 'tx-adx' : 'tx-rbx'); if (b) b.hidden = !el.checked; advNote(); },
   'adv-who': el => { const l = document.getElementById('tx-lkl'); if (l) { const cur = readLks(); l.innerHTML = rbListHtml(el.value, cur); advNote(); } },
   'b-set': el => setBudget(el.dataset.id, el.value),
