@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pn4CkUzl956PzpyiFCgxP1wgVvNBWcNnh6fnto63r30=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kfTqgy9G7DV5bynf43PZY2h9I0LRqaZgIsGS7Qdvji4=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -617,6 +617,13 @@ button.row{transition:background .15s}
 .pkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px 18px}.pkp>div{display:grid;gap:2px;align-content:start}.pkp b{font:600 20px/1.2 var(--font-head);overflow-wrap:anywhere}
 .pbl{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:12px;max-width:470px}.pbh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.pst .pbl .prog{margin:6px 0 0}
 .pst a.btn{text-decoration:none;color:inherit}
+/* famiglia */
+.spc{margin:0 0 14px}.spc .seg button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:40px}.spc .seg span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spc .ic{width:17px;height:17px;flex:none}
+.famtop{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;color:var(--fg);font:inherit;line-height:1.4;text-align:left;cursor:pointer}.famtop span{flex:1;min-width:0;overflow-wrap:anywhere}.famtop .ic:first-child{color:var(--accent-ink)}.famtop .ic{flex:none}
+.qrw{display:flex;justify-content:center}.qr{width:min(260px,72vw);height:auto;border-radius:12px;display:block}
+.fqr{display:grid;grid-template-columns:minmax(0,1fr) 92px 20px;gap:10px;align-items:center}.fqr input{text-align:right;font-variant-numeric:tabular-nums}.fqr label{overflow-wrap:anywhere}
+.ro .tabbar .plus,.ro [data-act=new-tx],.ro [data-act=wealth-new]{visibility:hidden}.infam .top .mname{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:900px){.spc .seg{max-width:460px}}
 /* sottocategorie */
 .subc .chip{min-height:38px;padding:6px 13px;font-size:14px;color:var(--fg);max-width:100%;text-align:left;cursor:pointer}.subc .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.subc .chip .ic{width:14px;height:14px}.subc .chip.dash{border-style:dashed;color:var(--fg2)}
 .subn{display:flex;gap:8px;align-items:center;margin-top:8px}.subn input{flex:1;min-width:0}.subn .btn,.subn .iconbtn,.subn .note{flex:none}#k-subs>.subn:first-child{margin-top:0}
@@ -1119,9 +1126,11 @@ const Fb = {
     this.db = fs.initializeFirestore(a, { localCache: fs.memoryLocalCache() });
   },
   newProvider() { const p = new this.A.GoogleAuthProvider(); p.addScope('https://www.googleapis.com/auth/drive.appdata'); p.addScope('https://www.googleapis.com/auth/drive.file'); return p; },
-  ref(uid, path) { return this.F.doc(this.db, 'users/' + uid + '/' + path); },
+  /* p = uid dell'utente, oppure un percorso già completo (families/…) */
+  base: p => p.includes('/') ? p : 'users/' + p,
+  ref(p, path) { return this.F.doc(this.db, this.base(p) + '/' + path); },
   toDb(o) { const r = {}; for (const [k, v] of Object.entries(o)) r[k] = v instanceof Uint8Array ? this.F.Bytes.fromUint8Array(v) : v && typeof v === 'object' ? this.toDb(v) : v; return r; },
-  fromDb(o) { if (!o) return null; const r = {}; for (const [k, v] of Object.entries(o)) r[k] = v && typeof v.toUint8Array === 'function' ? v.toUint8Array() : v && typeof v === 'object' && k !== 'at' ? this.fromDb(v) : v; return r; },
+  fromDb(o) { if (!o) return null; const r = {}; for (const [k, v] of Object.entries(o)) r[k] = v && typeof v.toUint8Array === 'function' ? v.toUint8Array() : v && typeof v.toMillis === 'function' ? v.toMillis() : v && typeof v === 'object' && k !== 'at' ? this.fromDb(v) : v; return r; },
   /* scrive solo se la versione sul server è quella attesa; altrimenti restituisce { d: documento attuale } */
   async put(uid, path, base, data) {
     const F = this.F, ref = this.ref(uid, path); let other = null;
@@ -1134,8 +1143,8 @@ const Fb = {
   },
   async getKeys(uid) { const s = await this.F.getDocFromServer(this.ref(uid, 'sec/keys')); return s.exists() ? this.fromDb(s.data()) : null; },
   async hasData(uid) { return (await this.F.getDocsFromServer(this.F.collection(this.db, 'users/' + uid + '/fin'))).size > 0; },
-  watch(uid, col, cb, err) {
-    return this.F.onSnapshot(this.F.collection(this.db, 'users/' + uid + '/' + col), { includeMetadataChanges: true },
+  watch(p, col, cb, err) {
+    return this.F.onSnapshot(this.F.collection(this.db, this.base(p) + '/' + col), { includeMetadataChanges: true },
       s => cb({ fromCache: s.metadata.fromCache, ids: s.docs.map(d => d.id), changes: s.docChanges().map(c => ({ id: c.doc.id, removed: c.type === 'removed', d: c.type === 'removed' ? null : this.fromDb(c.doc.data()) })) }), err);
   },
   watchKeys(uid, cb, err) { return this.F.onSnapshot(this.ref(uid, 'sec/keys'), { includeMetadataChanges: true }, s => { if (!s.metadata.fromCache) cb(s.exists() ? this.fromDb(s.data()) : null); }, err); },
@@ -1158,7 +1167,7 @@ function fbMsg(e) {
   const M = {
     'permission-denied': 'il server ha rifiutato la richiesta: account non autorizzato o regole di Firestore non pubblicate', 'unavailable': 'manca la connessione o il server non risponde', 'timeout': 'il server non risponde',
     'offline': 'sei offline', 'network-request-failed': 'manca la connessione', 'resource-exhausted': 'quota gratuita giornaliera di Firebase esaurita', 'unauthenticated': 'la sessione è scaduta: esci e accedi di nuovo',
-    'too-big': 'questo documento supera il limite di 1 MB di Firestore', 'conflict': 'c’è un conflitto con un altro dispositivo da risolvere', 'keys-changed': 'le chiavi sono state cambiate da un altro dispositivo: ricarica la pagina e riprova', 'aborted': 'il server era occupato, riprova', 'not-found': 'il database Firestore non esiste ancora: crealo dalla console Firebase', 'failed-precondition': 'Firestore non è pronto o non è configurato',
+    'too-big': 'questo documento supera il limite di 1 MB di Firestore', 'conflict': 'c’è un conflitto con un altro dispositivo da risolvere', 'fam-person': 'non riesco a leggere i dati di una delle persone: chiedi a chi gestisce di toglierla e invitarla di nuovo', 'fam-expired': 'l’invito è scaduto o è già stato usato: chiedine uno nuovo', 'fam-link': 'il link è incompleto', 'keys-changed': 'le chiavi sono state cambiate da un altro dispositivo: ricarica la pagina e riprova', 'aborted': 'il server era occupato, riprova', 'not-found': 'il database Firestore non esiste ancora: crealo dalla console Firebase', 'failed-precondition': 'Firestore non è pronto o non è configurato',
     'g-scope': 'manca il permesso per Google Drive: nella finestra di Google lascia spuntate tutte le caselle', 'g-expired': 'il permesso di Google è scaduto: riprova', 'g-off-drive': 'Google Drive API non è attiva nel progetto: va abilitata nella console Google Cloud', 'g-off-sheets': 'Google Sheets API non è attiva nel progetto: va abilitata nella console Google Cloud', 'g-full': 'il tuo Google Drive è pieno', 'g-busy': 'Google è occupato: riprova tra poco', 'g-verify': 'la copia della chiave non è stata salvata bene su Google Drive', 'user-mismatch': 'hai scelto un account Google diverso',
     'no-secret': 'questo dispositivo non ha una copia aggiornata della chiave: aprilo da un altro dispositivo e ripeti il controllo',
     'popup-blocked': 'il browser ha bloccato la finestra di Google: consenti i popup per questo sito', 'popup-closed-by-user': 'hai chiuso la finestra di Google prima di finire', 'cancelled-popup-request': 'c’era già una finestra di accesso aperta',
@@ -1285,9 +1294,10 @@ function pxSpec(h) {
   return null;
 }
 async function pxSheet(fresh) {
-  const st = settings(); if (st.pxSheet && !fresh) return st.pxSheet;
+  /* il foglio sta nel Drive di chi lo usa: in Famiglia ognuno usa il proprio */
+  const st = Store.fam ? {} : settings(), px = Store.fam ? Fam.base.px : st.pxSheet; if (px && !fresh) return px;
   const r = await Goo.api('https://sheets.googleapis.com/v4/spreadsheets?fields=spreadsheetId', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ properties: { title: 'DIOTTRA - prezzi (foglio automatico)', locale: 'en_US' }, sheets: [{ properties: { title: 'Prezzi' } }] }) });
-  st.pxSheet = r.spreadsheetId; commitMeta(); return r.spreadsheetId;
+  if (Store.fam) Fam.base.px = Fam.base.pxNew = r.spreadsheetId; else { st.pxSheet = r.spreadsheetId; commitMeta(); } return r.spreadsheetId;
 }
 async function pxQuotes(tks) {
   const rows = tks.map((t, i) => [t, `=IFERROR(GOOGLEFINANCE(A${i + 1}),"")`, /^CURRENCY:/.test(t) ? '' : `=IFERROR(GOOGLEFINANCE(A${i + 1},"currency"),"")`, /^CURRENCY:/.test(t) ? '' : `=IFERROR(GOOGLEFINANCE(A${i + 1},"name"),"")`]), rng = `Prezzi!A1:D${rows.length}`, base = 'https://sheets.googleapis.com/v4/spreadsheets/';
@@ -1303,7 +1313,7 @@ async function pxQuotes(tks) {
   const o = {}; rows.forEach((r, i) => { const x = v[i] || []; if (typeof x[1] === 'number' && x[1] > 0) o[r[0]] = { p: x[1], cur: String(x[2] || ''), n: String(x[3] || '') }; }); return o;
 }
 async function pxFetch() {
-  if (PXF.busy) return;
+  if (PXF.busy) return; const st0 = Store;
   const jobs = posHs().filter(h => !h.archived).map(h => ({ id: h.id, sp: pxSpec(h) })), tks = [...new Set(jobs.filter(j => j.sp).flatMap(j => [j.sp.tk, j.sp.alt, j.sp.rev].filter(Boolean)))];
   if (!jobs.some(j => j.sp)) return toast('Scrivi prima la sigla di almeno una posizione');
   PXF.busy = true;
@@ -1312,7 +1322,7 @@ async function pxFetch() {
     const q = await pxQuotes([...tks, ...PX_FX.map(c => 'CURRENCY:EUR' + c)]), lines = PXF.lines = []; PXF.tot = jobs.length;
     const miss = jobs.filter(j => j.sp && !q[j.sp.tk] && !q[j.sp.rev] && !q[j.sp.alt]), coins = await pxCoins(miss.filter(j => j.sp.coin || j.sp.gid));
     const syms = [...new Set(miss.map(j => j.sp.sym).filter(Boolean))], more = syms.length ? await pxQuotes(syms.flatMap(x => Object.keys(PX_EX).map(e => e + ':' + x))) : {}; PXF.busy = false;
-    if (Store.closed) return;
+    if (Store.closed || Store !== st0) return; /* nel frattempo è cambiato lo spazio */
     const toEur = (p, c) => { let d = 1; if (c === 'GBX' || c === 'GBP.' || c === 'GBPENCE') { c = 'GBP'; d = 100; } if (c === 'EUR') return p / d; const f = q['CURRENCY:EUR' + c]; return f ? p / d / f.p : NaN; };
     const far = (h, p) => { const last = hVal(h, lastSnap()).v, impl = p * (h.qty || 0); return h.qty > 0 && last > 100 && (impl > last * 2.5 || impl < last / 2.5); };
     for (const j of jobs) {
@@ -1348,7 +1358,7 @@ function pxPick(el) {
 }
 
 /* =====================================================================
-   SINCRONIZZAZIONE: users/{uid}/fin/meta, fin/pat, fin/groups, tx/<AAAA-MM>
+   SINCRONIZZAZIONE: users/{uid}/fin/meta, fin/pat, fin/groups, tx/<AAAA-MM>; lo spazio Famiglia ha gli stessi documenti sotto families/{id}
    In chiaro su Firestore: v (formato), ver (versione), at (data), kid (id della chiave), iv. Tutto il resto è in ct, cifrato.
    Un mese senza movimenti resta come documento cifrato vuoto: così il numero di versione non riparte mai da capo.
    ===================================================================== */
@@ -1393,25 +1403,30 @@ function setDocVal(p, v) {
   else { const m = p.slice(3), it = (v && v.items) || []; if (it.length) S.tx[m] = it; else delete S.tx[m]; }
   touch();
 }
+const isDenied = e => String(e && e.code).includes('permission-denied');
 const OKPATH = /^(fin\/(meta|pat|groups)|tx\/\d{4}-\d{2})$/;
 
-const Store = {
+/* ogni spazio aperto (Io, una famiglia, una copia) è un oggetto nuovo: ciò che resta in sospeso nel precedente non può finire in questo.
+   sp = ambito legato alla cifratura · fb = percorso su Firestore · lid = prefisso locale · ring = tutte le versioni della chiave · ro = sola lettura */
+const mkStore = () => ({
+  sp: '', fb: '', lid: '', ring: null, fam: null, ro: false,
   uid: '', email: '', kid: '', dek: null, kdoc: null, remember: false, closed: true, prefs: {},
   ver: {}, last: {}, iv: {}, pend: new Map(), conf: new Map(), bad: new Map(), tried: {}, pRev: {}, pIv: {}, rev: 0,
   running: false, timer: 0, retryT: 0, retryN: 0, offT: 0, subs: [], wait: [], loaded: {}, ids: {}, rx: Promise.resolve(), noLocal: false,
 
   async open(o) {
-    Object.assign(this, { uid: o.uid, email: o.email, kid: o.kdoc.kid, dek: o.dek, kdoc: o.kdoc, remember: !!o.remember, closed: false });
-    Object.assign(S, { meta: null, pat: null, grp: null, tx: {}, ready: false, needsSeed: false, stale: true, offline: false, loadErr: null, sync: 'idle' });
-    let all = {}; try { all = await Local.all(this.uid); } catch (e) { this.noLocal = true; }
+    Object.assign(this, { uid: o.uid, email: o.email, kid: o.kid || o.kdoc.kid, dek: o.dek, kdoc: o.kdoc || null, remember: !!o.remember, closed: false, sp: o.sp || o.uid, fb: o.fb || 'users/' + o.uid, lid: o.lid || o.uid, fam: o.fam || null, ro: !!o.ro });
+    this.ring = o.ring || new Map([[this.kid, this.dek]]);
+    Object.assign(S, { meta: null, pat: null, grp: null, tx: {}, ready: false, needsSeed: false, stale: true, offline: false, loadErr: null, sync: 'idle', slow: false }); touch();
+    let all = {}; try { all = await Local.all(this.lid); } catch (e) { this.noLocal = true; }
     for (const [k, d] of Object.entries(all)) {
-      const path = k.slice(2); if (!OKPATH.test(path) || d.kid !== this.kid) continue;
+      const path = k.slice(2); if (!OKPATH.test(path) || !this.ring.has(d.kid)) continue; const key = this.ring.get(d.kid);
       try {
-        if (k[0] === 'c') { if (all['p/' + path] && all['p/' + path].kid === this.kid) continue; const text = await Vault.dec(this.dek, this.uid, path, this.kid, d.ver, d); this.ver[path] = d.ver; this.last[path] = text; this.iv[path] = Vault.hex(d.iv); setDocVal(path, JSON.parse(text)); }
-        else if (k[0] === 'p') { const x = JSON.parse(await Vault.dec(this.dek, this.uid, 'local/' + path, this.kid, d.ver, d)); this.ver[path] = d.ver; if (x.b) this.last[path] = x.b; setDocVal(path, x.v); this.pend.set(path, ++this.rev); this.pRev[path] = this.rev; this.pIv[path] = Vault.hex(d.iv); }
+        if (k[0] === 'c') { if (all['p/' + path] && this.ring.has(all['p/' + path].kid)) continue; const text = await Vault.dec(key, this.sp, path, d.kid, d.ver, d); this.ver[path] = d.ver; this.last[path] = text; this.iv[path] = Vault.hex(d.iv); setDocVal(path, JSON.parse(text)); }
+        else if (k[0] === 'p') { const x = JSON.parse(await Vault.dec(key, this.sp, 'local/' + path, d.kid, d.ver, d)); this.ver[path] = d.ver; if (x.b) this.last[path] = x.b; setDocVal(path, x.v); this.pend.set(path, ++this.rev); this.pRev[path] = this.rev; this.pIv[path] = Vault.hex(d.iv); }
       } catch (e) { /* copia locale illeggibile: fa fede il server */ }
     }
-    if (all.pref) try { this.prefs = JSON.parse(await Vault.dec(this.dek, this.uid, 'local/pref', this.kid, 0, all.pref)); } catch (e) { }
+    if (all.pref) try { this.prefs = JSON.parse(await Vault.dec(this.ring.get(all.pref.kid || this.kid), this.sp, 'local/pref', all.pref.kid || this.kid, 0, all.pref)); } catch (e) { }
     if (S.meta) { normalize(); S.ready = true; }
     this.listen();
     setTimeout(() => { if (!S.ready && !this.closed) { S.slow = true; render(); } }, 10000);
@@ -1420,16 +1435,16 @@ const Store = {
   /* ascolto in tempo reale; se Firestore lo interrompe si riprova da soli */
   listen() {
     this.subs.forEach(f => { try { f(); } catch (e) { } }); clearTimeout(this.lisT); this.loaded = {}; this.recon = true; const n = this.lis = (this.lis || 0) + 1, cur = () => !this.closed && n === this.lis;
-    const err = e => { if (!cur()) return; const first = !S.loadErr; S.loadErr = e; if (S.sync === 'ok') setSync('idle'); if (!String(e && e.code).includes('permission-denied')) { clearTimeout(this.lisT); this.lisT = setTimeout(() => { if (cur()) this.listen(); }, 20000); } if (first) scheduleRender(); };
-    this.subs = ['fin', 'tx'].map(c => Fb.watch(this.uid, c, s => { this.rx = this.rx.then(() => cur() && this.snap(c, s)).catch(err); }, err));
-    this.subs.push(Fb.watchKeys(this.uid, k => { if (!cur()) return; if (!k || k.kid !== this.kid) return Gate.reset(); this.kdoc = k; this.keep('kd', k); }, err));
+    const err = e => { if (!cur()) return; if (this.fam && isDenied(e)) return Fam.denied(this); const first = !S.loadErr; S.loadErr = e; if (S.sync === 'ok') setSync('idle'); if (!String(e && e.code).includes('permission-denied')) { clearTimeout(this.lisT); this.lisT = setTimeout(() => { if (cur()) this.listen(); }, 20000); } if (first) scheduleRender(); };
+    this.subs = ['fin', 'tx'].map(c => Fb.watch(this.fb, c, s => { this.rx = this.rx.then(() => cur() && this.snap(c, s)).catch(err); }, err));
+    this.subs.push(this.fam ? Fam.watch(this, cur, err) : Fb.watchKeys(this.uid, k => { if (!cur()) return; if (!k || k.kid !== this.kid) return Gate.reset(); this.kdoc = k; this.keep('kd', k); }, err));
   },
-  keep(k, v) { if (!this.closed) Local.put(this.uid + '/' + k, v).catch(() => { this.noLocal = true; }); },
-  async setPref(k, v) { this.prefs[k] = v; try { const e = await Vault.enc(this.dek, this.uid, 'local/pref', this.kid, 0, JSON.stringify(this.prefs)); this.keep('pref', e); } catch (e) { } },
+  keep(k, v) { if (!this.closed) Local.put(this.lid + '/' + k, v).catch(() => { this.noLocal = true; }); },
+  async setPref(k, v) { this.prefs[k] = v; try { const kid = this.kid, e = await Vault.enc(this.dek, this.sp, 'local/pref', kid, 0, JSON.stringify(this.prefs)); if (!this.closed) await Local.put(this.lid + '/pref', { ...e, kid }); } catch (e) { } },
 
   async snap(col, s) {
     if (this.closed) return;
-    for (const c of s.changes) { const path = col + '/' + c.id; if (!OKPATH.test(path)) continue; if (c.removed) this.gone(path); else await this.recv(path, c.d); }
+    for (const c of s.changes) { const path = col + '/' + c.id; if (!OKPATH.test(path)) continue; if (c.removed) this.gone(path); else await this.recv(path, c.d); if (this.closed) return; }
     clearTimeout(this.offT);
     if (s.fromCache) { this.offT = setTimeout(() => { if (!this.closed) { S.offline = true; scheduleRender(); } }, 4000); return; }
     const was = S.offline || S.stale; S.offline = false; this.ids[col] = s.ids; this.loaded[col] = true;
@@ -1442,7 +1457,7 @@ const Store = {
         for (const p of Object.keys(this.ver)) if (this.ver[p] && !this.ids[p.split('/')[0]].includes(p.split('/')[1])) this.gone(p);
         S.stale = false;
         if (S.meta) normalize(); else if (!this.bad.has('fin/meta')) S.needsSeed = true;
-        S.ready = true; Gate.markKey();
+        S.ready = true; if (this.fam) Fam.ready(this); else { Gate.markKey(); Fam.boot(this); }
       }
       if (this.pend.size && !this.running) this.flush();
     }
@@ -1451,7 +1466,7 @@ const Store = {
   gone(path) {
     this.ver[path] = 0; delete this.last[path]; delete this.iv[path]; this.conf.delete(path); this.bad.delete(path);
     if (!this.pend.has(path) && path.startsWith('tx/')) setDocVal(path, null);
-    Local.del(this.uid + '/c/' + path).catch(() => { });
+    Local.del(this.lid + '/c/' + path).catch(() => { });
   },
   settled(path, d, text) { this.ver[path] = d.ver; this.last[path] = text; this.iv[path] = Vault.hex(d.iv); this.keep('c/' + path, { ver: d.ver, kid: d.kid, iv: d.iv, ct: d.ct }); },
   /* documento in arrivo dal server */
@@ -1459,7 +1474,8 @@ const Store = {
     if (this.closed) return;
     const fail = why => { if (this.bad.get(path) !== why) { this.bad.set(path, why); scheduleRender(); } };
     if (!d || !(d.iv instanceof Uint8Array) || !(d.ct instanceof Uint8Array) || !(d.ver > 0)) return fail('formato non riconosciuto');
-    if (d.kid !== this.kid) return fail('cifrato con un’altra chiave');
+    if (!this.ring.has(d.kid) && this.fam) await Fam.renew(this); /* la famiglia ha cambiato chiave: prendo quella nuova */
+    if (this.closed) return; if (!this.ring.has(d.kid)) return fail('cifrato con un’altra chiave');
     const iv = Vault.hex(d.iv), known = () => (this.ver[path] || 0) > d.ver || (this.ver[path] === d.ver && this.iv[path] === iv);
     const mine = this.tried[path] && this.tried[path].get(iv);
     if (mine) { if (!known()) this.settled(path, d, mine.text); if (this.pend.get(path) === mine.rev) this.done(path); return; }
@@ -1468,7 +1484,7 @@ const Store = {
       return;
     }
     if (this.low) delete this.low[path];
-    let text, val; try { text = await Vault.dec(this.dek, this.uid, path, this.kid, d.ver, d); val = JSON.parse(text); } catch (e) { return fail('decifratura non riuscita'); }
+    let text, val; try { text = await Vault.dec(this.ring.get(d.kid), this.sp, path, d.kid, d.ver, d); val = JSON.parse(text); } catch (e) { return fail('decifratura non riuscita'); }
     if (this.closed || known()) return;
     this.bad.delete(path);
     if (this.pend.has(path)) return this.merge(path, val, text, d);
@@ -1491,28 +1507,30 @@ const Store = {
   /* segna un documento da salvare; le scritture sullo stesso documento non si accavallano mai */
   queue(path) {
     if (this.closed) return;
+    if (this.ro) { const t = this.last[path]; if (t || path.startsWith('tx/')) setDocVal(path, t ? JSON.parse(t) : null); if (S.meta) normalize(); toast(this.fam && this.fam.arch ? 'È una copia: si può solo guardare' : 'In questo spazio puoi solo guardare'); scheduleRender(); return; }
     if (this.bad.has(path)) { setSync('err', 'sezione non leggibile: la modifica non è stata salvata'); toast('Non salvo ' + pathName(path) + ': i dati sul server non sono leggibili e non li sovrascrivo'); scheduleRender(); return; }
     this.pend.set(path, ++this.rev); setSync('saving'); clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 150);
   },
   /* conserva la modifica, cifrata, finché il server non la conferma */
   async persist() {
     for (const [path, rev] of [...this.pend]) {
-      if (this.pRev[path] === rev) continue;
-      const ver = this.ver[path] || 0, e = await Vault.enc(this.dek, this.uid, 'local/' + path, this.kid, ver, JSON.stringify({ b: this.last[path] || null, v: docVal(path) }));
+      if (this.closed) return; if (this.pRev[path] === rev) continue;
+      const ver = this.ver[path] || 0, kid = this.kid, e = await Vault.enc(this.dek, this.sp, 'local/' + path, kid, ver, JSON.stringify({ b: this.last[path] || null, v: docVal(path) }));
       if (this.closed) return;
-      try { await Local.put(this.uid + '/p/' + path, { ver, kid: this.kid, iv: e.iv, ct: e.ct }); this.pRev[path] = rev; this.pIv[path] = Vault.hex(e.iv); this.noLocal = false; } catch (x) { this.noLocal = true; }
+      try { await Local.put(this.lid + '/p/' + path, { ver, kid, iv: e.iv, ct: e.ct }); this.pRev[path] = rev; this.pIv[path] = Vault.hex(e.iv); this.noLocal = false; } catch (x) { this.noLocal = true; }
     }
   },
-  done(path) { this.pend.delete(path); delete this.tried[path]; delete this.pRev[path]; const iv = this.pIv[path]; delete this.pIv[path]; if (iv) Local.delIf(this.uid + '/p/' + path, iv).catch(() => { }); },
+  done(path) { this.pend.delete(path); delete this.tried[path]; delete this.pRev[path]; const iv = this.pIv[path]; delete this.pIv[path]; if (iv) Local.delIf(this.lid + '/p/' + path, iv).catch(() => { }); },
   async push(path) {
     const rev = this.pend.get(path); if (rev === undefined) return;
     const text = JSON.stringify(docVal(path)), base = this.ver[path] || 0;
     if (base && text === this.last[path]) return this.done(path);
-    const e = await Vault.enc(this.dek, this.uid, path, this.kid, base + 1, text);
+    const kid = this.kid, e = await Vault.enc(this.dek, this.sp, path, kid, base + 1, text);
     if (e.ct.length > 1000000) throw { code: 'too-big' };
-    const d = { v: 1, ver: base + 1, kid: this.kid, iv: e.iv, ct: e.ct };
+    const d = { v: 1, ver: base + 1, kid, iv: e.iv, ct: e.ct };
     (this.tried[path] ||= new Map()).set(Vault.hex(e.iv), { text, rev });
-    const other = await withTimeout(Fb.put(this.uid, path, base, d), 20000);
+    let other; try { other = await withTimeout(Fb.put(this.fb, path, base, d), 20000); }
+    catch (x) { if (!this.fam || !isDenied(x) || !await Fam.renew(this) || this.closed || this.kid === kid) throw x; return this.push(path); } /* chiave cambiata nel frattempo: riprovo con la nuova */
     if (this.closed) return;
     if (!other) await this.recv(path, d); /* confermato dal server */
     else if (other.d) await this.recv(path, other.d);
@@ -1541,11 +1559,13 @@ const Store = {
   saved() { return this.pend.size ? new Promise((res, rej) => this.wait.push(e => e ? rej(e) : res())) : Promise.resolve(); },
   close() {
     this.closed = true; this.subs.forEach(f => { try { f(); } catch (e) { } }); this.subs = []; [this.timer, this.retryT, this.offT, this.lisT].forEach(clearTimeout);
-    this.dek = null; this.kdoc = null;
+    this.dek = null; this.kdoc = null; this.ring = null;
   }
-};
+});
+let Store = mkStore();
 /* messaggio di conferma: compare solo dopo la conferma del server */
 function toastOk(msg) {
+  if (Store.ro) return;
   if (!Store.pend.size) { if (S.sync !== 'err') toast(msg); return; }
   toast('Salvataggio…');
   Store.wait.push(e => toast(e ? 'Non ancora salvato: ' + fbMsg(e) + (Store.noLocal ? '. Non chiudere la pagina.' : '. La modifica è conservata qui, cifrata.') : msg));
@@ -1625,7 +1645,7 @@ function deleteTx(id) {
 
 /* ---------- theme ---------- */
 function applyTheme() {
-  const s = S.meta?.settings || {};
+  const s = (Store.fam && Fam.base && Fam.base.look) || S.meta?.settings || {};
   const style = s.style || 'mono', mode = s.mode || 'system';
   const ct = style.startsWith('c:') && (s.themes || []).find(t => 'c:' + t.id === style);
   root.setAttribute('data-style', ct ? 'default' : (style.startsWith('c:') ? 'default' : style)); setThemeColors(ct ? ct.c : null);
@@ -1634,7 +1654,7 @@ function applyTheme() {
 }
 
 /* ---------- backup: esportazione, controllo e importazione ---------- */
-function exportObj() { return { app: 'finanze360', version: 1, exportedAt: new Date().toISOString(), meta: { ...S.meta, settings: { ...S.meta.settings, ks: undefined, kr: undefined, keyCheck: undefined, pxSheet: undefined } }, patrimoni: S.pat, groups: S.grp, tx: allTx().slice().sort((a, b) => a.d.localeCompare(b.d)) }; }
+function exportObj() { return { app: 'finanze360', version: 1, exportedAt: new Date().toISOString(), meta: { ...S.meta, settings: { ...S.meta.settings, ks: undefined, kr: undefined, keyCheck: undefined, pxSheet: undefined, fams: undefined } }, patrimoni: S.pat, groups: S.grp, tx: allTx().slice().sort((a, b) => a.d.localeCompare(b.d)) }; }
 function groupTx(list) { const o = {}; for (const r of list) (o[r.d.slice(0, 7)] ||= []).push(r); return o; }
 function saveFile(filename, data, type) {
   try {
@@ -1659,7 +1679,7 @@ function exportJson() {
 }
 /* promemoria mensile */
 function backupBanner() {
-  const s = settings(), t = todayStr(), last = s.lastBackup || s.backupFrom || ''; if (!last || !allTx().length && !H().some(h => !h.auto)) return '';
+  if (Store.ro) return ''; const s = settings(), t = todayStr(), last = s.lastBackup || s.backupFrom || ''; if (!last || !allTx().length && !H().some(h => !h.auto)) return '';
   if (dayAdd(last, 30) > t || (s.backupSnooze && s.backupSnooze > t)) return '';
   return `<div class="banner">${ic('bell')}<span style="flex:1 1 240px"><b>È ora del backup mensile.</b> ${s.lastBackup ? 'L’ultimo è del ' + fmtDate(s.lastBackup) + '.' : 'Non ne hai ancora fatto uno.'} È la tua sicurezza in più se un giorno non riuscissi ad accedere.</span><button class="btn sm primary" data-act="export-json">Esporta ora</button><button class="btn sm" data-act="backup-later">Tra una settimana</button></div>`;
 }
@@ -1694,7 +1714,7 @@ function readBackup(text) {
   /* ogni voce deve avere un id unico: se manca lo ricavo dal contenuto, così ripetere l'importazione non crea doppioni */
   const uniq = list => { const seen = new Map(), out = []; for (const x of list) { let id = typeof x.id === 'string' && x.id ? x.id : typeof x.id === 'number' ? String(x.id) : ''; if (!id) { const h = hashId(JSON.stringify(x)); let n = 0; id = h; while (seen.has(id)) id = h + '-' + ++n; } else if (seen.has(id)) { const h = JSON.stringify({ ...x, id }); if (seen.get(id).includes(h)) continue; let n = 1; seen.get(id).push(h); const b = id; while (seen.has(id)) id = b + '-' + ++n; } const y = { ...x, id }; seen.set(id, [JSON.stringify(y)]); out.push(y); } return out; };
   const m0 = cleanVal(o.meta, 'meta'), s = isObj(m0.settings) ? m0.settings : {};
-  delete s.sheetId; delete s.sheetLast; delete s.premiSeed; delete s.keyCheck; delete s.ks; delete s.kr; delete s.pxSheet;
+  delete s.sheetId; delete s.sheetLast; delete s.premiSeed; delete s.keyCheck; delete s.ks; delete s.kr; delete s.pxSheet; delete s.fams;
   if (Array.isArray(s.themes)) s.themes = uniq(objs(s.themes)).filter(t => Array.isArray(t.c) && t.c.length === 3 && t.c.every(c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c))).map(t => ({ ...t, name: str(t.name) || 'Tema' })); else delete s.themes;
   if (isObj(s.catColors)) for (const k of Object.keys(s.catColors)) { if (typeof s.catColors[k] !== 'string' || !RE_COL.test(s.catColors[k])) delete s.catColors[k]; } else delete s.catColors;
   if (isObj(s.assetColors)) for (const k of Object.keys(s.assetColors)) { if (!/^#[0-9a-f]{6}$/i.test(s.assetColors[k])) delete s.assetColors[k]; } else delete s.assetColors;
@@ -1707,8 +1727,8 @@ function readBackup(text) {
   if (Array.isArray(s.platforms)) s.platforms = s.platforms.filter(x => typeof x === 'string'); else delete s.platforms;
   if (!RE_M.test(s.firstMonth || '')) s.firstMonth = '2026-01'; /* l'app precedente ha il dettaglio per voce da questo mese */
   const meta = {
-    ...m0, settings: s, taxPaid: txPaidClean(m0.taxPaid), budgets: m0.budgets || {}, tags: [...new Set((Array.isArray(m0.tags) ? m0.tags : []).filter(t => typeof t === 'string' && t))],
-    accounts: uniq(objs(m0.accounts)).map(a => ({ ...a, name: str(a.name) || 'Conto', kind: KINDS[a.kind] ? a.kind : 'alt' })),
+    ...m0, fam: famClean(m0.fam), settings: s, taxPaid: txPaidClean(m0.taxPaid), budgets: m0.budgets || {}, tags: [...new Set((Array.isArray(m0.tags) ? m0.tags : []).filter(t => typeof t === 'string' && t))],
+    accounts: uniq(objs(m0.accounts)).map(a => ({ ...a, name: str(a.name) || 'Conto', kind: KINDS[a.kind] || a.kind === 'mem' ? a.kind : 'alt' })),
     categories: uniq(objs(m0.categories)).map(c => ({ ...c, name: str(c.name) || 'Categoria', type: c.type === 'i' ? 'i' : 'e', group: str(c.group) || (c.type === 'i' ? 'Entrate' : 'Altro'), color: c.color || '#888888' })).map(c => { const s = subClean(c.subs); if (s.length) c.subs = s; else delete c.subs; return c; }),
     goals: uniq(objs(m0.goals)).map(g => ({ ...g, name: str(g.name) || 'Salvadanaio', contribs: uniq(objs(g.contribs)).filter(c => c.d && c.amt !== undefined) })),
     recv: uniq(objs(m0.recv)).filter(r => r.d).map(r => ({ ...r, ds: str(r.ds), client: str(r.client), supplier: str(r.supplier), lines: uniq(objs(r.lines)).map(l => ({ ...l, side: r.kind === 'inv' ? 'i' : l.side === 'c' ? 'c' : 'f', amt: l.amt || 0, paid: objs(l.paid).filter(p => p.d && p.m !== undefined) })) }))
@@ -1759,7 +1779,7 @@ async function importFile(file) {
 /* aggiunge a `cur` solo le voci con id assente */
 const addMissing = (cur, inc) => { const h = new Set(cur.map(x => x.id)); return [...cur, ...inc.filter(x => !h.has(x.id))]; };
 async function importGo() {
-  const d = IMP; if (!d) return; const rep = appEmpty() || !!$('input[name=imp][value=rep]')?.checked, old = Object.keys(S.tx);
+  const d = IMP; if (!d) return; const rep = appEmpty() || !!$('input[name=imp][value=rep]')?.checked, old = Object.keys(S.tx), kf = S.meta && clone(S.meta.settings.fams), km = S.meta && S.meta.fam;
   if (rep) { S.meta = clone(d.meta); S.pat = clone(d.pat); S.grp = clone(d.grp); S.tx = groupTx(clone(d.tx)); }
   else {
     const M = S.meta, n = clone(d.meta), s = M.settings, i = n.settings;
@@ -1771,8 +1791,9 @@ async function importGo() {
     if (!sum(Object.values(s.targets)) && i.targets) s.targets = i.targets; s.pac = { ...(i.pac || {}), ...s.pac }; if (i.cards) s.cards = addMissing(s.cards || [], i.cards);
     if (i.firstMonth < s.firstMonth) s.firstMonth = i.firstMonth;
     S.pat.holdings = addMissing(S.pat.holdings, clone(d.pat.holdings)); S.pat.history = { ...clone(d.pat.history), ...S.pat.history }; S.grp.groups = addMissing(S.grp.groups, clone(d.grp.groups));
-    S.tx = groupTx(addMissing(allTx(), clone(d.tx)));
+    S.tx = groupTx(addMissing(allTx(), clone(d.tx))); if (Store.fam) S.meta.fam = n.fam;
   }
+  famAfterImport(kf, km);
   if (rep) { const c = S.meta.settings; c.backupFrom = todayStr(); delete c.backupSnooze; if (RE_D.test(d.at)) c.lastBackup = d.at; else delete c.lastBackup; }
   touch(); S.needsSeed = false; S.ready = true; normalize(); Gate.stamp();
   commitMeta(); commitPat(); commitGrp(); commitTx(...new Set([...old, ...Object.keys(S.tx)]));
@@ -2067,6 +2088,7 @@ function compList(rows, o = {}) {
    UI shell: icons, navigation, render loop, modal + toast helpers
    ===================================================================== */
 const ICONS = {
+  family: 'M3 10.500L12 3l9 7.500V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z M12 17.500s-3.700-2.100-3.700-4.500a1.900 1.900 0 0 1 3.700-.7 1.900 1.900 0 0 1 3.700.7c0 2.400-3.700 4.500-3.700 4.500z',
   compass: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z M16.2 7.800l-2.200 6.200-6.200 2.200 2.200-6.200z',
   home: 'M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z M9 22V12h6v10',
   list: 'M8 6h13 M8 12h13 M8 18h13 M3 6h.01 M3 12h.01 M3 18h.01',
@@ -2103,27 +2125,27 @@ const ic = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hid
 
 const NAV = [
   ['home', 'Panoramica', 'home'], ['tx', 'Movimenti', 'list'], ['budget', 'Budget', 'target'], ['stats', 'Medie', 'bars'],
-  ['wealth', 'Patrimonio', 'trend'], ['goals', 'Salvadanai', 'piggy'], ['path', 'Percorso', 'compass'], ['groups', 'Gruppi', 'users'], ['recv', 'Da incassare', 'inbox'], ['accounts', 'Conti', 'wallet'], ['settings', 'Impostazioni', 'sliders']
+  ['wealth', 'Patrimonio', 'trend'], ['goals', 'Salvadanai', 'piggy'], ['path', 'Percorso', 'compass'], ['family', 'Famiglia', 'family'], ['groups', 'Gruppi', 'users'], ['recv', 'Da incassare', 'inbox'], ['accounts', 'Conti', 'wallet'], ['settings', 'Impostazioni', 'sliders']
 ];
 const MONTH_VIEWS = new Set(['home', 'budget', 'wealth']);
-const TITLES = { home: 'Panoramica', tx: 'Movimenti', budget: 'Budget', stats: 'Medie', wealth: 'Patrimonio', goals: 'Salvadanai', path: 'Percorso', groups: 'Gruppi', recv: 'Da incassare', accounts: 'Conti', settings: 'Impostazioni', more: 'Altro' };
-const MORE_VIEWS = ['budget', 'stats', 'goals', 'path', 'groups', 'recv', 'accounts', 'settings', 'more'];
+const TITLES = { home: 'Panoramica', tx: 'Movimenti', budget: 'Budget', stats: 'Medie', wealth: 'Patrimonio', goals: 'Salvadanai', path: 'Percorso', family: 'Famiglia', groups: 'Gruppi', recv: 'Da incassare', accounts: 'Conti', settings: 'Impostazioni', more: 'Altro' };
+const MORE_VIEWS = ['budget', 'stats', 'goals', 'path', 'family', 'groups', 'recv', 'accounts', 'settings', 'more'];
 
 let rafId = 0;
 function scheduleRender() { if (rafId) return; rafId = requestAnimationFrame(() => { rafId = 0; render(); }); }
 
 function render() {
   const view = $('#view'); if (!view || root.classList.contains('locked')) return;
-  root.classList.toggle('nometa', !S.meta);
+  root.classList.toggle('nometa', !S.meta); root.classList.toggle('ro', !Store.closed && Store.ro); root.classList.toggle('infam', !!Store.fam);
   const ae = document.activeElement; const focusId = ae && ae.id && view.contains(ae) ? ae.id : null;
   const sel = focusId && ae.setSelectionRange && /text|search|number|tel/.test(ae.type || '') ? [ae.selectionStart, ae.selectionEnd] : null;
   const sy = window.scrollY;
   CH = {}; chartSeq = 0;
   renderShell();
   if (!S.ready) skelDraw(view);
-  else if (S.needsSeed) view.innerHTML = onboarding();
-  else if (!S.meta) view.innerHTML = syncBanner() || skeleton();
-  else { try { view.innerHTML = syncBanner() + (VIEWS[UI.view] || VIEWS.home)(); } catch (e) { console.error(e); view.innerHTML = `<div class="card"><b>Qualcosa è andato storto</b><p class="note">${esc(e.message)}</p></div>`; } }
+  else if (S.needsSeed) view.innerHTML = Store.fam ? spaceBar() + famEmpty() : onboarding();
+  else if (!S.meta) view.innerHTML = (Store.fam ? spaceBar() : '') + (syncBanner() || skeleton());
+  else { try { view.innerHTML = spaceBar() + syncBanner() + (VIEWS[UI.view] || VIEWS.home)(); } catch (e) { console.error(e); view.innerHTML = `<div class="card"><b>Qualcosa è andato storto</b><p class="note">${esc(e.message)}</p></div>`; } }
   enhanceSelects(view);
   drawCharts();
   if (focusId) { const el = document.getElementById(focusId); if (el) { el.focus({ preventScroll: true }); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
@@ -2143,17 +2165,17 @@ function onboarding() {
   <input type="file" id="impfile" accept=".json,application/json" class="sr" data-act-change="import-file"><p class="note" style="margin:26px 0 10px">Oppure</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><label class="btn" for="impfile">${ic('up')}Importa un backup</label><button class="btn" data-act="start-empty">Salta, uso conti e categorie standard</button></div><p class="note" style="margin-top:20px">${esc(Store.email)} · <button class="glink" data-act="logout">Esci</button></p></div>`;
 }
 function renderShell() {
-  const v = UI.view, ready = S.ready && !S.needsSeed && !!S.meta, al = ready ? cardAlerts().length : 0;
+  const v = UI.view, ready = S.ready && !S.needsSeed && !!S.meta, al = ready ? cardAlerts().length : 0, fd = ready && Store.fam && !Store.ro ? kidDueAll() : 0;
   $('#side').innerHTML = `<div class="brand"><span class="logo" role="img" aria-label="DIOTTRA"></span>DIOTTRA</div>` +
-    NAV.map(([k, l, i]) => `<button class="navb" data-act="nav" data-v="${k}" ${v === k ? 'aria-current="page"' : ''}>${ic(i)}${l}${k === 'accounts' && al ? `<span class="badge">${al}</span>` : ''}</button>`).join('') +
+    navList().map(([k, l, i]) => `<button class="navb" data-act="nav" data-v="${k}" ${v === k ? 'aria-current="page"' : ''}>${ic(i)}${l}${k === 'accounts' && al ? `<span class="badge">${al}</span>` : k === 'family' && fd ? `<span class="badge">${fd}</span>` : ''}</button>`).join('') +
     `<div class="sep"></div><button class="navb" data-act="new-tx">${ic('plus')}Nuovo movimento</button>` +
     `<div class="foot">Dati cifrati e sincronizzati sui tuoi dispositivi.<br><button class="glink" style="padding:6px 0" data-act="logout">Esci</button></div>`;
   const tb = (k, l, i) => `<button data-act="nav" data-v="${k}" ${v === k ? 'aria-current="page"' : ''}>${ic(i)}<span>${l}</span></button>`;
   $('#tabbar').innerHTML = tb('home', 'Panoramica', 'home') + tb('tx', 'Movimenti', 'list') +
     `<button class="plus" data-act="new-tx" aria-label="Nuovo movimento"><span>${ic('plus')}</span></button>` + tb('wealth', 'Patrimonio', 'trend') +
-    `<button data-act="more-sheet" aria-haspopup="dialog" ${MORE_VIEWS.includes(v) ? 'aria-current="page"' : ''}>${ic('more')}<span>Altro</span>${al ? '<i class="dotb"></i>' : ''}</button>`;
-  const showTools = MONTH_VIEWS.has(v) && ready;
-  $('#top').innerHTML = `<button class="mbrand" data-act="nav" data-v="home" aria-label="DIOTTRA, vai alla Panoramica"><span class="logo"></span></button><h1><span class="mname" aria-hidden="true">DIOTTRA</span>${TITLES[v]}</h1><div class="tools">` +
+    `<button data-act="more-sheet" aria-haspopup="dialog" ${MORE_VIEWS.includes(v) ? 'aria-current="page"' : ''}>${ic('more')}<span>Altro</span>${al || fd ? '<i class="dotb"></i>' : ''}</button>`;
+  const showTools = (MONTH_VIEWS.has(v) || (v === 'family' && !!Store.fam)) && ready;
+  $('#top').innerHTML = `<button class="mbrand" data-act="nav" data-v="home" aria-label="DIOTTRA, vai alla Panoramica"><span class="logo"></span></button><h1><span class="mname" aria-hidden="true">${Store.fam ? esc(Store.fam.name) : 'DIOTTRA'}</span>${TITLES[v]}</h1><div class="tools">` +
     (showTools ? `<div class="mnav"><button data-act="mprev" aria-label="Mese precedente">${ic('left')}</button><button class="lbl" data-act="mnow" title="Torna al mese corrente">${mLabel(UI.month)}</button><button data-act="mnext" aria-label="Mese successivo">${ic('right')}</button></div>` : '') +
     `<button class="btn eye" data-act="priv" aria-pressed="${PRIV}" aria-label="${PRIV ? 'Mostra importi' : 'Nascondi importi'}" title="${PRIV ? 'Mostra importi' : 'Nascondi importi'}">${ic(PRIV ? 'eyeoff' : 'eye')}</button>` +
     `<span class="sync ${S.sync}" id="syncpill"><i></i><span>${ready ? syncText() : ''}</span></span>` +
@@ -2163,8 +2185,8 @@ function renderShell() {
 function openMore() {
   const al = cardAlerts().length, md = settings().mode || 'system';
   const tile = (k, l, i, d, b) => `<button class="tile" data-act="nav-close" data-v="${k}">${ic(i)}<b>${l}</b><span class="note">${d}</span>${b ? `<span class="badge">${b}</span>` : ''}</button>`;
-  openModal(mhead('Altro') + `<div class="tiles">${tile('budget', 'Budget', 'target', 'Limiti di spesa')}${tile('goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio')}${tile('path', 'Percorso', 'compass', 'Dal fondo di emergenza in poi')}${tile('groups', 'Gruppi', 'users', 'Spese condivise, stile Splid')}${tile('stats', 'Medie', 'bars', 'Entrate e uscite medie')}${tile('recv', 'Da incassare', 'inbox', 'Fatture e commissioni')}${tile('accounts', 'Conti', 'wallet', al ? 'Promemoria carta' : 'Saldi e carta', al)}${tile('settings', 'Impostazioni', 'sliders', 'Tema, categorie, backup')}</div>` +
-    `<div class="lab" style="margin:16px 0 6px">Aspetto</div><div class="seg full">${[['system', 'Sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, l]) => `<button data-act="set-mode" data-v="${k}" aria-pressed="${md === k}">${l}</button>`).join('')}</div>` +
+  openModal(mhead('Altro') + `<div class="tiles">${tile('budget', 'Budget', 'target', 'Limiti di spesa')}${tile('goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio')}${Store.fam ? '' : tile('path', 'Percorso', 'compass', 'Dal fondo di emergenza in poi')}${tile('family', 'Famiglia', 'family', 'Spese di casa, insieme', Store.fam && !Store.ro ? kidDueAll() : 0)}${Store.fam ? '' : tile('groups', 'Gruppi', 'users', 'Spese condivise, stile Splid')}${tile('stats', 'Medie', 'bars', 'Entrate e uscite medie')}${Store.fam ? '' : tile('recv', 'Da incassare', 'inbox', 'Fatture e commissioni')}${tile('accounts', 'Conti', 'wallet', al ? 'Promemoria carta' : 'Saldi e carta', al)}${tile('settings', 'Impostazioni', 'sliders', 'Tema, categorie, backup')}</div>` +
+    (Store.fam ? '' : `<div class="lab" style="margin:16px 0 6px">Aspetto</div><div class="seg full">${[['system', 'Sistema'], ['light', 'Chiaro'], ['dark', 'Scuro']].map(([k, l]) => `<button data-act="set-mode" data-v="${k}" aria-pressed="${md === k}">${l}</button>`).join('')}</div>`) +
     `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px"><span class="note">Dati cifrati e sincronizzati.</span><button class="btn sm" data-act="logout">Esci</button></div>`);
 }
 
@@ -2475,7 +2497,7 @@ VIEWS.accounts = function () {
 };
 
 VIEWS.more = function () {
-  return `<div class="card"><div class="list">${[['budget', 'Budget', 'target', 'Limiti di spesa per categoria'], ['goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio'], ['path', 'Percorso', 'compass', 'Dal fondo di emergenza in poi'], ['accounts', 'Conti', 'wallet', 'Saldi e conti'], ['settings', 'Impostazioni', 'sliders', 'Tema, categorie, tag, backup']].map(([k, l, i, d]) => `<button class="row" data-act="nav" data-v="${k}"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1">${l}</div><div class="t2">${d}</div></div>${ic('right')}</button>`).join('')}</div></div>`;
+  return `<div class="card"><div class="list">${[['budget', 'Budget', 'target', 'Limiti di spesa per categoria'], ['goals', 'Salvadanai', 'piggy', 'Obiettivi di risparmio'], ['path', 'Percorso', 'compass', 'Dal fondo di emergenza in poi'], ['family', 'Famiglia', 'family', 'Spese di casa, insieme'], ['accounts', 'Conti', 'wallet', 'Saldi e conti'], ['settings', 'Impostazioni', 'sliders', 'Tema, categorie, tag, backup']].map(([k, l, i, d]) => `<button class="row" data-act="nav" data-v="${k}"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1">${l}</div><div class="t2">${d}</div></div>${ic('right')}</button>`).join('')}</div></div>`;
 };
 
 /* =====================================================================
@@ -2716,7 +2738,7 @@ VIEWS.settings = function () {
   const tagCard = `<div class="card"><div class="ch"><h3>Tag</h3><span class="sub">tocca un tag per rinominarlo o eliminarlo</span></div><div class="chips">${tags.map(([t, n]) => `<button class="chip" data-act="edit-tag" data-t="${esc(t)}">#${esc(t)} <span class="muted">${n}</span></button>`).join('') || '<span class="note">Nessun tag</span>'}</div></div>`;
   const giftSet = `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>Spese offerte</h3></div><label class="toggle" style="margin-bottom:10px"><input type="checkbox" ${giftOn() ? 'checked' : ''} data-act-change="set-gifts">Tieni traccia di quanto offro agli altri (card "Offerto" e riga "di cui offerti" nelle categorie)</label><label class="toggle" style="${giftOn() ? '' : 'opacity:.5'}"><input type="checkbox" ${settings().giftWho !== false ? 'checked' : ''} ${giftOn() ? '' : 'disabled'} data-act-change="set-giftwho">Mostra il riepilogo per persona (pulsante “Per persona” e nomi nell’elenco; il nome si può comunque sempre inserire)</label><p class="note" style="margin:8px 0 0">Spegnendo le opzioni i dati già inseriti non vengono cancellati: restano nascosti e tornano visibili se le riaccendi.</p></div>`;
   const guide = `<div class="card" style="margin-bottom:14px"><div class="ch" style="margin:0"><h3>Guida rapida</h3><button class="btn sm" data-act="guide-open">Apri</button></div></div>`;
-  return guide + look + prefs + giftSet + macroCard() + assetColorsCard() + data + accountCard() + catCard + tagCard;
+  return Store.fam ? prefs + macroCard() + assetColorsCard() + data + catCard + tagCard : guide + look + prefs + giftSet + macroCard() + assetColorsCard() + data + accountCard() + catCard + tagCard;
 };
 
 /* ---------- andamento mensile e composizione nel tempo ---------- */
@@ -4689,8 +4711,531 @@ function pathRegister() {
   document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'path-in') { e.preventDefault(); pathNext(); } });
 }
 
+/* =====================================================================
+   CODICE QR (solo byte, correzione M, versioni 1-10): disegnato qui, senza servizi esterni, perché il link contiene la chiave d'invito
+   ===================================================================== */
+function qrSvg(text) {
+  const D = new TextEncoder().encode(text), CAP = [0, 14, 26, 42, 62, 84, 106, 122, 152, 180, 213], v = CAP.findIndex((c, i) => i && D.length <= c); if (v < 1) return '';
+  const EC = [0, [10, [16]], [16, [28]], [26, [44]], [18, [32, 32]], [24, [43, 43]], [16, [27, 27, 27, 27]], [18, [31, 31, 31, 31]], [22, [38, 38, 39, 39]], [22, [36, 36, 36, 37, 37]], [26, [43, 43, 43, 43, 44]]], AL = [0, [], [6, 18], [6, 22], [6, 26], [6, 30], [6, 34], [6, 22, 38], [6, 24, 42], [6, 26, 46], [6, 28, 50]];
+  const [ne, bl] = EC[v], n = 17 + 4 * v, tot = sum(bl), bits = [], push = (x, l) => { for (let i = l - 1; i >= 0; i--) bits.push(x >> i & 1); };
+  push(4, 4); push(D.length, v < 10 ? 8 : 16); D.forEach(b => push(b, 8)); push(0, Math.min(4, tot * 8 - bits.length)); while (bits.length % 8) bits.push(0);
+  const W = []; for (let i = 0; i < bits.length; i += 8) W.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 0; W.length < tot; p ^= 1) W.push(p ? 17 : 236);
+  /* Reed-Solomon in GF(256) */
+  const E = [], L = []; for (let i = 0, x = 1; i < 255; i++) { E[i] = x; L[x] = i; x <<= 1; if (x > 255) x ^= 285; } const mul = (a, b) => (a && b ? E[(L[a] + L[b]) % 255] : 0);
+  let g = [1]; for (let i = 0; i < ne; i++) { const h = [...g, 0]; g.forEach((c, k) => { h[k + 1] ^= mul(c, E[i]); }); g = h; }
+  const B = []; let o = 0; for (const l of bl) { const d = W.slice(o, o + l); o += l; const r = [...d, ...Array(ne).fill(0)]; for (let i = 0; i < l; i++) { const c = r[i]; if (c) g.forEach((x, k) => { r[i + k] ^= mul(x, c); }); } B.push([d, r.slice(l)]); }
+  const S = []; for (let i = 0; i < Math.max(...bl); i++) for (const [d] of B) if (i < d.length) S.push(d[i]); for (let i = 0; i < ne; i++) for (const [, e] of B) S.push(e[i]);
+  const M = Array.from({ length: n }, () => Array(n).fill(null)), F = Array.from({ length: n }, () => Array(n).fill(false)), set = (r, c, x) => { if (r >= 0 && c >= 0 && r < n && c < n) { M[r][c] = x ? 1 : 0; F[r][c] = true; } };
+  for (const [r, c] of [[0, 0], [0, n - 7], [n - 7, 0]]) for (let i = -1; i < 8; i++) for (let j = -1; j < 8; j++) set(r + i, c + j, i >= 0 && i < 7 && j >= 0 && j < 7 && (i === 0 || i === 6 || j === 0 || j === 6 || (i > 1 && i < 5 && j > 1 && j < 5)));
+  for (const r of AL[v]) for (const c of AL[v]) if (!F[r][c]) for (let i = -2; i < 3; i++) for (let j = -2; j < 3; j++) set(r + i, c + j, Math.max(Math.abs(i), Math.abs(j)) !== 1);
+  for (let i = 8; i < n - 8; i++) { if (!F[6][i]) set(6, i, i % 2 === 0); if (!F[i][6]) set(i, 6, i % 2 === 0); }
+  for (let i = 0; i < 9; i++) { if (!F[8][i]) set(8, i, 0); if (!F[i][8]) set(i, 8, 0); if (i < 8) { set(8, n - 1 - i, 0); set(n - 1 - i, 8, 0); } } set(n - 8, 8, 1);
+  if (v > 6) { let x = v; for (let i = 0; i < 12; i++) x = x << 1 ^ (x >> 11) * 7973; const w = v << 12 | x; for (let i = 0; i < 18; i++) { const b = w >> i & 1; set(n - 11 + i % 3, Math.floor(i / 3), b); set(Math.floor(i / 3), n - 11 + i % 3, b); } }
+  let k = 0; for (let c = n - 1, up = true; c > 0; c -= 2, up = !up) { if (c === 6) c--; for (let i = 0; i < n; i++) { const r = up ? n - 1 - i : i; for (const x of [c, c - 1]) if (!F[r][x]) { M[r][x] = k < S.length * 8 ? S[k >> 3] >> 7 - (k & 7) & 1 : 0; k++; } } }
+  const MK = [(r, c) => (r + c) % 2, r => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2, (r, c) => r * c % 2 + r * c % 3, (r, c) => (r * c % 2 + r * c % 3) % 2, (r, c) => ((r + c) % 2 + r * c % 3) % 2];
+  const make = m => {
+    const Q = M.map((R, r) => R.map((x, c) => (F[r][c] ? x : x ^ (MK[m](r, c) ? 0 : 1)))); let d = m; for (let i = 0; i < 10; i++) d = d << 1 ^ (d >> 9) * 1335; const f = (m << 10 | d) ^ 21522;
+    for (let i = 0; i < 15; i++) { const b = f >> i & 1; if (i < 6) Q[i][8] = b; else if (i < 8) Q[i + 1][8] = b; else Q[n - 15 + i][8] = b; if (i < 8) Q[8][n - 1 - i] = b; else Q[8][i < 9 ? 7 : 14 - i] = b; } Q[n - 8][8] = 1; return Q;
+  };
+  const cost = Q => { let s = 0, dark = 0; const T = Q[0].map((_, c) => Q.map(R => R[c])); for (const A of [Q, T]) for (const R of A) { let run = 1; for (let i = 1; i <= n; i++) if (i < n && R[i] === R[i - 1]) run++; else { if (run > 4) s += run - 2; run = 1; } const t = R.join(''); for (const p of ['10111010000', '00001011101']) for (let i = t.indexOf(p); i >= 0; i = t.indexOf(p, i + 1)) s += 40; } for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) { dark += Q[r][c]; if (r && c && Q[r][c] === Q[r - 1][c] && Q[r][c] === Q[r][c - 1] && Q[r][c] === Q[r - 1][c - 1]) s += 3; } return s + 10 * Math.floor(Math.abs(dark * 20 / (n * n) - 10)); };
+  const Q = MK.map((_, m) => make(m)).map(q => [cost(q), q]).sort((a, b) => a[0] - b[0])[0][1]; let p = ''; Q.forEach((R, r) => R.forEach((x, c) => { if (x) p += `M${c + 4} ${r + 4}h1v1h-1z`; }));
+  return `<svg class="qr" viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges" role="img" aria-label="Codice QR dell’invito"><rect width="${n + 8}" height="${n + 8}" fill="#fff"/><path d="${p}" fill="#000"/></svg>`;
+}
+
+/* =====================================================================
+   FAMIGLIA: uno spazio in comune accanto a quello personale ("Io"). Stessa app, altri documenti e un'altra chiave.
+   families/{id}: roles { uid: ruolo }, kid (chiave attuale), wraps (chiave già cifrata per ciascuno), people (nome, email e chiave pubblica, cifrati).
+   - Si entra con un invito: serve il segreto del link (sta dopo #, non arriva mai al server) e l'email scelta da chi gestisce.
+   - Ognuno tiene la chiave della famiglia nella propria area personale cifrata (settings.fams), che non esce nei backup.
+   - Quando qualcuno esce riceve una copia di ciò che c'era, in sola lettura; per gli altri nasce una chiave nuova (wraps),
+     cifrata con la chiave pubblica di ciascuno: i dati scritti da lì in poi non si aprono con quella vecchia.
+   ===================================================================== */
+const FK = {
+  rnd: n => crypto.getRandomValues(new Uint8Array(n)), b64: u => btoa(String.fromCharCode(...u)), un: s => Uint8Array.from(atob(s), c => c.charCodeAt(0)),
+  url: u => FK.b64(u).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, ''), unurl: s => FK.un(s.replace(/-/g, '+').replace(/_/g, '/')),
+  id: () => { const A = 'abcdefghijkmnpqrstuvwxyz23456789'; return [...FK.rnd(20)].map(b => A[b & 31]).join(''); },
+  key: raw => crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']),
+  EC: { name: 'ECDH', namedCurve: 'P-256' },
+  async pair() { const p = await crypto.subtle.generateKey(FK.EC, true, ['deriveBits']); return { pub: FK.b64(new Uint8Array(await crypto.subtle.exportKey('raw', p.publicKey))), prv: await crypto.subtle.exportKey('jwk', p.privateKey) }; },
+  /* chiave comune tra la mia privata e la pubblica dell'altro (ECDH), passata in HKDF e legata a famiglia, persona e versione */
+  async shared(prv, pub, info) {
+    const a = await crypto.subtle.importKey('jwk', prv, FK.EC, false, ['deriveBits']), b = await crypto.subtle.importKey('raw', FK.un(pub), FK.EC, false, []), bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: b }, a, 256);
+    return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: new TextEncoder().encode(JSON.stringify(['finanze360', 'fam', ...info])) }, await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+};
+const FAM_ROLE = { admin: 'Gestisce', edit: 'Modifica', view: 'Guarda soltanto' };
+const FAM_ROLE_T = { admin: 'vede e modifica tutto, invita e toglie persone', edit: 'vede e modifica conti, movimenti e budget', view: 'vede tutto, non modifica nulla' };
+const FAM_RE = /famiglia=([a-z0-9]{20})\.([a-z0-9]{20})\.([\w-]{43})/;
+
+const Fam = {
+  base: null, doc: null, raw: null, who: null, shares: null, invs: null, link: null, busy: false,
+  /* il link d'invito si legge una volta e sparisce subito dalla barra degli indirizzi */
+  takeLink() { const m = FAM_RE.exec(location.hash); if (m) { this.link = m.slice(1); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { location.hash = ''; } } },
+  me: () => (Store.fam ? Fam.base.uid : Store.uid), list: () => (Store.fam ? Fam.base.list : (S.meta && S.meta.settings.fams) || []), rec: id => Fam.list().find(f => f.id === id), sp: id => 'families/' + id,
+  ref: (id, sub) => Fb.F.doc(Fb.db, 'families/' + id + (sub ? '/' + sub : '')), col: (id, sub) => Fb.F.collection(Fb.db, 'families/' + id + '/' + sub),
+  async get(id) { const s = await withTimeout(Fb.F.getDocFromServer(this.ref(id)), 12000); return s.exists() ? Fb.fromDb(s.data()) : null; },
+  role: () => (Store.fam && !Store.fam.arch && Fam.doc && Fam.doc.roles[Fam.me()]) || '',
+  async seal(raw, id, path, kid, obj) { return { kid, ...await Vault.enc(await FK.key(raw), this.sp(id), path, kid, 0, JSON.stringify(obj)) }; },
+  async unseal(raw, id, path, d) { return JSON.parse(await Vault.dec(await FK.key(raw), this.sp(id), path, d.kid, 0, d)); },
+  /* tutte le versioni della chiave: quelle avute entrando più quelle nate dopo, una dietro l'altra */
+  async ring(rec, wraps) {
+    const o = new Map(Object.entries(rec.keys).map(([k, v]) => [k, FK.un(v)])), left = new Map(Object.entries(wraps || {}));
+    for (let go = true; go;) { go = false; for (const [nk, w] of left) { if (o.has(nk)) { left.delete(nk); continue; } if (!o.has(w.k)) continue; try { const x = JSON.parse(await Vault.dec(await FK.key(o.get(w.k)), this.sp(rec.id), 'wraps/' + nk, w.k, 0, w)), k = await FK.shared(rec.prv, x.p, [rec.id, nk]); o.set(nk, FK.un(await Vault.dec(k, this.sp(rec.id), 'key/' + nk, nk, 0, { iv: FK.un(x.iv), ct: FK.un(x.ct) }))); go = true; } catch (e) { } left.delete(nk); } }
+    return o;
+  },
+  async wrap(id, pub, nk, nraw, ok, oraw) {
+    const e = await FK.pair(), k = await FK.shared(e.prv, pub, [id, nk]), c = await Vault.enc(k, this.sp(id), 'key/' + nk, nk, 0, FK.b64(nraw));
+    return { k: ok, ...await Vault.enc(await FK.key(oraw), this.sp(id), 'wraps/' + nk, ok, 0, JSON.stringify({ p: e.pub, iv: FK.b64(c.iv), ct: FK.b64(c.ct) })) };
+  },
+  person(id, d, u, ring) { const p = d.people[u]; return p && ring.has(p.kid) ? this.unseal(ring.get(p.kid), id, 'people/' + u, p).catch(() => null) : null; },
+  boxed: d => ({ ...Fb.toDb(d), at: Fb.F.serverTimestamp() }),
+
+  /* ---- passare da uno spazio all'altro ---- */
+  async park() {
+    if (Gate.healP) try { await withTimeout(Gate.healP, 20000); } catch (e) { if (e && e.code === 'timeout') { toast('Sto ancora controllando la chiave: riprova tra poco'); return false; } }
+    closeModal(); if (Store.closed) return true; const st = Store;
+    if (st.pend.size) { try { await st.persist(); } catch (e) { } if (navigator.onLine !== false && !st.conf.size) { st.flush(); try { await withTimeout(st.saved(), 8000); } catch (e) { } } }
+    if (st.pend.size && st.noLocal) { toast('Prima vanno salvate le ultime modifiche: controlla la connessione'); return false; }
+    if (!st.fam) { const s = S.meta ? S.meta.settings : {}; this.base = { uid: st.uid, email: st.email, kdoc: st.kdoc, dek: st.dek, remember: st.remember, list: clone(s.fams || []), look: { style: s.style, mode: s.mode, themes: s.themes }, px: s.pxSheet || '' }; }
+    st.close(); return true;
+  },
+  fresh() { UI.f = { type: UI.f.type, acc: '', cat: '', sub: '', tag: '', q: '' }; UI.per = { kind: 'month', ref: todayStr(), from: '', to: '' }; UI.month = curYM(); UI.pq = null; UI.openCat = {}; UI.hCat = {}; UI.openGoals = {}; UI.reorder = false; UI.showSearch = false; UI.limit = 150; WZ = null; },
+  async home(view) {
+    if (!Store.fam) return true; if (this.busy) return false; this.busy = true;
+    try {
+      if (!await this.park()) return false; const b = this.base; Object.assign(this, { doc: null, raw: null, who: null, shares: null, invs: null }); this.fresh(); UI.view = view || 'home';
+      Store = mkStore(); await Store.open({ uid: b.uid, email: b.email, kdoc: b.kdoc, dek: b.dek, remember: b.remember }); Store.setPref('space', ''); window.scrollTo(0, 0); render(); return true;
+    } finally { this.busy = false; }
+  },
+  async go(id, view) {
+    if (this.busy) return; if (Store.fam) { if (!await this.home()) return; await this.wake(); } const r = this.rec(id); if (!r) return; this.busy = true;
+    toast('Apro ' + r.name + '…');
+    try {
+      const uid = Store.uid, lid = uid + '/~' + id + (r.left ? '~' : ''); let doc = null;
+      if (!r.left) {
+        try { doc = await this.get(id); } catch (e) { if (isDenied(e)) return await this.lost(r); try { doc = await Local.get(lid + '/fd'); } catch (x) { } if (!doc) return toast('Non riesco ad aprire la famiglia: ' + fbMsg(e)); }
+        if (!doc || !doc.roles[uid]) return await this.lost(r); Local.put(lid + '/fd', doc).catch(() => { });
+      }
+      const raw = await this.ring(r, doc && doc.wraps[uid]), kid = doc ? doc.kid : r.kid, ring = new Map(); for (const [k, v] of raw) ring.set(k, await FK.key(v));
+      if (!ring.has(kid)) return toast('Non ho la chiave attuale di questa famiglia: chiedi a chi la gestisce di toglierti e invitarti di nuovo');
+      if (doc) await this.publish(r, doc, raw); await Store.setPref('space', r.left ? '' : id); if (!await this.park()) return;
+      Object.assign(this, { doc, raw, who: null, shares: null, invs: null }); this.fresh(); UI.view = view || 'home'; Store = mkStore();
+      await Store.open({ uid, email: this.base.email, kid, dek: ring.get(kid), ring, remember: this.base.remember, sp: this.sp(id), fb: this.sp(id) + (r.left ? '/arch/' + uid : ''), lid, fam: { id, name: r.name, arch: !!r.left, left: r.left || '' }, ro: !!r.left || doc.roles[uid] === 'view' });
+      window.scrollTo(0, 0); render();
+    } catch (e) { console.error('Famiglia non aperta', e && e.code); toast('Non riesco ad aprire la famiglia' + (e && e.code ? ': ' + fbMsg(e) : '')); if (Store.closed) { Store.fam = Store.fam || {}; this.busy = false; await this.home(); } }
+    finally { this.busy = false; }
+  },
+  async wake() { for (let i = 0; i < 60 && !(S.meta || S.needsSeed) && !Store.closed; i++) await new Promise(r => setTimeout(r, 200)); },
+  /* ---- quando l'area personale è pronta ---- */
+  start() { const id = Store.prefs.space; if (this.link || !id || !S.ready || !S.meta) return; const r = this.rec(id); if (r && !r.left) { this.auto = true; this.go(id); } },
+  async boot(st) {
+    if (this.busy && this.auto) return; if (this.link) return this.invited(); if (!S.meta) return;
+    if (this.base && this.base.pxNew) { settings().pxSheet = this.base.pxNew; this.base.pxNew = ''; commitMeta(); }
+    for (const r of [...this.list()]) { if (r.left || r.lost) continue; try { const d = await this.get(r.id); if (Store !== st || st.closed) return; if (!d || !d.roles[st.uid]) { await this.lost(r); continue; } const raw = await this.ring(r, d.wraps[st.uid]); if (d.rot && d.roles[st.uid] === 'admin') await this.rotate(r.id, raw); await this.publish(r, d, raw); } catch (e) { if (Store !== st || st.closed) return; if (isDenied(e)) await this.lost(r); } }
+  },
+  /* non ne faccio più parte: se c'è la mia copia la tengo, in sola lettura */
+  async lost(r) {
+    const uid = Store.uid; let a = null; try { const s = await withTimeout(Fb.F.getDocFromServer(this.ref(r.id, 'arch/' + uid)), 12000); a = s.exists() ? Fb.fromDb(s.data()) : null; } catch (e) { return toast('Non riesco ad aprire la famiglia: ' + fbMsg(e)); }
+    if (Store.uid !== uid || Store.fam || !S.meta) return; const x = settings().fams.find(f => f.id === r.id); if (!x || x.left) return;
+    if (a) { const raw = await this.ring(x, a.wraps); x.keys = Object.fromEntries([...raw].map(([k, v]) => [k, FK.b64(v)])); x.kid = a.kid; x.left = a.day; delete x.lost; toast(`Non fai più parte di ${x.name}: puoi rivedere i dati fino al ${fmtDate(a.day)}`); } else { x.lost = true; toast(`Non risulti più in ${x.name}`); }
+    commitMeta(); render();
+  },
+  async dropCopy(id) { const uid = Gate.user.uid, F = Fb.F; for (const c of ['fin', 'tx']) for (const d of (await F.getDocsFromServer(this.col(id, `arch/${uid}/${c}`))).docs) { const b = F.writeBatch(Fb.db); b.delete(d.ref); await b.commit(); } const b = F.writeBatch(Fb.db); b.delete(this.ref(id, 'arch/' + uid)); await b.commit(); },
+
+  /* ---- dentro la famiglia ---- */
+  watch(st, cur, err) { if (st.fam.arch) return () => { }; return Fb.F.onSnapshot(this.ref(st.fam.id), { includeMetadataChanges: true }, s => { if (!s.metadata.fromCache && cur()) this.onDoc(st, s.exists() ? Fb.fromDb(s.data()) : null).catch(() => { }); }, err); },
+  async onDoc(st, d) {
+    const uid = st.uid; if (!d || !d.roles[uid]) return this.denied(st); if (this.doc && d.ver < this.doc.ver) return;
+    const raw = await this.ring(this.rec(st.fam.id), d.wraps[uid]), add = []; for (const [k, v] of raw) if (!st.ring.has(k)) add.push([k, await FK.key(v)]); if (Store !== st || st.closed) return;
+    this.doc = d; this.raw = raw; for (const [k, v] of add) st.ring.set(k, v); if (st.ring.has(d.kid)) { st.kid = d.kid; st.dek = st.ring.get(d.kid); } Local.put(st.lid + '/fd', d).catch(() => { });
+    const ro = d.roles[uid] === 'view'; if (ro && !st.ro) { st.ro = true; for (const p of [...st.pend.keys()]) { st.queue(p); st.done(p); } } st.ro = ro;
+    if (add.length && st.bad.size) { st.bad.clear(); st.listen(); } if (!S.stale) this.ready(st); scheduleRender();
+  },
+  async renew(st) { try { const d = await this.get(st.fam.id); if (Store !== st || st.closed) return false; await this.onDoc(st, d); return true; } catch (e) { if (isDenied(e)) this.denied(st); return false; } },
+  async denied(st) { if (Store !== st || st.closed || st.fam.arch || this.gone_) return; this.gone_ = true; const id = st.fam.id; try { this.busy = false; await this.home(); const r = this.rec(id); if (r) await this.lost(r); } finally { this.gone_ = false; } },
+  /* dati letti e aggiornati: primo avvio, persone, cambio di chiave rimasto in sospeso */
+  async ready(st) {
+    if (Store !== st || st.closed) return; if (S.needsSeed) { if (!st.ro) famSeed(st.fam.name); return; } if (st.fam.arch || !this.doc || !S.meta) return;
+    if (this.doc.rot && this.role() === 'admin' && !this.rotating) { this.rotating = true; try { await this.rotate(st.fam.id, this.raw); } catch (e) { } this.rotating = false; if (Store !== st || st.closed) return; }
+    await this.people(st);
+  },
+  async people(st) {
+    const d = this.doc, w = new Map(); for (const u of Object.keys(d.roles)) { const p = await this.person(st.fam.id, d, u, this.raw); w.set(u, { ...(p || { n: 'Persona', e: '' }), role: d.roles[u] }); }
+    if (Store !== st || st.closed || this.doc !== d) return; this.who = w; if (!st.ro && !S.stale && !st.bad.size && famSync(w)) commitMeta(); scheduleRender();
+  },
+  /* ---- chiave nuova per chi resta; se rm è indicato, toglie quella persona nello stesso momento ---- */
+  async rotate(id, raw, rm) {
+    const F = Fb.F, uid = Gate.user.uid, nk = Vault.hex(FK.rnd(16)), nraw = FK.rnd(32); let done = false;
+    await withTimeout(F.runTransaction(Fb.db, async t => {
+      done = false; const s = await t.get(this.ref(id)); if (!s.exists()) throw { code: 'not-found' }; const d = Fb.fromDb(s.data()); if (d.roles[uid] !== 'admin') throw { code: 'permission-denied' };
+      if (rm ? !d.roles[rm] : !d.rot) return; const ring = new Map(raw); if (!ring.has(d.kid)) for (const [k, v] of await this.ring(this.rec(id), d.wraps[uid])) ring.set(k, v); if (!ring.has(d.kid)) throw { code: 'keys-changed' };
+      const n = { v: 1, ver: d.ver + 1, kid: nk, roles: { ...d.roles }, people: {}, wraps: {}, rot: false, by: '' }; if (rm) delete n.roles[rm];
+      for (const u of Object.keys(n.roles)) { const p = await this.person(id, d, u, ring); if (!p || !p.pub) throw { code: 'fam-person' }; n.people[u] = await this.seal(nraw, id, 'people/' + u, nk, p); n.wraps[u] = { ...(d.wraps[u] || {}), [nk]: await this.wrap(id, p.pub, nk, nraw, d.kid, ring.get(d.kid)) }; }
+      t.set(this.ref(id), this.boxed(n)); done = true;
+    }, { maxAttempts: 5 }), 40000);
+    if (done) try { await this.dropInvites(id); } catch (e) { } return done;
+  },
+  async dropInvites(id, old) { const F = Fb.F, l = (await F.getDocsFromServer(this.col(id, 'invites'))).docs; for (const x of l) if (!old || Fb.fromDb(x.data()).exp < Date.now()) { const b = F.writeBatch(Fb.db); b.delete(x.ref); await b.commit(); } return l.length; },
+
+  /* ---- creare, invitare, entrare ---- */
+  async create(name, mine) {
+    const uid = Store.uid, id = FK.id(), kid = Vault.hex(FK.rnd(16)), raw = FK.rnd(32), k = await FK.pair(), r = { id, name, kid, keys: { [kid]: FK.b64(raw) }, prv: k.prv, pub: k.pub, show: 'none' };
+    const d = { v: 1, ver: 1, kid, roles: { [uid]: 'admin' }, people: { [uid]: await this.seal(raw, id, 'people/' + uid, kid, { n: mine, e: Store.email, pub: k.pub }) }, wraps: {}, rot: false, by: '' };
+    await this.keep(r); /* prima si mette al sicuro la chiave, poi si crea lo spazio */
+    try { const b = Fb.F.writeBatch(Fb.db); b.set(this.ref(id), this.boxed(d)); await withTimeout(b.commit(), 20000); } catch (e) { await this.unkeep(id); throw e; }
+    closeModal(); await this.go(id, 'family');
+  },
+  async keep(r) { const s = settings(), i = (s.fams ||= []).findIndex(f => f.id === r.id), old = i >= 0 ? clone(s.fams[i]) : null; if (i >= 0) s.fams[i] = r; else s.fams.push(r); this.old_ = old; commitMeta(); try { await withTimeout(Store.saved(), 25000); } catch (e) { await this.unkeep(r.id); throw e; } },
+  async unkeep(id) { const s = settings(); s.fams = (s.fams || []).filter(f => f.id !== id); if (this.old_ && this.old_.id === id) s.fams.push(this.old_); commitMeta(); try { await withTimeout(Store.saved(), 15000); } catch (e) { } },
+  async invite(email, role, pid) {
+    const id = Store.fam.id, iid = FK.id(), sec = FK.rnd(32), kid = this.doc.kid, F = Fb.F, me = this.who && this.who.get(this.me());
+    const box = await Vault.enc(await FK.key(sec), this.sp(id), 'invites/' + iid, kid, 0, JSON.stringify({ name: famData().name || Store.fam.name, by: me ? me.n : '', keys: Object.fromEntries([...this.raw].map(([k, v]) => [k, FK.b64(v)])), kid, pid: pid || '' }));
+    const b = F.writeBatch(Fb.db); b.set(this.ref(id, 'invites/' + iid), { v: 1, at: F.serverTimestamp(), kid, email, role, exp: F.Timestamp.fromMillis(Date.now() + 7 * 864e5), iv: F.Bytes.fromUint8Array(box.iv), ct: F.Bytes.fromUint8Array(box.ct) }); await withTimeout(b.commit(), 20000);
+    return `${location.origin}${location.pathname}#famiglia=${id}.${iid}.${FK.url(sec)}`;
+  },
+  async invited() {
+    const L = this.link; if (!L || this.busy) return; this.link = null; const [id, iid, sec] = L; if (Store.fam) { if (!await this.home()) return; await this.wake(); }
+    try {
+      const r = S.meta && this.rec(id); if (r && !r.left && !r.lost) { try { const d = await this.get(id); if (d && d.roles[Store.uid]) return this.go(id); } catch (e) { } }
+      const s = await withTimeout(Fb.F.getDocFromServer(this.ref(id, 'invites/' + iid)), 12000); if (!s.exists()) throw { code: 'permission-denied' }; const d = Fb.fromDb(s.data()); let box; try { box = await this.unseal(FK.unurl(sec), id, 'invites/' + iid, d); } catch (e) { throw { code: 'fam-link' }; }
+      this.inv = { id, iid, role: d.role, box }; const n = (Fb.auth.currentUser && Fb.auth.currentUser.displayName || '').split(' ')[0];
+      MS_STATE = { kind: 'faminv' }; openModal(mhead(`${esc(box.by || 'Qualcuno')} ti invita in ${esc(box.name)}`) + `<div class="form"><p style="margin:0">È uno spazio in comune per le spese di casa. Entri come persona che <b>${FAM_ROLE[d.role].toLowerCase()}</b>: ${FAM_ROLE_T[d.role]}.</p>${field('fm-me', 'Il tuo nome, come lo vedono gli altri', inp('fm-me', n, 'maxlength="30" autocomplete="off"'))}<p class="note" style="margin:0">Quello che registri in Famiglia lo vedono tutti i suoi membri. La tua area personale resta solo tua: conti e movimenti non passano da soli.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('<button class="btn" data-act="close">Non ora</button>', '<button class="btn primary" data-act="fm-join">Entra</button>'));
+    } catch (e) {
+      const den = isDenied(e); MS_STATE = { kind: 'faminv' }; openModal(mhead('Questo invito non si apre') + `<p class="fg2">${den ? `Può essere per un’altra email, già usato o scaduto: ogni invito vale una volta sola, per 7 giorni. Adesso usi <b>${esc(Store.email)}</b>.` : e && e.code === 'fam-link' ? 'Il link è incompleto: copialo di nuovo per intero.' : 'Non riesco a controllarlo: ' + esc(fbMsg(e)) + '.'}</p>` + mfoot('', '<button class="btn primary" data-act="close">Ho capito</button>'));
+    }
+  },
+  async join(mine) {
+    const v = this.inv, uid = Store.uid, F = Fb.F; if (!v) return; if (S.needsSeed || !S.meta) startEmpty();
+    const k = await FK.pair(), r = { id: v.id, name: v.box.name, kid: v.box.kid, keys: v.box.keys, prv: k.prv, pub: k.pub, show: 'none' }; await this.keep(r);
+    try {
+      const me = await this.seal(FK.un(v.box.keys[v.box.kid]), v.id, 'people/' + uid, v.box.kid, { n: mine, e: Store.email, pub: k.pub, pid: v.box.pid || '' }), b = F.writeBatch(Fb.db);
+      b.set(this.ref(v.id), { roles: { [uid]: v.role }, people: { [uid]: Fb.toDb(me) }, by: v.iid, ver: F.increment(1), at: F.serverTimestamp() }, { merge: true }); b.delete(this.ref(v.id, 'invites/' + v.iid)); await withTimeout(b.commit(), 20000);
+    } catch (e) { await this.unkeep(v.id); throw isDenied(e) ? { code: 'fam-expired' } : e; }
+    this.inv = null; closeModal(); await this.go(v.id, 'family'); toast('Sei in ' + r.name);
+  },
+
+  /* ---- uscire: prima la copia in sola lettura, poi si toglie la persona ---- */
+  async copyFor(id, u) {
+    const F = Fb.F, set = async (path, data) => { const b = F.writeBatch(Fb.db); b.set(this.ref(id, `arch/${u}${path}`), data); await withTimeout(b.commit(), 20000); };
+    const d = await this.get(id), jobs = []; for (const c of ['fin', 'tx']) for (const x of (await withTimeout(F.getDocsFromServer(this.col(id, c)), 30000)).docs) jobs.push([`/${c}/${x.id}`, x.data()]);
+    let i = 0; await Promise.all([0, 1, 2, 3].map(async () => { while (i < jobs.length) { const j = jobs[i++]; await set(j[0], j[1]); } }));
+    await set('', { v: 1, at: F.serverTimestamp(), day: todayStr(), kid: d.kid, wraps: Fb.toDb(d.wraps[u] || {}) });
+  },
+  async saveAll() { if (Store.conf.size || Store.bad.size) throw { code: 'conflict' }; if (Store.pend.size) { Store.flush(); await withTimeout(Store.saved(), 25000); } },
+  async remove(u) {
+    const id = Store.fam.id; await this.saveAll(); await this.copyFor(id, u); await this.rotate(id, this.raw, u);
+    try { const b = Fb.F.writeBatch(Fb.db); b.delete(this.ref(id, 'share/' + u)); await b.commit(); } catch (e) { } await this.renew(Store);
+  },
+  async leave() {
+    const id = Store.fam.id, uid = Store.uid, F = Fb.F, only = Object.keys(this.doc.roles).length === 1; await this.saveAll(); await this.copyFor(id, uid);
+    if (only) { for (const c of ['invites', 'share', 'tx', 'fin']) for (const x of (await F.getDocsFromServer(this.col(id, c))).docs) { const b = F.writeBatch(Fb.db); b.delete(x.ref); await b.commit(); } const b = F.writeBatch(Fb.db); b.delete(this.ref(id)); this.gone_ = true; try { await withTimeout(b.commit(), 20000); } catch (e) { this.gone_ = false; throw e; } }
+    else { const b = F.writeBatch(Fb.db), D = F.deleteField(); b.set(this.ref(id), { roles: { [uid]: D }, people: { [uid]: D }, wraps: { [uid]: D }, rot: true, ver: F.increment(1), at: F.serverTimestamp() }, { merge: true }); b.delete(this.ref(id, 'share/' + uid)); this.gone_ = true; try { await withTimeout(b.commit(), 20000); } catch (e) { this.gone_ = false; throw e; } }
+    closeModal(); this.busy = false; const ok = await this.home('family'); this.gone_ = false; const r = ok && this.rec(id); if (r) await this.lost(r);
+  },
+  async setRole(u, role) {
+    const id = Store.fam.id, F = Fb.F; await withTimeout(F.runTransaction(Fb.db, async t => { const s = await t.get(this.ref(id)), d = Fb.fromDb(s.data()); if (!d.roles[u] || d.roles[u] === role) return; t.set(this.ref(id), this.boxed({ v: 1, ver: d.ver + 1, kid: d.kid, roles: { ...d.roles, [u]: role }, people: d.people, wraps: d.wraps, rot: d.rot, by: '' })); }), 20000); await this.renew(Store);
+  },
+
+  /* ---- il totale personale che ognuno sceglie di mostrare ---- */
+  mineTot(r) { const ym = curYM() > lastSnap() ? curYM() : lastSnap(), bal = allBalances(), t = nwAt(ym); return isFinite(t) ? round2(t - sum((r.skip || []).filter(a => acct(a)), a => bal[a] || 0)) : NaN; },
+  async publish(r, d, raw) {
+    if (Store.fam || S.stale || !S.meta) return; const uid = Store.uid, on = r.show === 'tot', p = this.sp(r.id), t = on ? this.mineTot(r) : NaN;
+    try {
+      const s = await withTimeout(Fb.F.getDocFromServer(this.ref(r.id, 'share/' + uid)), 8000), o = s.exists() ? Fb.fromDb(s.data()) : null;
+      if (!on || !isFinite(t)) { if (o) { const b = Fb.F.writeBatch(Fb.db); b.delete(this.ref(r.id, 'share/' + uid)); await b.commit(); } return; }
+      if (o && raw.has(o.kid)) { try { const x = JSON.parse(await Vault.dec(await FK.key(raw.get(o.kid)), p, 'share/' + uid, o.kid, o.ver, o)); if (x.t === t && x.d === todayStr()) return; } catch (e) { } }
+      const ver = (o ? o.ver : 0) + 1, e = await Vault.enc(await FK.key(raw.get(d.kid)), p, 'share/' + uid, d.kid, ver, JSON.stringify({ t, d: todayStr() })); await withTimeout(Fb.put(p, 'share/' + uid, ver - 1, { v: 1, ver, kid: d.kid, iv: e.iv, ct: e.ct }), 8000);
+    } catch (e) { }
+  },
+  async loadShares() {
+    const st = Store, id = st.fam.id, o = new Map(); if (st.fam.arch) return;
+    try { for (const x of (await withTimeout(Fb.F.getDocsFromServer(this.col(id, 'share')), 12000)).docs) { const d = Fb.fromDb(x.data()); if (this.raw.has(d.kid)) try { const v = JSON.parse(await Vault.dec(await FK.key(this.raw.get(d.kid)), this.sp(id), 'share/' + x.id, d.kid, d.ver, d)); if (isFinite(v.t)) o.set(x.id, { t: v.t, d: RE_D.test(v.d) ? v.d : '' }); } catch (e) { } } } catch (e) { return; }
+    if (this.role() === 'admin') try { await this.dropInvites(id, true); this.invs = (await Fb.F.getDocsFromServer(this.col(id, 'invites'))).docs.map(x => { const d = Fb.fromDb(x.data()); return { id: x.id, email: String(d.email), role: d.role, exp: d.exp }; }); } catch (e) { }
+    if (Store === st && !st.closed) { this.shares = o; if (UI.view === 'family') scheduleRender(); }
+  },
+  async unsent() { try { return Object.keys(await Local.all(Gate.user.uid)).some(k => /^~[^/]+\/p\//.test(k)); } catch (e) { return false; } }
+};
+
+/* =====================================================================
+   DATI DELLA FAMIGLIA (meta.fam, cifrati con il resto): { name, people, quote }
+   Una persona ha un conto "di tasca sua" (kind 'mem', fuori dal totale): se paga lei il conto va in negativo, cioè ha messo soldi per tutti.
+   on = periodi in cui partecipa alle spese; quote = da quale data valgono le parti (s: null = parti uguali).
+   ===================================================================== */
+const famData = () => (S.meta && S.meta.fam) || { name: '', people: [], quote: [] };
+const famP = id => famData().people.find(p => p.id === id);
+const famAdults = () => famData().people.filter(p => p.kind === 'adult');
+const famKids = () => famData().people.filter(p => p.kind === 'child');
+const memId = p => 'mem-' + p.id;
+const famOn = (p, d) => (p.on || []).some(i => (!i.f || d >= i.f) && (!i.t || d <= i.t));
+const famNow = p => (p.on || []).some(i => !i.t);
+const famAccName = n => 'Di tasca di ' + n;
+function famSeed(name) {
+  const d = EMPTY_SEED(), m = d.meta, cat = (id, n, g, i) => ({ id, name: n, type: 'e', color: PAL_HEX[i % 8], group: g, flag: null, archived: false });
+  m.accounts = [{ id: 'comune', name: 'Conto comune', kind: 'liq', open: 0, inTotal: true, archived: false }, { id: 'contanti', name: 'Contanti di casa', kind: 'liq', open: 0, inTotal: true, archived: false }];
+  m.categories.splice(m.categories.findIndex(c => c.id === 'e6'), 0, cat('f-bol', 'Bollette', 'Casa', 1), cat('f-figli', 'Figli', 'Altro', 4), cat('f-paga', 'Paghetta', 'Altro', 6)); m.fam = { name, people: [], quote: [] };
+  d.patrimoni.holdings = [liqHold(m.accounts.map(a => a.id))]; UI.view = 'family'; seedApply(d);
+}
+/* allinea le persone a chi fa parte dello spazio; gli id dipendono dall'account, così due dispositivi arrivano allo stesso risultato */
+function famSync(who) {
+  const F = (S.meta.fam ||= { name: Store.fam.name, people: [], quote: [] }), t = todayStr(), first = !allTx().length; let ch = false; F.people ||= []; F.quote ||= [];
+  for (const [u, w] of who) {
+    let p = F.people.find(x => x.uid === u); if (!p && w.role === 'view') continue;
+    if (!p && w.pid) { p = F.people.find(x => x.id === w.pid && !x.uid && x.kind === 'adult'); if (p) { p.uid = u; ch = true; } }
+    if (!p) { F.people.push(p = { id: 'u-' + u, uid: u, name: String(w.n || 'Persona').slice(0, 30), kind: 'adult', on: [{ id: '1', f: first ? '' : t, t: '' }] }); famQuoteReset(); ch = true; }
+    else if (!(p.on || []).some(i => !i.t)) { (p.on ||= []).push({ id: String(p.on.length + 1), f: t, t: '' }); famQuoteReset(); ch = true; }
+  }
+  for (const p of F.people) if (p.uid && !who.has(p.uid)) for (const i of p.on || []) if (!i.t) { i.t = t; ch = true; }
+  return famAcc() || ch;
+}
+/* un conto "di tasca" per ogni adulto */
+function famAcc() { let ch = false; for (const p of famAdults()) { const a = S.meta.accounts.find(x => x.id === memId(p)), n = famAccName(p.name); if (!a) { S.meta.accounts.push({ id: memId(p), name: n, kind: 'mem', open: 0, inTotal: false, archived: false }); ch = true; } else if (a.name !== n || a.kind !== 'mem') { a.name = n; a.kind = 'mem'; a.inTotal = false; ch = true; } } return ch; }
+function famQuoteReset() { const q = famData().quote, l = q[q.length - 1]; if (l && l.s) q.push({ id: uid(), d: todayStr(), s: null }); }
+/* parte di ciascuno in una certa data: { id: frazione } */
+function famShares(d) {
+  const on = famAdults().filter(p => famOn(p, d)), q = famData().quote.filter(x => !x.d || x.d <= d).sort((a, b) => (a.d || '').localeCompare(b.d || '')).at(-1), w = on.map(p => (q && q.s ? Math.max(0, +q.s[p.id] || 0) : 1)), t = sum(w); return Object.fromEntries(on.map((p, i) => [p.id, t > 0 ? w[i] / t : 1 / on.length]));
+}
+/* messo = soldi di tasca propria per tutti (meno quelli ripresi); parte = quanto gli toccava; saldo > 0: deve riavere */
+function famBal() {
+  return memoed('famBal', () => {
+    const ac = new Map(famAdults().map(p => [memId(p), p.id])), o = Object.fromEntries(famAdults().map(p => [p.id, { put: 0, fair: 0 }]));
+    for (const r of allTx()) {
+      const a = ac.get(r.a), b = r.t === 't' ? ac.get(r.to) : null; let tot = 0; const add = (id, x) => { o[id].put += x; tot += x; };
+      if (r.t === 'i') { if (a) add(a, -r.m); } else { if (a) add(a, r.m); if (b) add(b, -r.m); }
+      if (Math.abs(tot) > 0.004) for (const [id, s] of Object.entries(famShares(r.d))) o[id].fair += tot * s;
+    }
+    for (const x of Object.values(o)) { x.put = round2(x.put); x.fair = round2(x.fair); x.diff = round2(x.put - x.fair); } return o;
+  });
+}
+/* il minor numero di passaggi per pareggiare */
+function famSettle() {
+  const l = Object.entries(famBal()).map(([id, x]) => ({ id, v: x.diff })), out = []; for (let i = 0; i < 40; i++) { l.sort((a, b) => a.v - b.v); const d = l[0], c = l[l.length - 1]; if (!d || !c || d.v > -0.01 || c.v < 0.01) break; const m = round2(Math.min(-d.v, c.v)); if (m < 0.01) break; out.push({ from: d.id, to: c.id, m }); d.v = round2(d.v + m); c.v = round2(c.v - m); } return out;
+}
+
+/* ---------- figli e paghetta: pocket = { amt, every: 'w'|'m', day, from, acc }, moves = [{ id, d, m, k, n, due, tx }] ---------- */
+const kidBal = p => round2(sum(p.moves || [], x => x.m));
+function kidDues(p) {
+  const q = p.pocket; if (!q || !(q.amt > 0) || !q.from) return []; const t = todayStr(), done = new Set((p.moves || []).map(x => x.due).filter(Boolean)), out = [];
+  if (q.every === 'w') { let d = q.from; for (let i = 0; i < 7 && (new Date(d + 'T12:00:00').getDay() + 6) % 7 !== q.day - 1; i++) d = dayAdd(d, 1); for (; d <= t && out.length < 400; d = dayAdd(d, 7)) if (!done.has(d)) out.push(d); }
+  else for (let m = q.from.slice(0, 7); m <= t.slice(0, 7) && out.length < 400; m = addM(m, 1)) { const d = m + '-' + pad(Math.min(q.day, dim(m))); if (d >= q.from && d <= t && !done.has(d)) out.push(d); }
+  return out;
+}
+const kidNext = p => { const q = p.pocket; if (!q || !(q.amt > 0)) return ''; let d = dayAdd(todayStr(), 1); for (let i = 0; i < 62; i++, d = dayAdd(d, 1)) if (d >= q.from && (q.every === 'w' ? (new Date(d + 'T12:00:00').getDay() + 6) % 7 === q.day - 1 : +d.slice(8) === Math.min(q.day, dim(d.slice(0, 7))))) return d; return ''; };
+const kidDueAll = () => sum(famKids(), p => kidDues(p).length);
+function kidPay(p, due, skip) {
+  const id = 'pay-' + due, q = p.pocket; if ((p.moves ||= []).some(x => x.due === due)) return; const mv = { id, d: todayStr() < due ? due : todayStr(), m: skip ? 0 : q.amt, k: skip ? 'skip' : 'pay', n: '', due };
+  if (!skip && q.acc !== 'no') {
+    let c = S.meta.categories.find(x => x.id === 'f-paga') || S.meta.categories.find(x => sgNorm(x.name) === 'paghetta'); if (!c) { c = { id: 'f-paga', name: 'Paghetta', type: 'e', color: PAL_HEX[6], group: 'Altro', flag: null, archived: false }; S.meta.categories.push(c); }
+    const a = acct(q.acc) || S.meta.accounts.find(x => x.kind === 'liq' && !x.archived), t = 'pk-' + p.id + '-' + due; if (a && !txById().has(t)) { mv.tx = t; saveTx({ id: t, d: mv.d, t: 'e', a: a.id, m: q.amt, c: c.id, ds: 'Paghetta ' + p.name, tg: [], n: '' }); }
+  }
+  p.moves.push(mv);
+}
+
+/* ---------- barra per passare da Io a Famiglia ---------- */
+function spaceBar() {
+  const l = Fam.list().filter(f => !f.left && !f.lost), cur = Store.fam ? Store.fam.id : ''; if (!l.length && !Store.fam) return '';
+  const b = (id, n) => `<button data-act="fm-go" data-id="${esc(id)}" aria-pressed="${cur === id && !(id && Store.fam.arch)}">${id ? ic('family') : ''}<span>${esc(n)}</span></button>`;
+  return (l.length ? `<div class="spc"><div class="seg full" role="group" aria-label="Spazio">${b('', 'Io')}${l.map(f => b(f.id, f.name)).join('')}</div></div>` : '') +
+    (Store.fam && Store.fam.arch ? `<div class="banner">${ic('family')}<span style="flex:1 1 220px"><b>Copia di ${esc(Store.fam.name)}</b> fino al ${fmtDate(Store.fam.left)}. Si può solo guardare.</span><button class="btn sm primary" data-act="fm-go" data-id="">Torna a Io</button></div>` : Store.fam && Store.ro ? `<p class="note" style="margin:-4px 0 12px">Qui puoi solo guardare: per modificare chiedi a chi gestisce la famiglia.</p>` : '');
+}
+const famEmpty = () => `<div class="card"><h2>Lo spazio è ancora vuoto</h2><p class="fg2">I dati compaiono appena qualcuno che può modificarli apre ${esc(Store.fam.name)}.</p></div>`;
+const FAM_HIDE = new Set(['path', 'groups', 'recv']);
+const navList = () => NAV.filter(([k]) => !(Store.fam && FAM_HIDE.has(k)));
+
+VIEWS.family = () => (Store.fam ? famView() : famHome());
+/* ---------- da Io: elenco, creazione, invito ricevuto ---------- */
+function famHome() {
+  const l = Fam.list(), act = l.filter(f => !f.left && !f.lost), arch = l.filter(f => f.left), lost = l.filter(f => f.lost && !f.left), p = (i, t, d) => `<div class="row" style="align-items:flex-start"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1" style="white-space:normal">${t}</div><div class="t2" style="white-space:normal">${d}</div></div></div>`;
+  const intro = `<div class="card"><h2>${act.length ? 'Un’altra famiglia' : 'Le spese di casa, insieme'}</h2>${act.length ? '' : `<p>Uno spazio in comune accanto al tuo, con gli stessi strumenti: movimenti, conti, budget, salvadanai.</p><div class="list" style="margin:6px 0 4px">${p('users', 'Ognuno con il suo Google', 'Inviti chi vuoi e decidi se può modificare o solo guardare. Oppure tieni i conti da solo per tutti.')}${p('swap', 'Chi ha pagato cosa', 'L’app calcola la parte di ciascuno e il minor numero di rimborsi per pareggiare.')}${p('piggy', 'Figli e paghetta', 'La paghetta si ricorda da sola e ogni figlio ha il suo salvadanaio.')}${p('wallet', 'Il resto resta tuo', 'I tuoi conti personali non si vedono. Se vuoi, puoi mostrare solo il totale.')}</div>`}<div class="toolbar" style="margin:14px 0 0"><button class="btn ${act.length ? '' : 'primary'}" data-act="fm-new">${ic('plus')}Crea una famiglia</button><button class="btn" data-act="fm-paste">Ho ricevuto un invito</button></div></div>`;
+  return `<div class="pth">` + act.map(f => { const n = (f.skip || []).filter(a => acct(a)).length; return `<div class="card"><div class="ch"><h3>${esc(f.name)}</h3><button class="btn sm primary" data-act="fm-go" data-id="${esc(f.id)}" data-v="family">Apri</button></div><label class="toggle"><input type="checkbox" data-act-change="fm-show" data-id="${esc(f.id)}" ${f.show === 'tot' ? 'checked' : ''}>Mostra alla famiglia il totale del mio patrimonio</label>${f.show === 'tot' ? `<p class="note" style="margin:10px 0 0">Vedono solo la cifra: <b>${eur(Fam.mineTot(f))}</b>. Se un conto comune è registrato anche qui, toglilo dal totale: così non conta due volte.</p><button class="btn sm" style="margin-top:10px" data-act="fm-skip" data-id="${esc(f.id)}">${n ? (n === 1 ? '1 conto escluso' : n + ' conti esclusi') : 'Escludi dei conti'}</button>` : '<p class="note" style="margin:8px 0 0">Adesso non vedono nulla dei tuoi dati personali.</p>'}</div>`; }).join('') + intro +
+    (arch.length || lost.length ? `<div class="card"><div class="ch"><h3>Famiglie di cui non fai più parte</h3></div><div class="list">${arch.map(f => `<div class="row"><div class="main1"><div class="t1">${esc(f.name)}</div><div class="t2">Copia in sola lettura, fino al ${fmtDate(f.left)}</div></div><button class="btn sm" data-act="fm-go" data-id="${esc(f.id)}">Apri</button><button class="iconbtn" data-act="fm-drop" data-id="${esc(f.id)}" aria-label="Elimina la copia di ${esc(f.name)}">${ic('trash')}</button></div>`).join('')}${lost.map(f => `<div class="row"><div class="main1"><div class="t1">${esc(f.name)}</div><div class="t2" style="white-space:normal">Non ne fai parte e non c’è una copia. Se hai un nuovo invito, usalo.</div></div><button class="iconbtn" data-act="fm-forget" data-id="${esc(f.id)}" aria-label="Togli ${esc(f.name)} dall’elenco">${ic('trash')}</button></div>`).join('')}</div></div>` : '') + `</div>`;
+}
+/* ---------- dentro la famiglia ---------- */
+const famWho = u => (Fam.who && Fam.who.get(u)) || null;
+function famView() {
+  const F = famData(), me = Fam.me(), adm = Fam.role() === 'admin', ro = Store.ro; if (!Store.fam.arch && !Fam.shares) { Fam.shares = new Map(); Fam.loadShares(); }
+  return `<div class="pth">${famDueCard()}${famBalCard()}${famPaidCard()}${famKidsCard()}${Store.fam.arch ? '' : famWorthCard()}${famPeopleCard(F, me, adm, ro)}</div>`;
+}
+function famBalCard() {
+  const B = famBal(), ad = famAdults().filter(p => famNow(p) || Math.abs(B[p.id].diff) >= 0.01), S0 = famSettle(), name = id => esc(famP(id)?.name || '?'), sh = famShares(todayStr()), any = ad.some(p => Math.abs(B[p.id].put) > 0.004 || Math.abs(B[p.id].fair) > 0.004);
+  if (ad.length < 2) return `<div class="card"><div class="ch"><h3>Conti tra voi</h3></div><p class="note" style="margin:0">Quando gli adulti sono almeno due, qui vedi chi ha pagato di tasca propria e chi deve pareggiare.</p></div>`;
+  return `<div class="card"><div class="ch"><h3>Conti tra voi</h3>${Store.ro ? '' : '<button class="btn sm" data-act="fm-quote">Quote</button>'}</div>` +
+    (S0.length ? `<div class="list">${S0.map(x => `<div class="row"><div class="main1"><div class="t1" style="white-space:normal"><b>${name(x.from)}</b> deve a <b>${name(x.to)}</b></div></div><b class="num amt">${eur(x.m)}</b>${Store.ro ? '' : `<button class="btn sm primary" data-act="fm-settle" data-f="${esc(x.from)}" data-t="${esc(x.to)}" data-m="${x.m}">Registra</button>`}</div>`).join('')}</div>` : `<p style="margin:0 0 10px"><span class="pill good">${ic('check')}In pari</span> ${any ? 'Nessuno deve nulla.' : ''}</p>`) +
+    (any ? `<div class="scroll" style="margin-top:12px"><table class="tbl"><tr><th>Persona</th><th>Saldo</th><th>Messo</th><th>Parte</th></tr>${ad.map(p => { const x = B[p.id]; return `<tr><td>${esc(p.name)}${famNow(p) ? `<span class="sub">quota ${pct(sh[p.id] || 0, 0)}</span>` : '<span class="sub">non partecipa più</span>'}</td><td class="${x.diff > 0.004 ? 'good' : x.diff < -0.004 ? 'bad' : ''}">${sgn(x.diff)}</td><td>${eur(x.put)}</td><td>${eur(x.fair)}</td></tr>`; }).join('')}</table></div>` : '') +
+    `<p class="note" style="margin:10px 0 0"><b>Messo:</b> spese pagate di tasca propria e soldi versati sui conti comuni. <b>Parte:</b> quanto toccava a ciascuno. Le spese pagate dal conto comune sono già di tutti.</p></div>`;
+}
+/* spese del mese divise per chi le ha pagate */
+function famPaid(M) { const o = {}; for (const r of txMonth(M)) if (r.t === 'e' && isFlow(r)) { const a = acct(r.a), k = a && a.kind === 'mem' ? a.id : ''; o[k] = (o[k] || 0) + flowAmt(r); } return o; }
+function famPaidCard() {
+  const M = UI.month, o = famPaid(M), t = sum(Object.values(o)), l = Object.entries(o).map(([k, v]) => ({ n: k ? (famAdults().find(p => memId(p) === k)?.name || acct(k)?.name || '?') : 'Conti comuni', v })).filter(x => x.v > 0.004).sort((a, b) => b.v - a.v);
+  return `<div class="card"><div class="ch"><h3>Chi ha pagato</h3><span class="sub">${mLabel(M)}</span></div>` + (l.length ? `<div class="num" style="font-size:24px;font-weight:600">${eur(t)}</div>${l.map(x => `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="font-weight:500;min-width:0;overflow-wrap:anywhere">${esc(x.n)}</span><span class="num fg2">${eur(x.v)} · ${pct(x.v / t, 0)}</span></div><div class="prog" style="margin-top:6px"><i style="width:${x.v / t * 100}%"></i></div></div>`).join('')}` : `<p class="note" style="margin:0">Nessuna spesa in ${mLabel(M)}. ${Store.ro ? '' : 'Quando ne registri una scegli con quale conto è stata pagata, oppure “Di tasca di”.'}</p>`) + `</div>`;
+}
+function famWorthCard() {
+  const ym = curYM() > lastSnap() ? curYM() : lastSnap(), c = nwAt(ym), sh = [...(Fam.shares || [])].map(([u, x]) => ({ n: (famWho(u) || {}).n || 'Persona', ...x })), row = (n, v, s) => `<tr><td>${esc(n)}${s ? `<span class="sub">${s}</span>` : ''}</td><td>${eur0(v)}</td></tr>`, my = Fam.rec(Store.fam.id);
+  return `<div class="card"><div class="ch"><h3>Patrimonio di famiglia</h3></div>${sh.length ? `<table class="tbl">${row('In comune', isFinite(c) ? c : 0)}${sh.map(x => row(x.n, x.t, x.d ? 'aggiornato il ' + fmtShort(x.d) : '')).join('')}<tr class="tot"><td>Totale</td><td>${eur0((isFinite(c) ? c : 0) + sum(sh, x => x.t))}</td></tr></table>` : `<div class="num" style="font-size:24px;font-weight:600">${eur0(isFinite(c) ? c : 0)}</div><p class="note" style="margin:4px 0 0">Solo ciò che è in comune.</p>`}<p class="note" style="margin:10px 0 0">${my && my.show === 'tot' ? 'Stai mostrando il tuo totale: puoi smettere quando vuoi da Io › Famiglia.' : 'Ognuno decide se aggiungere il totale del proprio patrimonio, da Io › Famiglia. Si vede solo la cifra.'}</p></div>`;
+}
+/* ---------- figli ---------- */
+const DOW = ['lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato', 'domenica'];
+const pocketT = q => (q && q.amt > 0 ? `${eur(q.amt)} ${q.every === 'w' ? 'ogni ' + DOW[q.day - 1] : 'il ' + q.day + ' di ogni mese'}` : 'Senza paghetta');
+function famDueCard() {
+  if (Store.ro) return ''; const l = famKids().flatMap(p => kidDues(p).slice(-6).map(d => ({ p, d }))); if (!l.length) return '';
+  return `<div class="card"><div class="ch"><h3>Paghetta da dare</h3></div><div class="list">${l.map(({ p, d }) => `<div class="row"><div class="main1"><div class="t1" style="white-space:normal">${esc(p.name)} · ${eur(p.pocket.amt)}</div><div class="t2">${fmtDay(d)}</div></div><button class="btn sm" data-act="kid-skip" data-id="${esc(p.id)}" data-d="${d}">Salta</button><button class="btn sm primary" data-act="kid-pay" data-id="${esc(p.id)}" data-d="${d}">Data</button></div>`).join('')}</div></div>`;
+}
+function famKidsCard() {
+  const k = famKids(); if (!k.length) return Store.ro ? '' : `<div class="card"><div class="ch"><h3>Figli e paghetta</h3><button class="btn sm" data-act="kid-new">${ic('plus')}Aggiungi</button></div><p class="note" style="margin:0">Un salvadanaio per ogni figlio, senza che abbia un account. La paghetta si propone da sola nel giorno scelto.</p></div>`;
+  return `<div class="card"><div class="ch"><h3>Figli e paghetta</h3>${Store.ro ? '' : `<button class="btn sm" data-act="kid-new">${ic('plus')}Aggiungi</button>`}</div><div class="list">${k.map(p => { const b = kidBal(p), g = p.goal; return `<button class="row" data-act="kid-open" data-id="${esc(p.id)}"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${esc((p.name || '?')[0].toUpperCase())}</span><div class="main1"><div class="t1">${esc(p.name)}</div><div class="t2" style="white-space:normal">${pocketT(p.pocket)}</div>${g && g.amt > 0 ? `<div class="prog ${b >= g.amt ? 'good' : ''}" style="margin-top:6px"><i style="width:${Math.max(0, Math.min(100, b / g.amt * 100))}%"></i></div><div class="t2" style="white-space:normal">${esc(g.n)}: ${b >= g.amt ? 'raggiunto' : 'mancano ' + eur(g.amt - b)}</div>` : ''}</div><b class="num amt">${eur(b)}</b></button>`; }).join('')}</div></div>`;
+}
+const KID_K = { pay: 'Paghetta', skip: 'Paghetta saltata', gift: 'Regalo o aggiunta', spend: 'Ha speso' };
+function openKid(id) {
+  const p = famP(id); if (!p) return; MS_STATE = { kind: 'kid', id }; const b = kidBal(p), g = p.goal, nx = kidNext(p), L = (p.moves || []).slice().sort((a, b) => b.d.localeCompare(a.d) || (b.id > a.id ? 1 : -1)), wk = g && g.amt > b && p.pocket && p.pocket.amt > 0 ? Math.ceil((g.amt - b) / p.pocket.amt) : 0;
+  openModal(mhead(esc(p.name)) + `<div class="num" style="font-size:30px;font-weight:600">${eur(b)}</div><p class="note" style="margin:2px 0 12px">${pocketT(p.pocket)}${nx ? `. Prossima: ${fmtDay(nx)}` : ''}</p>` + (g && g.amt > 0 ? `<div class="prog ${b >= g.amt ? 'good' : ''}"><i style="width:${Math.max(0, Math.min(100, b / g.amt * 100))}%"></i></div><p class="note" style="margin:6px 0 14px">${esc(g.n)}: ${eur(b)} di ${eur(g.amt)}${b >= g.amt ? '. Obiettivo raggiunto.' : wk ? `. Con la paghetta ci arriva in circa ${wk} ${p.pocket.every === 'w' ? (wk === 1 ? 'settimana' : 'settimane') : wk === 1 ? 'mese' : 'mesi'}.` : ''}</p>` : '') +
+    (Store.ro ? '' : `<div class="toolbar"><button class="btn primary" data-act="kid-mv" data-k="spend">Ha speso</button><button class="btn" data-act="kid-mv" data-k="gift">Aggiungi soldi</button><button class="btn" data-act="kid-edit">Modifica</button></div>`) +
+    `<div class="list">${L.slice(0, 60).map(x => `<div class="row"><div class="main1"><div class="t1">${esc(x.n || KID_K[x.k] || '')}</div><div class="t2">${fmtDate(x.d)}${x.n ? ' · ' + KID_K[x.k] : ''}</div></div><span class="num amt ${x.m < 0 ? 'bad' : x.m > 0 ? 'good' : 'muted'}">${x.k === 'skip' ? '–' : sgn(x.m)}</span>${Store.ro ? '' : `<button class="iconbtn" data-act="kid-rm" data-i="${esc(x.id)}" aria-label="Elimina">${ic('x')}</button>`}</div>`).join('') || '<div class="empty">Ancora nessun movimento</div>'}</div>`);
+}
+function openKidEdit(id) {
+  const p = id ? famP(id) : null, q = (p && p.pocket) || { amt: '', every: 'w', day: 6, acc: '' }; MS_STATE = { kind: 'kidE', id: p ? id : '' }; const accs = S.meta.accounts.filter(a => !a.archived && (a.kind === 'liq' || a.kind === 'mem'));
+  openModal(mhead(p ? 'Modifica ' + esc(p.name) : 'Nuovo figlio') + `<div class="form">${field('kd-n', 'Nome', inp('kd-n', p ? p.name : '', 'data-autofocus maxlength="30" autocomplete="off"'))}<div class="frow">${field('kd-a', 'Paghetta (€)', inp('kd-a', q.amt ? String(q.amt).replace('.', ',') : '', 'inputmode="decimal" placeholder="Vuoto se non c’è"'))}${field('kd-e', 'Ogni', `<select id="kd-e">${opt('w', 'Settimana', q.every !== 'm')}${opt('m', 'Mese', q.every === 'm')}</select>`)}</div>` +
+    `<div class="field" id="kd-wf">${`<label for="kd-w">Giorno</label><select id="kd-w">${DOW.map((d, i) => opt(i + 1, d[0].toUpperCase() + d.slice(1), q.every !== 'm' && q.day === i + 1)).join('')}</select>`}</div><div class="field" id="kd-mf"><label for="kd-m">Giorno del mese</label><input id="kd-m" inputmode="numeric" value="${q.every === 'm' ? q.day : 1}"></div>` +
+    field('kd-c', 'Quando la segni come data', `<select id="kd-c">${accs.map((a, i) => opt(a.id, 'Registra la spesa da: ' + a.name, q.acc ? q.acc === a.id : !i)).join('')}${opt('no', 'Non registrare la spesa', q.acc === 'no')}</select>`) +
+    `<div class="frow">${field('kd-g', 'Sta risparmiando per', inp('kd-g', p && p.goal ? p.goal.n : '', 'maxlength="40" placeholder="Facoltativo" autocomplete="off"'))}${field('kd-ga', 'Quanto serve (€)', inp('kd-ga', p && p.goal && p.goal.amt ? String(p.goal.amt).replace('.', ',') : '', 'inputmode="decimal"'))}</div>${p ? '' : field('kd-s', 'Ha già da parte (€)', inp('kd-s', '', 'inputmode="decimal" placeholder="0"'))}</div>` +
+    mfoot(p ? `<button class="btn danger" data-act="kid-del">${ic('trash')}Elimina</button>` : '', '<button class="btn primary" data-act="kid-save">Salva</button>')); kidEvery();
+}
+function kidEvery() { const m = val('kd-e') === 'm'; $('#kd-wf').hidden = m; $('#kd-mf').hidden = !m; }
+function kidSave() {
+  const n = val('kd-n').trim(); if (!n) return toast('Scrivi il nome'); const amt = eurNum(val('kd-a')), ev = val('kd-e') === 'm' ? 'm' : 'w', day = ev === 'm' ? Math.round(num(val('kd-m'))) : +val('kd-w'); if (val('kd-a').trim() && !(amt >= 0)) return toast('Controlla l’importo della paghetta'); if (ev === 'm' && !(day >= 1 && day <= 31)) return toast('Il giorno del mese va da 1 a 31');
+  const F = S.meta.fam; let p = MS_STATE.id ? famP(MS_STATE.id) : null; const isNew = !p; if (!p) { p = { id: 'k-' + uid(), name: n, kind: 'child', moves: [] }; F.people.push(p); }
+  const o = p.pocket, same = o && o.every === ev && o.day === day && o.amt > 0; p.name = n; p.pocket = amt > 0 ? { amt: round2(amt), every: ev, day, from: same ? o.from : todayStr(), acc: val('kd-c') } : null;
+  const g = val('kd-g').trim(), ga = eurNum(val('kd-ga')); p.goal = g && ga > 0 ? { n: g, amt: round2(ga) } : null; if (isNew) { const s = eurNum(val('kd-s')); if (s > 0) p.moves.push({ id: uid(), d: todayStr(), m: round2(s), k: 'gift', n: 'Già da parte' }); }
+  commitMeta(); closeModal(); toastOk('Salvato');
+}
+/* ---------- persone e accessi ---------- */
+function famPeopleCard(F, me, adm, ro) {
+  const R = Store.fam.arch ? {} : (Fam.doc && Fam.doc.roles) || {}, rows = [];
+  for (const u of Object.keys(R)) { const w = famWho(u), p = F.people.find(x => x.uid === u); rows.push(`<button class="row" data-act="fm-per" data-u="${esc(u)}"><div class="main1"><div class="t1">${esc(p ? p.name : w ? w.n : '…')}${u === me ? ' (tu)' : ''}</div><div class="t2">${FAM_ROLE[R[u]]}${w && w.e ? ' · ' + esc(w.e) : ''}</div></div>${ic('right')}</button>`); }
+  for (const p of F.people) if (p.kind === 'adult' && !(p.uid && R[p.uid])) rows.push(`<button class="row" data-act="fm-per" data-p="${esc(p.id)}"><div class="main1"><div class="t1">${esc(p.name)}</div><div class="t2">${famNow(p) ? 'Non usa l’app' : 'Non partecipa più' + ((p.on || []).at(-1)?.t ? ' dal ' + fmtDate(p.on.at(-1).t) : '')}</div></div>${ic('right')}</button>`);
+  const inv = (adm && Fam.invs) || [];
+  return `<div class="card"><div class="ch"><h3>Persone</h3>${adm ? `<button class="btn sm primary" data-act="fm-inv">${ic('plus')}Invita</button>` : ''}</div><div class="list">${rows.join('')}</div>` +
+    (inv.length ? `<div class="lab" style="margin:14px 0 2px">Inviti in attesa</div><div class="list">${inv.map(i => `<div class="row"><div class="main1"><div class="t1">${esc(i.email)}</div><div class="t2">${FAM_ROLE[i.role] || ''} · scade il ${fmtShort(new Date(i.exp).toISOString().slice(0, 10))}</div></div><button class="btn sm" data-act="fm-uninv" data-id="${esc(i.id)}">Annulla</button></div>`).join('')}</div>` : '') +
+    (Store.fam.arch ? '' : `<div class="toolbar" style="margin:14px 0 0">${ro ? '' : '<button class="btn" data-act="fm-adult">Aggiungi chi non usa l’app</button><button class="btn" data-act="fm-name">Cambia nome</button>'}<button class="btn danger" data-act="fm-leave">${Object.keys(R).length === 1 ? 'Chiudi la famiglia' : 'Esci dalla famiglia'}</button></div>`) + `</div>`;
+}
+function openInvite(pid) {
+  const free = famAdults().filter(p => !p.uid && famNow(p)); MS_STATE = { kind: 'faminvite' };
+  openModal(mhead('Invita una persona') + `<div class="form">${field('fi-e', 'La sua email di Google', inp('fi-e', '', 'type="email" inputmode="email" data-autofocus autocomplete="off" autocapitalize="none" placeholder="nome@gmail.com"'))}${field('fi-r', 'Che cosa può fare', `<select id="fi-r">${['edit', 'view', 'admin'].map(k => opt(k, `${FAM_ROLE[k]}: ${FAM_ROLE_T[k]}`, k === 'edit')).join('')}</select>`)}${free.length ? field('fi-p', 'Chi è', `<select id="fi-p">${opt('', 'Una persona nuova', !pid)}${free.map(p => opt(p.id, p.name + ', già nell’elenco', pid === p.id)).join('')}</select>`) : ''}<p class="note" style="margin:0">Vedrà anche tutto lo storico della famiglia. L’invito vale 7 giorni e si usa una volta sola, con quell’email.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn primary" data-act="fi-go">Crea l’invito</button>'));
+}
+function inviteGo() {
+  const e = val('fi-e').trim().toLowerCase(), r = val('fi-r'), p = $('#fi-p') ? val('fi-p') : ''; if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(e)) return Gate.msg('Controlla l’email.'); if ([...(Fam.who || new Map()).values()].some(w => String(w.e).toLowerCase() === e)) return Gate.msg('Questa persona fa già parte della famiglia.');
+  if (Object.keys(Fam.doc.roles).length >= 10) return Gate.msg('Si può arrivare a 10 persone.');
+  Gate.work('Preparo l’invito…', async () => {
+    const url = await Fam.invite(e, r, p); Fam.shares = null; MS_STATE = { kind: 'famlink', url, e };
+    openModal(mhead('Invito pronto') + `<p class="fg2" style="margin:0 0 12px">Per <b>${esc(e)}</b>. Fai inquadrare il codice, oppure manda il link in privato: chi lo apre deve entrare con quell’email.</p><div class="qrw">${qrSvg(url)}</div><div class="field" style="margin-top:14px"><label for="fi-u">Link</label><input id="fi-u" readonly value="${esc(url)}"></div><p class="note">Il link contiene la chiave della famiglia: non pubblicarlo. Non viene conservato, quindi se lo perdi creane un altro.</p>` + mfoot('', `${navigator.share ? '<button class="btn" data-act="fi-share">Condividi</button>' : ''}<button class="btn primary" data-act="fi-copy">Copia il link</button>`));
+  });
+}
+function openPerson(u, pid) {
+  const F = famData(), p = pid ? famP(pid) : F.people.find(x => x.uid === u), w = u ? famWho(u) : null, me = Fam.me(), adm = Fam.role() === 'admin', role = u ? Fam.doc.roles[u] : '', n = p ? p.name : w ? w.n : ''; if (!p && !w) return; MS_STATE = { kind: 'famper', u: u || '', pid: p ? p.id : '' };
+  const last = u && role === 'admin' && Object.values(Fam.doc.roles).filter(r => r === 'admin').length === 1, B = p && p.kind === 'adult' ? famBal()[p.id] : null;
+  openModal(mhead(esc(n)) + `<div class="form">${w && w.e ? `<p class="note" style="margin:0">${esc(w.e)}</p>` : ''}${p && !Store.ro ? field('fp-n', 'Nome', inp('fp-n', p.name, 'maxlength="30" autocomplete="off"')) : ''}` +
+    (u && adm ? field('fp-r', 'Che cosa può fare', `<select id="fp-r" ${last ? 'disabled' : ''}>${['admin', 'edit', 'view'].map(k => opt(k, `${FAM_ROLE[k]}: ${FAM_ROLE_T[k]}`, k === role)).join('')}</select>${last ? '<p class="note" style="margin:6px 0 0">Per cambiarlo, prima fai gestire la famiglia anche a un’altra persona.</p>' : ''}`) : u ? `<p style="margin:0">${FAM_ROLE[role]}: ${FAM_ROLE_T[role]}.</p>` : `<p class="note" style="margin:0">${p && famNow(p) ? 'Non usa l’app, ma partecipa alle spese.' : 'Non partecipa più alle spese.'}</p>`) +
+    (B && Math.abs(B.diff) >= 0.01 ? `<p style="margin:0">${B.diff > 0 ? 'Deve riavere' : 'Deve ancora mettere'} <b>${eur(Math.abs(B.diff))}</b>.</p>` : '') + `<p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` +
+    mfoot((u && adm && u !== me ? '<button class="btn danger" data-act="fp-rm">Togli dalla famiglia</button>' : !u && p && !Store.ro ? (famNow(p) ? `<button class="btn" data-act="fp-off">Non partecipa più</button>${adm ? '<button class="btn" data-act="fp-inv">Invita</button>' : ''}` : '<button class="btn" data-act="fp-on">Partecipa di nuovo</button>') : ''), Store.ro ? '<button class="btn primary" data-act="close">Chiudi</button>' : '<button class="btn primary" data-act="fp-save">Salva</button>'));
+}
+function personSave() {
+  const s = MS_STATE, p = s.pid ? famP(s.pid) : null, n = $('#fp-n') ? val('fp-n').trim() : ''; if (p && $('#fp-n')) { if (!n) return Gate.msg('Scrivi il nome.'); if (n !== p.name) { p.name = n; famAcc(); commitMeta(); } }
+  const r = $('#fp-r') && !$('#fp-r').disabled ? val('fp-r') : ''; if (!s.u || !r || r === Fam.doc.roles[s.u]) { closeModal(); return toastOk('Salvato'); }
+  Gate.work('Cambio il permesso…', async () => { await Fam.setRole(s.u, r); closeModal(); toast('Permesso aggiornato'); });
+}
+function openRemove() {
+  const u = MS_STATE.u, w = famWho(u), p = famData().people.find(x => x.uid === u), B = p ? famBal()[p.id] : null; MS_STATE = { kind: 'famrm', u };
+  openModal(mhead(`Togliere ${esc(p ? p.name : w ? w.n : '')}?`) + `<p class="fg2">Conserva una copia di sola lettura di quello che c’è fino a oggi. Dei dati nuovi non vedrà più nulla: per chi resta la chiave cambia subito.</p>${B && Math.abs(B.diff) >= 0.01 ? `<div class="banner" style="margin:0 0 12px">${ic('alert')}<span>Tra voi c’è ancora un conto aperto: ${B.diff > 0 ? 'deve riavere' : 'deve mettere'} <b>${eur(Math.abs(B.diff))}</b>.</span></div>` : ''}<p class="note" id="gmsg" role="alert"></p>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn danger" data-act="fp-rmgo">Togli</button>'));
+}
+function openLeave() {
+  const R = Fam.doc ? Fam.doc.roles : {}, me = Fam.me(), only = Object.keys(R).length === 1, adm = R[me] === 'admin' && Object.values(R).filter(r => r === 'admin').length === 1, p = famData().people.find(x => x.uid === me), B = p ? famBal()[p.id] : null; MS_STATE = { kind: 'famleave' };
+  if (!only && adm) return openModal(mhead('Prima scegli chi gestisce') + '<p class="fg2">Sei l’unica persona che gestisce la famiglia. Tocca un’altra persona nell’elenco, imposta <b>Gestisce</b> e poi esci.</p>' + mfoot('', '<button class="btn primary" data-act="close">Ho capito</button>'));
+  openModal(mhead(only ? 'Chiudere la famiglia?' : `Uscire da ${esc(Store.fam.name)}?`) + `<p class="fg2">${only ? 'Lo spazio in comune viene eliminato dal server. Ti resta una copia di sola lettura con tutto quello che c’è fino a oggi.' : 'Ti resta una copia di sola lettura con tutto quello che c’è fino a oggi. I dati nuovi non li vedrai più, e per rientrare servirà un altro invito.'}</p>${B && Math.abs(B.diff) >= 0.01 ? `<div class="banner" style="margin:0 0 12px">${ic('alert')}<span>Hai ancora un conto aperto: ${B.diff > 0 ? 'devi riavere' : 'devi mettere'} <b>${eur(Math.abs(B.diff))}</b>.</span></div>` : ''}<p class="note" id="gmsg" role="alert"></p>` + mfoot('<button class="btn" data-act="close">Annulla</button>', `<button class="btn danger" data-act="fm-leavego">${only ? 'Chiudi la famiglia' : 'Esci'}</button>`));
+}
+function openQuote() {
+  const s = famShares(todayStr()), l = famAdults().filter(famNow), cust = !!famData().quote.filter(x => !x.d || x.d <= todayStr()).sort((a, b) => (a.d || '').localeCompare(b.d || '')).at(-1)?.s, any = famData().quote.length; MS_STATE = { kind: 'famquote' };
+  openModal(mhead('Come dividete le spese') + `<div class="form"><p class="note" style="margin:0">Parti uguali, oppure in proporzione: per esempio 60 e 40 se uno guadagna di più.</p>${l.map(p => `<div class="fqr"><label for="fq-${esc(p.id)}">${esc(p.name)}</label><input id="fq-${esc(p.id)}" data-q="${esc(p.id)}" inputmode="decimal" value="${String(round2((s[p.id] || 0) * 100)).replace('.', ',')}"><span>%</span></div>`).join('')}${field('fq-d', 'Valgono dal', `<input id="fq-d" type="date" value="${any ? todayStr() : ''}">`)}<p class="note" style="margin:0">Lascia vuota la data per applicarle anche a tutto lo storico.</p></div>` + mfoot(cust ? '<button class="btn" data-act="fq-eq">Parti uguali</button>' : '', '<button class="btn primary" data-act="fq-save">Salva</button>'));
+}
+function quoteSave(eq) {
+  const d = val('fq-d'), o = {}; let t = 0; if (!eq) { for (const i of $$('[data-q]')) { const n = num(i.value); if (!(n >= 0)) return toast('Controlla le percentuali'); o[i.dataset.q] = round2(n); t += n; } if (Math.abs(t - 100) > 0.5) return toast(`Le quote devono fare 100: adesso fanno ${dec(t, 1)}`); }
+  const q = S.meta.fam.quote; S.meta.fam.quote = [...q.filter(x => d && x.d !== d && (x.d || '') < d), { id: uid(), d: d || '', s: eq ? null : o }]; commitMeta(); closeModal(); toastOk('Quote salvate');
+}
+/* riepilogo in Panoramica, dentro la famiglia */
+function famTop() {
+  const s = famSettle(), n = Store.ro ? 0 : kidDueAll(), nm = id => esc(famP(id)?.name || '?'); if (!s.length && !n) return '';
+  return `<button class="card famtop" data-act="nav" data-v="family">${ic('family')}<span>${s.length ? `<b>${nm(s[0].from)}</b> deve ${eur(s[0].m)} a <b>${nm(s[0].to)}</b>${s.length > 1 ? ` e altri ${s.length - 1}` : ''}` : ''}${s.length && n ? '. ' : ''}${n ? (n === 1 ? '1 paghetta da dare' : n + ' paghette da dare') : ''}</span>${ic('right')}</button>`;
+}
+{ const h0 = VIEWS.home, a0 = VIEWS.accounts;
+  VIEWS.home = () => (Store.fam ? famTop() : '') + h0();
+  VIEWS.accounts = () => { const l = Store.fam ? famAdults() : []; return a0() + (l.length ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>Di tasca propria</h3><button class="btn sm" data-act="nav" data-v="family">Conti tra voi</button></div><p class="note" style="margin:-4px 0 8px">Soldi messi da ciascuno per tutti. Non fanno parte del totale.</p><div class="list">${l.map(p => { const v = -(allBalances()[memId(p)] || 0); return `<div class="row"><div class="main1"><div class="t1">${esc(p.name)}</div></div><span class="num amt">${eur(v)}</span></div>`; }).join('')}</div></div>` : ''); };
+}
+/* conti nel modulo del movimento: in Famiglia divisi tra comuni e "di tasca di" */
+function accSel(accs, sel) {
+  const o = l => l.map(a => opt(a.id, a.name, a.id === sel)).join(''); if (!Store.fam) return o(accs); const off = new Set(famAdults().filter(p => !famNow(p)).map(memId)), m = accs.filter(a => a.kind === 'mem' && (!off.has(a.id) || a.id === sel)), c = accs.filter(a => a.kind !== 'mem');
+  return m.length ? `<optgroup label="In comune">${o(c)}</optgroup><optgroup label="Di tasca propria">${o(m)}</optgroup>` : o(c);
+}
+
+/* ---------- controllo dei dati importati ---------- */
+function famClean(f) {
+  if (!isObj(f)) return undefined; const str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : ''), idOk = v => typeof v === 'string' && /^[\w-]{1,80}$/.test(v) && safeKey(v), dd = v => (RE_D.test(v || '') ? v : ''), n2 = v => (typeof v === 'number' && isFinite(v) && Math.abs(v) < 1e9 ? round2(v) : 0), seen = new Set(), people = [];
+  for (const p of (Array.isArray(f.people) ? f.people : []).filter(isObj)) {
+    if (!idOk(p.id) || seen.has(p.id) || people.length >= 30) continue; seen.add(p.id); const o = { id: p.id, name: str(p.name, 30) || 'Persona', kind: p.kind === 'child' ? 'child' : 'adult' };
+    if (o.kind === 'adult') { if (idOk(p.uid)) o.uid = p.uid; o.on = (Array.isArray(p.on) ? p.on : []).filter(isObj).slice(0, 50).map((i, k) => ({ id: String(k + 1), f: dd(i.f), t: dd(i.t) })); if (!o.on.length) o.on = [{ id: '1', f: '', t: '' }]; }
+    else {
+      const q = p.pocket, w = q && q.every === 'm' ? 31 : 7; o.pocket = isObj(q) && n2(q.amt) > 0 && Number.isInteger(+q.day) && +q.day >= 1 && +q.day <= w && dd(q.from) ? { amt: n2(q.amt), every: q.every === 'm' ? 'm' : 'w', day: +q.day, from: q.from, acc: str(q.acc, 80) } : null; o.goal = isObj(p.goal) && n2(p.goal.amt) > 0 ? { n: str(p.goal.n, 40) || 'Obiettivo', amt: n2(p.goal.amt) } : null;
+      const ms = new Set(); o.moves = (Array.isArray(p.moves) ? p.moves : []).filter(x => isObj(x) && idOk(x.id) && !ms.has(x.id) && ms.add(x.id) && dd(x.d) && KID_K[x.k]).map(x => ({ id: x.id, d: x.d, m: n2(x.m), k: x.k, n: str(x.n, 80), ...(dd(x.due) ? { due: x.due } : {}), ...(idOk(x.tx) ? { tx: x.tx } : {}) }));
+    }
+    people.push(o);
+  }
+  const quote = (Array.isArray(f.quote) ? f.quote : []).filter(isObj).slice(0, 100).map((q, i) => ({ id: idOk(q.id) ? q.id : 'q' + i, d: dd(q.d), s: isObj(q.s) ? Object.fromEntries(Object.entries(q.s).filter(([k, v]) => seen.has(k) && typeof v === 'number' && v >= 0 && v <= 1000)) : null }));
+  return { name: str(f.name, 40), people, quote };
+}
+/* dopo un'importazione: le famiglie di cui faccio parte e le persone dello spazio aperto non si perdono mai */
+function famAfterImport(fams, fam) {
+  const s = S.meta.settings; if (!Store.fam) { if (fams) s.fams = fams; else delete s.fams; delete S.meta.fam; for (const a of S.meta.accounts) if (a.kind === 'mem') a.kind = 'alt'; return; }
+  const inc = S.meta.fam, cur = fam || { name: Store.fam.name, people: [], quote: [] }; delete s.fams; if (inc && inc !== cur) { for (const p of inc.people) if (!cur.people.some(x => x.id === p.id)) { delete p.uid; cur.people.push(p); } if (!cur.quote.length) cur.quote = inc.quote; } S.meta.fam = cur; famAcc();
+}
+
+function famRegister() {
+  Fam.takeLink(); window.addEventListener('hashchange', () => { Fam.takeLink(); if (Fam.link && !Store.closed && S.ready && !S.stale) Fam.invited(); });
+  const per = u => famData().people.find(p => p.uid === u);
+  Object.assign(ACT, {
+    'fm-go': el => { const id = el.dataset.id; if (!id) return Fam.home(); if (Store.fam && Store.fam.id === id && !Store.fam.arch) return; Fam.go(id, el.dataset.v); },
+    'fm-new': () => { MS_STATE = { kind: 'famnew' }; const n = (Fb.auth.currentUser && Fb.auth.currentUser.displayName || '').split(' ')[0]; openModal(mhead('Crea una famiglia') + `<div class="form">${field('fm-n', 'Nome', inp('fm-n', '', 'data-autofocus maxlength="30" autocomplete="off" placeholder="Es. Casa nostra"'))}${field('fm-me', 'Il tuo nome, come lo vedono gli altri', inp('fm-me', n, 'maxlength="30" autocomplete="off"'))}<p class="note" style="margin:0">Parte vuota, con un conto comune e le categorie di casa. Poi inviti gli altri, se vuoi.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn primary" data-act="fm-create">Crea</button>')); },
+    'fm-create': () => { const n = val('fm-n').trim(), m = val('fm-me').trim(); if (!n) return Gate.msg('Scrivi un nome per la famiglia.'); if (!m) return Gate.msg('Scrivi il tuo nome.'); if (Fam.list().filter(f => !f.left && !f.lost).length >= 5) return Gate.msg('Puoi far parte di 5 famiglie al massimo.'); Gate.work('Preparo lo spazio…', () => Fam.create(n, m)); },
+    'fm-paste': () => { MS_STATE = { kind: 'fampaste' }; openModal(mhead('Ho ricevuto un invito') + `<div class="form">${field('fm-l', 'Incolla qui il link', inp('fm-l', '', 'data-autofocus autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://…"'))}<p class="note" style="margin:0">Funziona solo se sei entrato con l’email a cui è destinato: adesso usi <b>${esc(Store.email)}</b>.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('', '<button class="btn primary" data-act="fm-open">Apri l’invito</button>')); },
+    'fm-open': () => { const m = FAM_RE.exec(val('fm-l')); if (!m) return Gate.msg('Il link non è completo: copialo di nuovo per intero.'); Fam.link = m.slice(1); closeModal(); Fam.invited(); },
+    'fm-join': () => { const n = val('fm-me').trim(); if (!n) return Gate.msg('Scrivi il tuo nome.'); Gate.work('Entro…', () => Fam.join(n)); },
+    'fm-drop': el => arm(el, async () => { const id = el.dataset.id; try { await withTimeout(Fam.dropCopy(id), 60000); settings().fams = settings().fams.filter(f => f.id !== id); commitMeta(); try { const k = Store.uid + '/~' + id; await Local.wipe(k); await Local.wipe(k + '~'); } catch (e) { } toastOk('Copia eliminata'); } catch (e) { toast('Copia non eliminata: ' + fbMsg(e)); } }),
+    'fm-forget': el => arm(el, () => { settings().fams = settings().fams.filter(f => f.id !== el.dataset.id); commitMeta(); }),
+    'fm-skip': el => { const f = Fam.rec(el.dataset.id), bal = allBalances(); MS_STATE = { kind: 'famskip', id: f.id }; openModal(mhead('Conti da non contare') + `<p class="note" style="margin:0 0 10px">Spunta quelli che sono già nella famiglia o che vuoi tenere fuori dal totale mostrato.</p><div class="form">${S.meta.accounts.filter(a => !a.archived).map(a => `<label class="toggle"><input type="checkbox" class="fsk" value="${esc(a.id)}" ${(f.skip || []).includes(a.id) ? 'checked' : ''}>${esc(a.name)} · ${eur(bal[a.id] || 0)}</label>`).join('')}</div>` + mfoot('', '<button class="btn primary" data-act="fm-skipok">Salva</button>')); },
+    'fm-skipok': () => { const f = settings().fams.find(x => x.id === MS_STATE.id); f.skip = $$('.fsk').filter(i => i.checked).map(i => i.value); commitMeta(); closeModal(); toastOk('Salvato'); famPub(f); },
+    'fm-inv': () => openInvite(), 'fi-go': inviteGo, 'fi-copy': async () => { try { await navigator.clipboard.writeText(MS_STATE.url); toast('Link copiato'); } catch (e) { const i = $('#fi-u'); i.focus(); i.select(); toast('Copia il link selezionato'); } }, 'fi-share': () => navigator.share({ title: 'DIOTTRA', text: `Ti invito nel nostro spazio famiglia su DIOTTRA. Entra con ${MS_STATE.e}.`, url: MS_STATE.url }).catch(() => { }),
+    'fm-uninv': el => arm(el, async () => { try { const b = Fb.F.writeBatch(Fb.db); b.delete(Fam.ref(Store.fam.id, 'invites/' + el.dataset.id)); await withTimeout(b.commit(), 15000); Fam.invs = Fam.invs.filter(i => i.id !== el.dataset.id); render(); toast('Invito annullato'); } catch (e) { toast('Non riuscito: ' + fbMsg(e)); } }),
+    'fm-per': el => openPerson(el.dataset.u, el.dataset.p), 'fp-save': personSave, 'fp-rm': openRemove, 'fp-rmgo': () => { const u = MS_STATE.u; Gate.work('Preparo la sua copia e cambio la chiave…', async () => { await Fam.remove(u); closeModal(); toast('Fatto: chi resta ha una chiave nuova'); }); },
+    'fp-off': el => arm(el, () => { const p = famP(MS_STATE.pid); for (const i of p.on) if (!i.t) i.t = todayStr(); commitMeta(); closeModal(); toastOk('Salvato'); }), 'fp-on': () => { const p = famP(MS_STATE.pid); p.on.push({ id: String(p.on.length + 1), f: todayStr(), t: '' }); famQuoteReset(); commitMeta(); closeModal(); toastOk('Salvato'); }, 'fp-inv': () => openInvite(MS_STATE.pid),
+    'fm-adult': () => { MS_STATE = { kind: 'famadult' }; openModal(mhead('Aggiungi chi non usa l’app') + `<div class="form">${field('fa-n', 'Nome', inp('fa-n', '', 'data-autofocus maxlength="30" autocomplete="off"'))}<p class="note" style="margin:0">Partecipa alle spese e ai conti tra voi, ma li registri tu. Potrai invitarlo in seguito.</p></div>` + mfoot('', '<button class="btn primary" data-act="fa-go">Aggiungi</button>')); },
+    'fa-go': () => { const n = val('fa-n').trim(); if (!n) return toast('Scrivi il nome'); S.meta.fam.people.push({ id: 'a-' + uid(), name: n, kind: 'adult', on: [{ id: '1', f: allTx().length ? todayStr() : '', t: '' }] }); famQuoteReset(); famAcc(); commitMeta(); closeModal(); toastOk('Persona aggiunta'); },
+    'fm-name': () => { MS_STATE = { kind: 'famname' }; openModal(mhead('Nome della famiglia') + `<div class="form">${field('fn-n', 'Nome', inp('fn-n', famData().name || Store.fam.name, 'data-autofocus maxlength="30" autocomplete="off"'))}</div>` + mfoot('', '<button class="btn primary" data-act="fn-go">Salva</button>')); }, 'fn-go': () => { const n = val('fn-n').trim(); if (!n) return toast('Scrivi un nome'); S.meta.fam.name = n; commitMeta(); closeModal(); toastOk('Nome salvato'); },
+    'fm-leave': openLeave, 'fm-leavego': () => Gate.work('Preparo la tua copia…', () => Fam.leave()),
+    'fm-quote': openQuote, 'fq-save': () => quoteSave(), 'fq-eq': () => quoteSave(true),
+    'fm-settle': el => openTx(null, { t: 't', a: 'mem-' + el.dataset.f, to: 'mem-' + el.dataset.t, m: String(el.dataset.m).replace('.', ','), ds: 'Rimborso tra noi' }),
+    'kid-new': () => openKidEdit(), 'kid-open': el => openKid(el.dataset.id), 'kid-edit': () => openKidEdit(MS_STATE.id), 'kid-save': kidSave,
+    'kid-del': el => arm(el, () => { S.meta.fam.people = famData().people.filter(p => p.id !== MS_STATE.id); commitMeta(); closeModal(); toastOk('Eliminato. Le spese già registrate restano'); }),
+    'kid-pay': el => { const p = famP(el.dataset.id); kidPay(p, el.dataset.d); commitMeta(); toastOk('Paghetta registrata'); }, 'kid-skip': el => { kidPay(famP(el.dataset.id), el.dataset.d, true); commitMeta(); toastOk('Saltata'); },
+    'kid-mv': el => { const id = MS_STATE.id, k = el.dataset.k; MS_STATE = { kind: 'kidmv', id, k }; openModal(mhead(k === 'spend' ? 'Ha speso' : 'Aggiungi soldi') + `<div class="form">${field('km-a', 'Importo (€)', '<input id="km-a" class="amount" inputmode="decimal" placeholder="0,00" data-autofocus autocomplete="off">')}<div class="frow">${field('km-d', 'Data', `<input id="km-d" type="date" value="${todayStr()}">`)}${field('km-n', 'Per che cosa', inp('km-n', '', 'maxlength="80" autocomplete="off"'))}</div><p class="note" style="margin:0">${k === 'spend' ? 'Esce solo dal suo salvadanaio: per la famiglia la spesa era già la paghetta.' : 'Entra solo nel suo salvadanaio, per esempio un regalo dei nonni.'}</p></div>` + mfoot('', '<button class="btn primary" data-act="kid-mvok">Salva</button>')); },
+    'kid-mvok': () => { const s = MS_STATE, a = eurNum(val('km-a')), p = famP(s.id); if (!(a > 0)) return toast('Inserisci un importo maggiore di zero'); (p.moves ||= []).push({ id: uid(), d: RE_D.test(val('km-d')) ? val('km-d') : todayStr(), m: round2(s.k === 'spend' ? -a : a), k: s.k, n: val('km-n').trim() }); commitMeta(); openKid(s.id); toastOk('Salvato'); },
+    'kid-rm': el => arm(el, () => { const id = MS_STATE.id, p = famP(id), x = p.moves.find(m => m.id === el.dataset.i); p.moves = p.moves.filter(m => m !== x); if (x && x.tx) deleteTx(x.tx); commitMeta(); openKid(id); toastOk('Eliminato'); })
+  });
+  const edit0 = ACT['edit-acc']; ACT['edit-acc'] = (el, e) => { const a = acct(el.dataset.id); if (a && a.kind === 'mem' && Store.fam) return goView('family'); edit0(el, e); };
+  Object.assign(CHG, { 'fm-show': el => { const f = settings().fams.find(x => x.id === el.dataset.id); f.show = el.checked ? 'tot' : 'none'; commitMeta(); famPub(f); } });
+  document.addEventListener('change', e => { if (e.target.id === 'kd-e') kidEvery(); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; const k = { 'fm-n': 'fm-create', 'fm-l': 'fm-open', 'fi-e': 'fi-go', 'fa-n': 'fa-go', 'fn-n': 'fn-go' }[e.target.id]; if (k) { e.preventDefault(); ACT[k](e.target); } });
+}
+/* manda subito alla famiglia la scelta appena fatta */
+async function famPub(f) { const st = Store; try { const d = await Fam.get(f.id); if (Store !== st || !d || !d.roles[st.uid]) return; await Fam.publish(f, d, await Fam.ring(f, d.wraps[st.uid])); } catch (e) { toast('La famiglia lo vedrà alla prossima apertura'); } }
+
 function recvRegister() {
-  invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
+  famRegister(); invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
   Object.assign(ACT, {
     'rc-tab': el => { UI.rcTab = el.dataset.v; render(); },
     'rc-new': () => openRecv(null),
@@ -5100,7 +5645,7 @@ function txForm() {
   const accs = S.meta.accounts.filter(a => !a.archived || a.id === o.a || a.id === o.to);
   const last = Store.prefs.lastacc;
   const selA = g('a', accs.find(a => a.id === last) ? last : (accs.find(a => a.id === 'banca') || accs[0])?.id);
-  const accOpts = sel => accs.map(a => opt(a.id, a.name, a.id === sel)).join('');
+  const accOpts = sel => accSel(accs, sel);
   const selTo = g('to', accs.find(a => a.id !== selA)?.id);
   let catSel = '';
   if (t !== 't') {
@@ -5112,7 +5657,7 @@ function txForm() {
   const body = `<div class="form">
     <div class="seg full" role="group" aria-label="Tipo">${[['e', 'Spesa'], ['i', 'Entrata'], ['t', 'Trasferimento']].map(([k, l]) => `<button type="button" data-act="tx-type" data-v="${k}" aria-pressed="${t === k}">${l}</button>`).join('')}</div>
     ${field('tx-amt', 'Importo (€)', `<input id="tx-amt" class="amount" inputmode="decimal" placeholder="0,00" value="${esc(d.m !== undefined ? d.m : (o.m !== undefined ? String(o.m).replace('.', ',') : ''))}" data-autofocus autocomplete="off">`)}
-    <div class="frow">${field('tx-date', 'Data', `<input id="tx-date" type="date" value="${esc(g('d', todayStr()))}">`)}${field('tx-acc', t === 't' ? 'Da conto' : 'Conto', `<select id="tx-acc">${accOpts(selA)}</select>`)}</div>
+    <div class="frow">${field('tx-date', 'Data', `<input id="tx-date" type="date" value="${esc(g('d', todayStr()))}">`)}${field('tx-acc', t === 't' ? 'Da conto' : Store.fam && t === 'e' ? 'Pagata con' : 'Conto', `<select id="tx-acc">${accOpts(selA)}</select>`)}</div>
     ${t === 't' ? field('tx-to', 'A conto', `<select id="tx-to">${accOpts(selTo)}</select>`) : catSel}
     ${t === 't' && o.cov ? (() => { const cc = cardList().find(c => c.debt === o.a && c.card === o.to); return cc ? `<div class="card" style="background:var(--surface2);padding:12px"><div class="note" style="margin:0 0 8px">Questa è una ricarica della carta: ${o.cov.length - (o.skip || []).length} movimenti collegati.</div><button type="button" class="btn sm" data-act="card-links" data-id="${esc(cc.id)}" data-r="${esc(o.id)}">${ic('edit')}Modifica i movimenti collegati</button></div>` : ''; })() : ''}
     ${t === 't' && !s.old ? '<div id="tx-rl" hidden></div>' : ''}
@@ -5124,7 +5669,7 @@ function txForm() {
     ${field('tx-n', 'Note', `<textarea id="tx-n" placeholder="Dettagli aggiuntivi">${esc(g('n', ''))}</textarea>`)}
   </div>` + mfoot(s.old ? `<button class="btn danger" data-act="tx-del">${ic('trash')}Elimina</button>` : '', (s.old ? `<button class="btn" data-act="tx-dup">${ic('copy')}Duplica</button>` : `<button class="btn" data-act="tx-save-new">Salva e nuovo</button>`) + `<button class="btn primary" data-act="tx-save">Salva</button>`);
   setTimeout(() => { refreshTags(); advNote(); subDraw(); icoDraw(); txRlHint(); }, 0);
-  return mhead(s.old ? 'Modifica movimento' : 'Nuovo movimento') + body;
+  return mhead(s.old ? 'Modifica movimento' : Store.fam ? 'Nuovo in ' + esc(Store.fam.name) : 'Nuovo movimento') + body;
 }
 function txSave(again) {
   txReadDraft(); const s = MS_STATE, t = s.t, dr = s.draft;
@@ -5395,7 +5940,9 @@ const Gate = {
   },
   /* controllo silenzioso delle copie, quando c'è già il permesso */
   async healSoon() { try { await this.healNow(); } catch (e) { } },
-  async healNow() {
+  /* la chiave personale si controlla solo da Io; chi cambia spazio aspetta che il controllo sia finito */
+  healNow() { if (Store.fam) return Promise.reject({ code: 'cancelled' }); return this.healP = this.healRun().finally(() => { this.healP = null; }); },
+  async healRun() {
     const k = S.meta && !S.stale ? settings() : await Keys.peek(Store.uid, Store.kdoc, Store.dek);
     const r = await Keys.heal(Store.uid, Store.kdoc, [this.secret, k.ks], [this.code, k.kr]); if (Store.closed) return r;
     this.code = r.code; if (r.secret !== this.secret) { this.secret = r.secret; if (Store.remember) await this.remember(true, Store.dek); }
@@ -5403,11 +5950,11 @@ const Gate = {
     try { await Keys.rename(); } catch (e) { } this.keyOk = todayStr(); this.markKey(); return r;
   },
   /* data dell'ultimo controllo e segreto aggiornato, dentro le impostazioni cifrate */
-  stamp() { const s = settings(); if (!this.keyOk || (s.keyCheck === this.keyOk && s.ks === this.secret && (!this.code || s.kr === this.code))) return false; s.keyCheck = this.keyOk; s.ks = this.secret; if (this.code) s.kr = this.code; return true; },
+  stamp() { if (Store.fam) return false; const s = settings(); if (!this.keyOk || (s.keyCheck === this.keyOk && s.ks === this.secret && (!this.code || s.kr === this.code))) return false; s.keyCheck = this.keyOk; s.ks = this.secret; if (this.code) s.kr = this.code; return true; },
   markKey() { if (!Store.closed && S.meta && S.ready && !S.stale && this.stamp()) commitMeta(); },
   async enter(dek, remember) {
-    const u = this.user; await Store.open({ uid: u.uid, email: u.email, kdoc: this.kdoc, dek, remember });
-    this.hide(); this.kdoc = null; UI.view = 'home'; render(); this.markKey();
+    const u = this.user; Store = mkStore(); await Store.open({ uid: u.uid, email: u.email, kdoc: this.kdoc, dek, remember });
+    this.hide(); this.kdoc = null; UI.view = 'home'; render(); this.markKey(); Fam.start();
   },
   async remember(on, dek) {
     const uid = this.user.uid, kid = (this.kdoc || Store.kdoc).kid;
@@ -5428,6 +5975,7 @@ const Gate = {
 
   /* ---- uscita ---- */
   logout() {
+    if (Store.fam) return Fam.home().then(ok => ok && this.logout());
     if (!Store.closed && Store.pend.size) {
       MS_STATE = { kind: 'logout' };
       return openModal(mhead('Ci sono modifiche non salvate') + `<p class="fg2">${Store.pend.size === 1 ? 'Una sezione non è ancora arrivata' : Store.pend.size + ' sezioni non sono ancora arrivate'} al server: ${esc([...Store.pend.keys()].map(pathName).join(', '))}. Uscendo, la copia su questo dispositivo viene cancellata e <b>queste modifiche si perdono</b>.</p>` +
@@ -5437,6 +5985,7 @@ const Gate = {
       MS_STATE = { kind: 'logout' };
       return openModal(mhead('Prima controllo la chiave') + `<p class="fg2">Uscendo cancello la chiave da questo dispositivo. È da un po’ che non verifico le copie nel tuo Google Drive: conviene farlo ora.</p><p class="note" id="gmsg" role="alert"></p>` + mfoot('<button class="btn danger" data-act="logout-force">Esci senza controllare</button>', '<button class="btn primary" data-act="logout-check">Controlla ed esci</button>'));
     }
+    if (!Store.closed && !Store.fam && S.meta && !this.famOk) return Fam.unsent().then(n => { if (!n) return this.leave(); MS_STATE = { kind: 'logout' }; openModal(mhead('Modifiche della famiglia non inviate') + '<p class="fg2">Su questo dispositivo ci sono modifiche fatte nello spazio Famiglia che non sono ancora arrivate al server. Apri la famiglia con la connessione attiva per inviarle: uscendo adesso <b>si perdono</b>.</p>' + mfoot('<button class="btn danger" data-act="logout-force">Esci comunque</button>', '<button class="btn primary" data-act="close">Resta</button>')); });
     return this.leave();
   },
   async leave() {
@@ -5458,6 +6007,8 @@ function keysCheck(then) {
   Gate.work('Controllo le copie…', async () => { await p; const r = await Gate.healNow(); Gate.msg(r.fixed.length ? 'Ho ricreato la copia ' + r.fixed.join(' e quella ') + '. Ora è tutto a posto.' : 'Tutte le copie sono presenti e funzionano.', false); if (then) { if (Store.pend.size) await Store.saved(); await then(); } });
 }
 function openWipe() {
+  if (Store.fam) return Fam.home().then(ok => ok && openWipe());
+  if (S.meta && Fam.list().some(f => !f.left)) { MS_STATE = { kind: 'wipe0' }; return openModal(mhead('Prima esci dalla famiglia') + '<p class="fg2">La chiave della famiglia è nella tua area personale: se la elimino adesso resteresti dentro senza poterla più aprire. Apri lo spazio Famiglia, scegli <b>Esci dalla famiglia</b> e poi torna qui.</p>' + mfoot('', '<button class="btn primary" data-act="nav-close" data-v="family">Vai a Famiglia</button>')); }
   MS_STATE = { kind: 'wipe' };
   openModal(mhead('Elimina tutti i miei dati') + `<p class="fg2">Cancello dal server e da questo dispositivo movimenti, conti, patrimonio, gruppi, impostazioni e chiavi. <b>Non si può annullare</b>.</p>` +
     mfoot(S.meta ? `<button class="btn" data-act="export-json">Scarica prima un backup</button>` : '', `<button class="btn danger" data-act="wipe-next">Continua</button>`));
@@ -5470,6 +6021,7 @@ function wipeGo() {
   if (val('w-ok').trim().toUpperCase() !== 'ELIMINA') return Gate.msg('Scrivi ELIMINA per confermare.');
   Gate.work('Elimino i dati…', async () => {
     const uid = Gate.user.uid; if (navigator.onLine === false) throw { code: 'offline' };
+    if (S.meta) for (const f of Fam.list()) if (f.left) await withTimeout(Fam.dropCopy(f.id), 60000);
     Gate.leaving = true; Store.close();
     try { await withTimeout(Fb.wipe(uid), 60000); } catch (e) { Gate.leaving = false; closeModal(); Gate.show(`<div class="card"><h2>Cancellazione non completata</h2><p class="fg2">${esc(fbMsg(e))}. Una parte dei dati può essere ancora sul server: riapri l’app e ripeti l’operazione.</p><button class="btn primary gbtn" data-act="reload-page">Riapri</button></div>`); return; }
     try { await Local.wipe(uid); } catch (e) { }
