@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kfTqgy9G7DV5bynf43PZY2h9I0LRqaZgIsGS7Qdvji4=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gZgMub/zBmKOTUfbt1zJurQgnxpYphVVXWMuDZn5haI=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -624,6 +624,14 @@ button.row{transition:background .15s}
 .fqr{display:grid;grid-template-columns:minmax(0,1fr) 92px 20px;gap:10px;align-items:center}.fqr input{text-align:right;font-variant-numeric:tabular-nums}.fqr label{overflow-wrap:anywhere}
 .ro .tabbar .plus,.ro [data-act=new-tx],.ro [data-act=wealth-new]{visibility:hidden}.infam .top .mname{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:900px){.spc .seg{max-width:460px}}
+/* come gestite i soldi e punto del mese */
+.mdo{margin-top:12px}.mdo b{display:block;font-weight:600}.mdo .mdd{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--fg2)}.mdh{font-size:16px;font-weight:600;margin:22px 0 6px;color:var(--fg);text-transform:none;letter-spacing:0}
+.fqr.eu{grid-template-columns:minmax(0,1fr) 116px 14px}.fqr.eu label{font-size:14.5px;line-height:1.35}
+.mdt th,.mdt td{white-space:normal;vertical-align:top}.mdt th{text-transform:none;letter-spacing:0;font-size:12px;vertical-align:bottom}.mdt td:first-child{overflow-wrap:anywhere;min-width:0}.mdt td .sub{white-space:normal}.mdt .sub.bad{color:var(--bad)}
+.mdg{margin-top:18px;border-top:1px solid var(--line)}.mdg summary{cursor:pointer;font-weight:600;padding:13px 0;min-height:44px;box-sizing:border-box}.mdg>div{display:grid;gap:10px;font-size:14.5px;line-height:1.5;color:var(--fg2)}.mdg p{margin:0}.mdg b{color:var(--fg)}
+.potl{display:grid;gap:16px}.potl .prog{margin-top:7px}.poth{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14.5px}.poth b{font-weight:500;min-width:0;overflow-wrap:anywhere}.potf{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:7px;font-size:13px;color:var(--fg2)}
+@media(max-width:350px){.mdt :is(td,th){padding-left:3px;padding-right:3px;font-size:12px}}
+.pth .card p,.modal p{overflow-wrap:anywhere}
 /* sottocategorie */
 .subc .chip{min-height:38px;padding:6px 13px;font-size:14px;color:var(--fg);max-width:100%;text-align:left;cursor:pointer}.subc .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.subc .chip .ic{width:14px;height:14px}.subc .chip.dash{border-style:dashed;color:var(--fg2)}
 .subn{display:flex;gap:8px;align-items:center;margin-top:8px}.subn input{flex:1;min-width:0}.subn .btn,.subn .iconbtn,.subn .note{flex:none}#k-subs>.subn:first-child{margin-top:0}
@@ -2471,7 +2479,7 @@ VIEWS.tx = function () {
     `<p class="note" style="margin-top:10px">Totali: anticipi, rimborsi, rettifiche e giri tra conti non contano come entrate o spese.</p></div></div>`;
 };
 function openAccPick() {
-  const bal = allBalances(), act = S.meta.accounts.filter(a => !a.archived), cur = UI.f.acc;
+  const bal = allBalances(), act = S.meta.accounts.filter(a => !a.archived && !memIdle(a)), cur = UI.f.acc;
   const pr = (id, name, v, ico) => `<button class="pick" data-act="acc-pick" data-id="${esc(id)}" aria-pressed="${cur === id}"><span class="rad"></span><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ico}</span><span class="t"><b>${esc(name)}</b><span class="num ${v < 0 ? 'bad' : 'muted'}">${eur(v)}</span></span></button>`;
   openModal(mhead('Seleziona conto') + (act.length > 9 ? `<div class="search" style="margin-bottom:8px">${ic('search')}<input type="search" id="ap-q" placeholder="Cerca…" autocomplete="off"></div>` : '') + `<div class="plist" id="ap-list">${pr('', 'Tutti i conti', accTotal(), ic('coins'))}${act.map(a => pr(a.id, a.name, bal[a.id] || 0, esc(a.name[0]))).join('')}<div class="empty" id="ap-no" hidden>Nessun conto trovato</div></div>`); $('#modal .modal').classList.add('pk', ...(act.length > 9 ? ['srch'] : []));
 }
@@ -4801,10 +4809,10 @@ const Fam = {
   },
   fresh() { UI.f = { type: UI.f.type, acc: '', cat: '', sub: '', tag: '', q: '' }; UI.per = { kind: 'month', ref: todayStr(), from: '', to: '' }; UI.month = curYM(); UI.pq = null; UI.openCat = {}; UI.hCat = {}; UI.openGoals = {}; UI.reorder = false; UI.showSearch = false; UI.limit = 150; WZ = null; },
   async home(view) {
-    if (!Store.fam) return true; if (this.busy) return false; this.busy = true;
+    if (!Store.fam) return true; if (this.busy) return false; this.busy = true; const stay = !this.gone_ && !Store.fam.arch && S.meta && S.ready && famMode() === 'all' ? Store.fam.id : ''; /* tutto insieme: l'app si riapre sempre sulla famiglia */
     try {
       if (!await this.park()) return false; const b = this.base; Object.assign(this, { doc: null, raw: null, who: null, shares: null, invs: null }); this.fresh(); UI.view = view || 'home';
-      Store = mkStore(); await Store.open({ uid: b.uid, email: b.email, kdoc: b.kdoc, dek: b.dek, remember: b.remember }); Store.setPref('space', ''); window.scrollTo(0, 0); render(); return true;
+      Store = mkStore(); await Store.open({ uid: b.uid, email: b.email, kdoc: b.kdoc, dek: b.dek, remember: b.remember }); Store.setPref('space', stay); window.scrollTo(0, 0); render(); return true;
     } finally { this.busy = false; }
   },
   async go(id, view) {
@@ -4861,7 +4869,7 @@ const Fam = {
   },
   async people(st) {
     const d = this.doc, w = new Map(); for (const u of Object.keys(d.roles)) { const p = await this.person(st.fam.id, d, u, this.raw); w.set(u, { ...(p || { n: 'Persona', e: '' }), role: d.roles[u] }); }
-    if (Store !== st || st.closed || this.doc !== d) return; this.who = w; if (!st.ro && !S.stale && !st.bad.size && famSync(w)) commitMeta(); scheduleRender();
+    if (Store !== st || st.closed || this.doc !== d) return; this.who = w; if (!st.ro && !S.stale && !st.bad.size && famSync(w)) commitMeta(); scheduleRender(); if (this.ask === st.fam.id) { this.ask = ''; if (!famMode() && !MS_STATE) openMode(); }
   },
   /* ---- chiave nuova per chi resta; se rm è indicato, toglie quella persona nello stesso momento ---- */
   async rotate(id, raw, rm) {
@@ -4883,7 +4891,7 @@ const Fam = {
     const d = { v: 1, ver: 1, kid, roles: { [uid]: 'admin' }, people: { [uid]: await this.seal(raw, id, 'people/' + uid, kid, { n: mine, e: Store.email, pub: k.pub }) }, wraps: {}, rot: false, by: '' };
     await this.keep(r); /* prima si mette al sicuro la chiave, poi si crea lo spazio */
     try { const b = Fb.F.writeBatch(Fb.db); b.set(this.ref(id), this.boxed(d)); await withTimeout(b.commit(), 20000); } catch (e) { await this.unkeep(id); throw e; }
-    closeModal(); await this.go(id, 'family');
+    closeModal(); this.ask = id; await this.go(id, 'family');
   },
   async keep(r) { const s = settings(), i = (s.fams ||= []).findIndex(f => f.id === r.id), old = i >= 0 ? clone(s.fams[i]) : null; if (i >= 0) s.fams[i] = r; else s.fams.push(r); this.old_ = old; commitMeta(); try { await withTimeout(Store.saved(), 25000); } catch (e) { await this.unkeep(r.id); throw e; } },
   async unkeep(id) { const s = settings(); s.fams = (s.fams || []).filter(f => f.id !== id); if (this.old_ && this.old_.id === id) s.fams.push(this.old_); commitMeta(); try { await withTimeout(Store.saved(), 15000); } catch (e) { } },
@@ -4999,7 +5007,7 @@ function famBal() {
   return memoed('famBal', () => {
     const ac = new Map(famAdults().map(p => [memId(p), p.id])), o = Object.fromEntries(famAdults().map(p => [p.id, { put: 0, fair: 0 }]));
     for (const r of allTx()) {
-      const a = ac.get(r.a), b = r.t === 't' ? ac.get(r.to) : null; let tot = 0; const add = (id, x) => { o[id].put += x; tot += x; };
+      const a = ac.get(r.a), b = r.t === 't' ? ac.get(r.to) : null; if (!a && !b) continue; if (!(a && b) && famModeAt(r.d) !== 'own') continue; let tot = 0; const add = (id, x) => { o[id].put += x; tot += x; };
       if (r.t === 'i') { if (a) add(a, -r.m); } else { if (a) add(a, r.m); if (b) add(b, -r.m); }
       if (Math.abs(tot) > 0.004) for (const [id, s] of Object.entries(famShares(r.d))) o[id].fair += tot * s;
     }
@@ -5045,7 +5053,7 @@ VIEWS.family = () => (Store.fam ? famView() : famHome());
 /* ---------- da Io: elenco, creazione, invito ricevuto ---------- */
 function famHome() {
   const l = Fam.list(), act = l.filter(f => !f.left && !f.lost), arch = l.filter(f => f.left), lost = l.filter(f => f.lost && !f.left), p = (i, t, d) => `<div class="row" style="align-items:flex-start"><span class="cdot" style="background:var(--accent-soft);color:var(--accent-ink)">${ic(i)}</span><div class="main1"><div class="t1" style="white-space:normal">${t}</div><div class="t2" style="white-space:normal">${d}</div></div></div>`;
-  const intro = `<div class="card"><h2>${act.length ? 'Un’altra famiglia' : 'Le spese di casa, insieme'}</h2>${act.length ? '' : `<p>Uno spazio in comune accanto al tuo, con gli stessi strumenti: movimenti, conti, budget, salvadanai.</p><div class="list" style="margin:6px 0 4px">${p('users', 'Ognuno con il suo Google', 'Inviti chi vuoi e decidi se può modificare o solo guardare. Oppure tieni i conti da solo per tutti.')}${p('swap', 'Chi ha pagato cosa', 'L’app calcola la parte di ciascuno e il minor numero di rimborsi per pareggiare.')}${p('piggy', 'Figli e paghetta', 'La paghetta si ricorda da sola e ogni figlio ha il suo salvadanaio.')}${p('wallet', 'Il resto resta tuo', 'I tuoi conti personali non si vedono. Se vuoi, puoi mostrare solo il totale.')}</div>`}<div class="toolbar" style="margin:14px 0 0"><button class="btn ${act.length ? '' : 'primary'}" data-act="fm-new">${ic('plus')}Crea una famiglia</button><button class="btn" data-act="fm-paste">Ho ricevuto un invito</button></div></div>`;
+  const intro = `<div class="card"><h2>${act.length ? 'Un’altra famiglia' : 'Le spese di casa, insieme'}</h2>${act.length ? '' : `<p>Uno spazio in comune accanto al tuo, con gli stessi strumenti: movimenti, conti, budget, salvadanai.</p><div class="list" style="margin:6px 0 4px">${p('users', 'Ognuno con il suo Google', 'Inviti chi vuoi e decidi se può modificare o solo guardare. Oppure tieni i conti da solo per tutti.')}${p('swap', 'Come volete voi', 'Tutto insieme, una cassa comune o ognuno il suo: i conti si adattano e si cambia quando volete.')}${p('piggy', 'Figli e paghetta', 'La paghetta si ricorda da sola e ogni figlio ha il suo salvadanaio.')}${p('wallet', 'Il resto resta tuo', 'I tuoi conti personali non si vedono. Se vuoi, puoi mostrare solo il totale.')}</div>`}<div class="toolbar" style="margin:14px 0 0"><button class="btn ${act.length ? '' : 'primary'}" data-act="fm-new">${ic('plus')}Crea una famiglia</button><button class="btn" data-act="fm-paste">Ho ricevuto un invito</button></div></div>`;
   return `<div class="pth">` + act.map(f => { const n = (f.skip || []).filter(a => acct(a)).length; return `<div class="card"><div class="ch"><h3>${esc(f.name)}</h3><button class="btn sm primary" data-act="fm-go" data-id="${esc(f.id)}" data-v="family">Apri</button></div><label class="toggle"><input type="checkbox" data-act-change="fm-show" data-id="${esc(f.id)}" ${f.show === 'tot' ? 'checked' : ''}>Mostra alla famiglia il totale del mio patrimonio</label>${f.show === 'tot' ? `<p class="note" style="margin:10px 0 0">Vedono solo la cifra: <b>${eur(Fam.mineTot(f))}</b>. Se un conto comune è registrato anche qui, toglilo dal totale: così non conta due volte.</p><button class="btn sm" style="margin-top:10px" data-act="fm-skip" data-id="${esc(f.id)}">${n ? (n === 1 ? '1 conto escluso' : n + ' conti esclusi') : 'Escludi dei conti'}</button>` : '<p class="note" style="margin:8px 0 0">Adesso non vedono nulla dei tuoi dati personali.</p>'}</div>`; }).join('') + intro +
     (arch.length || lost.length ? `<div class="card"><div class="ch"><h3>Famiglie di cui non fai più parte</h3></div><div class="list">${arch.map(f => `<div class="row"><div class="main1"><div class="t1">${esc(f.name)}</div><div class="t2">Copia in sola lettura, fino al ${fmtDate(f.left)}</div></div><button class="btn sm" data-act="fm-go" data-id="${esc(f.id)}">Apri</button><button class="iconbtn" data-act="fm-drop" data-id="${esc(f.id)}" aria-label="Elimina la copia di ${esc(f.name)}">${ic('trash')}</button></div>`).join('')}${lost.map(f => `<div class="row"><div class="main1"><div class="t1">${esc(f.name)}</div><div class="t2" style="white-space:normal">Non ne fai parte e non c’è una copia. Se hai un nuovo invito, usalo.</div></div><button class="iconbtn" data-act="fm-forget" data-id="${esc(f.id)}" aria-label="Togli ${esc(f.name)} dall’elenco">${ic('trash')}</button></div>`).join('')}</div></div>` : '') + `</div>`;
 }
@@ -5053,7 +5061,7 @@ function famHome() {
 const famWho = u => (Fam.who && Fam.who.get(u)) || null;
 function famView() {
   const F = famData(), me = Fam.me(), adm = Fam.role() === 'admin', ro = Store.ro; if (!Store.fam.arch && !Fam.shares) { Fam.shares = new Map(); Fam.loadShares(); }
-  return `<div class="pth">${famDueCard()}${famBalCard()}${famPaidCard()}${famKidsCard()}${Store.fam.arch ? '' : famWorthCard()}${famPeopleCard(F, me, adm, ro)}</div>`;
+  return `<div class="pth">${famDueCard()}${famModeCard()}${famPointCard()}${['', 'own'].includes(famMode()) ? famBalCard() + famPaidCard() : ''}${famKidsCard()}${Store.fam.arch ? '' : famWorthCard()}${famPeopleCard(F, me, adm, ro)}</div>`;
 }
 function famBalCard() {
   const B = famBal(), ad = famAdults().filter(p => famNow(p) || Math.abs(B[p.id].diff) >= 0.01), S0 = famSettle(), name = id => esc(famP(id)?.name || '?'), sh = famShares(todayStr()), any = ad.some(p => Math.abs(B[p.id].put) > 0.004 || Math.abs(B[p.id].fair) > 0.004);
@@ -5092,7 +5100,7 @@ function openKid(id) {
     `<div class="list">${L.slice(0, 60).map(x => `<div class="row"><div class="main1"><div class="t1">${esc(x.n || KID_K[x.k] || '')}</div><div class="t2">${fmtDate(x.d)}${x.n ? ' · ' + KID_K[x.k] : ''}</div></div><span class="num amt ${x.m < 0 ? 'bad' : x.m > 0 ? 'good' : 'muted'}">${x.k === 'skip' ? '–' : sgn(x.m)}</span>${Store.ro ? '' : `<button class="iconbtn" data-act="kid-rm" data-i="${esc(x.id)}" aria-label="Elimina">${ic('x')}</button>`}</div>`).join('') || '<div class="empty">Ancora nessun movimento</div>'}</div>`);
 }
 function openKidEdit(id) {
-  const p = id ? famP(id) : null, q = (p && p.pocket) || { amt: '', every: 'w', day: 6, acc: '' }; MS_STATE = { kind: 'kidE', id: p ? id : '' }; const accs = S.meta.accounts.filter(a => !a.archived && (a.kind === 'liq' || a.kind === 'mem'));
+  const p = id ? famP(id) : null, q = (p && p.pocket) || { amt: '', every: 'w', day: 6, acc: '' }; MS_STATE = { kind: 'kidE', id: p ? id : '' }; const accs = S.meta.accounts.filter(a => !a.archived && (a.kind === 'liq' || (a.kind === 'mem' && famMode() !== 'all')));
   openModal(mhead(p ? 'Modifica ' + esc(p.name) : 'Nuovo figlio') + `<div class="form">${field('kd-n', 'Nome', inp('kd-n', p ? p.name : '', 'data-autofocus maxlength="30" autocomplete="off"'))}<div class="frow">${field('kd-a', 'Paghetta (€)', inp('kd-a', q.amt ? String(q.amt).replace('.', ',') : '', 'inputmode="decimal" placeholder="Vuoto se non c’è"'))}${field('kd-e', 'Ogni', `<select id="kd-e">${opt('w', 'Settimana', q.every !== 'm')}${opt('m', 'Mese', q.every === 'm')}</select>`)}</div>` +
     `<div class="field" id="kd-wf">${`<label for="kd-w">Giorno</label><select id="kd-w">${DOW.map((d, i) => opt(i + 1, d[0].toUpperCase() + d.slice(1), q.every !== 'm' && q.day === i + 1)).join('')}</select>`}</div><div class="field" id="kd-mf"><label for="kd-m">Giorno del mese</label><input id="kd-m" inputmode="numeric" value="${q.every === 'm' ? q.day : 1}"></div>` +
     field('kd-c', 'Quando la segni come data', `<select id="kd-c">${accs.map((a, i) => opt(a.id, 'Registra la spesa da: ' + a.name, q.acc ? q.acc === a.id : !i)).join('')}${opt('no', 'Non registrare la spesa', q.acc === 'no')}</select>`) +
@@ -5161,16 +5169,16 @@ function quoteSave(eq) {
 }
 /* riepilogo in Panoramica, dentro la famiglia */
 function famTop() {
-  const s = famSettle(), n = Store.ro ? 0 : kidDueAll(), nm = id => esc(famP(id)?.name || '?'); if (!s.length && !n) return '';
-  return `<button class="card famtop" data-act="nav" data-v="family">${ic('family')}<span>${s.length ? `<b>${nm(s[0].from)}</b> deve ${eur(s[0].m)} a <b>${nm(s[0].to)}</b>${s.length > 1 ? ` e altri ${s.length - 1}` : ''}` : ''}${s.length && n ? '. ' : ''}${n ? (n === 1 ? '1 paghetta da dare' : n + ' paghette da dare') : ''}</span>${ic('right')}</button>`;
+  const s = famSettle(), n = Store.ro ? 0 : kidDueAll(), nm = id => esc(famP(id)?.name || '?'), Q = famMode() === 'pot' ? famPot(curYM()) : null, ms = Q && Q.miss > 0.004 ? `Mancano <b>${eurS(Q.miss)}</b> alla cassa di ${mName(curYM())}` : ''; if (!s.length && !n && !ms) return '';
+  return `<button class="card famtop" data-act="nav" data-v="family">${ic('family')}<span>${s.length ? `<b>${nm(s[0].from)}</b> deve ${eur(s[0].m)} a <b>${nm(s[0].to)}</b>${s.length > 1 ? ` e altri ${s.length - 1}` : ''}` : ''}${s.length && ms ? '. ' : ''}${ms}${(s.length || ms) && n ? '. ' : ''}${n ? (n === 1 ? '1 paghetta da dare' : n + ' paghette da dare') : ''}</span>${ic('right')}</button>`;
 }
 { const h0 = VIEWS.home, a0 = VIEWS.accounts;
   VIEWS.home = () => (Store.fam ? famTop() : '') + h0();
-  VIEWS.accounts = () => { const l = Store.fam ? famAdults() : []; return a0() + (l.length ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>Di tasca propria</h3><button class="btn sm" data-act="nav" data-v="family">Conti tra voi</button></div><p class="note" style="margin:-4px 0 8px">Soldi messi da ciascuno per tutti. Non fanno parte del totale.</p><div class="list">${l.map(p => { const v = -(allBalances()[memId(p)] || 0); return `<div class="row"><div class="main1"><div class="t1">${esc(p.name)}</div></div><span class="num amt">${eur(v)}</span></div>`; }).join('')}</div></div>` : ''); };
+  VIEWS.accounts = () => { const l = Store.fam ? famAdults().filter(p => !memIdle(acct(memId(p)) || {})) : []; return a0() + (l.length ? `<div class="card" style="margin-top:14px"><div class="ch"><h3>Di tasca propria</h3><button class="btn sm" data-act="nav" data-v="family">Conti tra voi</button></div><p class="note" style="margin:-4px 0 8px">Soldi messi da ciascuno per tutti. Non fanno parte del totale.</p><div class="list">${l.map(p => { const v = -(allBalances()[memId(p)] || 0); return `<div class="row"><div class="main1"><div class="t1">${esc(p.name)}</div></div><span class="num amt">${eur(v)}</span></div>`; }).join('')}</div></div>` : ''); };
 }
 /* conti nel modulo del movimento: in Famiglia divisi tra comuni e "di tasca di" */
 function accSel(accs, sel) {
-  const o = l => l.map(a => opt(a.id, a.name, a.id === sel)).join(''); if (!Store.fam) return o(accs); const off = new Set(famAdults().filter(p => !famNow(p)).map(memId)), m = accs.filter(a => a.kind === 'mem' && (!off.has(a.id) || a.id === sel)), c = accs.filter(a => a.kind !== 'mem');
+  const o = l => l.map(a => opt(a.id, a.name, a.id === sel)).join(''); if (!Store.fam) return o(accs); const all = famMode() === 'all', off = new Set(famAdults().filter(p => all || !famNow(p)).map(memId)), m = accs.filter(a => a.kind === 'mem' && (!off.has(a.id) || a.id === sel)), c = accs.filter(a => a.kind !== 'mem');
   return m.length ? `<optgroup label="In comune">${o(c)}</optgroup><optgroup label="Di tasca propria">${o(m)}</optgroup>` : o(c);
 }
 
@@ -5187,12 +5195,12 @@ function famClean(f) {
     people.push(o);
   }
   const quote = (Array.isArray(f.quote) ? f.quote : []).filter(isObj).slice(0, 100).map((q, i) => ({ id: idOk(q.id) ? q.id : 'q' + i, d: dd(q.d), s: isObj(q.s) ? Object.fromEntries(Object.entries(q.s).filter(([k, v]) => seen.has(k) && typeof v === 'number' && v >= 0 && v <= 1000)) : null }));
-  return { name: str(f.name, 40), people, quote };
+  return { name: str(f.name, 40), people, quote, ...coupleClean(f, seen) };
 }
 /* dopo un'importazione: le famiglie di cui faccio parte e le persone dello spazio aperto non si perdono mai */
 function famAfterImport(fams, fam) {
   const s = S.meta.settings; if (!Store.fam) { if (fams) s.fams = fams; else delete s.fams; delete S.meta.fam; for (const a of S.meta.accounts) if (a.kind === 'mem') a.kind = 'alt'; return; }
-  const inc = S.meta.fam, cur = fam || { name: Store.fam.name, people: [], quote: [] }; delete s.fams; if (inc && inc !== cur) { for (const p of inc.people) if (!cur.people.some(x => x.id === p.id)) { delete p.uid; cur.people.push(p); } if (!cur.quote.length) cur.quote = inc.quote; } S.meta.fam = cur; famAcc();
+  const inc = S.meta.fam, cur = fam || { name: Store.fam.name, people: [], quote: [] }; delete s.fams; if (inc && inc !== cur) { for (const p of inc.people) if (!cur.people.some(x => x.id === p.id)) { delete p.uid; cur.people.push(p); } if (!cur.quote.length) cur.quote = inc.quote; for (const k of ['modes', 'pots', 'own', 'points']) if (!cur[k] && inc[k]) cur[k] = inc[k]; } S.meta.fam = cur; famAcc();
 }
 
 function famRegister() {
@@ -5234,8 +5242,203 @@ function famRegister() {
 /* manda subito alla famiglia la scelta appena fatta */
 async function famPub(f) { const st = Store; try { const d = await Fam.get(f.id); if (Store !== st || !d || !d.roles[st.uid]) return; await Fam.publish(f, d, await Fam.ring(f, d.wraps[st.uid])); } catch (e) { toast('La famiglia lo vedrà alla prossima apertura'); } }
 
+/* =====================================================================
+   COME GESTITE I SOLDI (dentro meta.fam, cifrato con il resto)
+   modes  = [{ d, m }]  da quale giorno vale il modo: 'all' tutto insieme, 'pot' una cassa comune, 'own' ognuno il suo
+   pots   = [{ m, exp, split, inc }]  da quale mese vale la cassa: spese previste, 'prop' o 'eq', redditi { persona: importo }
+   own    = cifra personale al mese, uguale per ciascuno (solo 'all')
+   points = { 'AAAA-MM': { t, ok, d } }  la decisione presa nel punto di quel mese, com'è andata, quando è stato fatto
+   I debiti tra persone (famBal) contano solo i giorni in cui vale 'own'.
+   ===================================================================== */
+const FM = {
+  all: ['Tutto insieme', 'Stipendi e spese in un unico conto. Nessuno deve nulla a nessuno e, se volete, ognuno ha una cifra personale uguale.'],
+  pot: ['Una cassa comune', 'Ognuno versa una parte ogni mese e tiene il resto. Dalla cassa si pagano le spese di casa.'],
+  own: ['Ognuno il suo', 'Ognuno tiene i propri soldi. Chi paga lo segna, e l’app calcola chi deve quanto a chi.']
+};
+const famModeAt = d => { const l = (famData().modes || []).filter(x => !x.d || x.d <= d).sort((a, b) => (a.d || '').localeCompare(b.d || '')).at(-1); return l ? l.m : 'own'; };
+const famMode = () => ((famData().modes || []).length ? famModeAt(todayStr()) : '');
+const famDay = M => (M === curYM() ? todayStr() : M + '-' + pad(dim(M)));
+const eurS = v => eur(v).replace(/,00(?=\s|$)/, ''); /* senza centesimi quando sono zero */
+const mName = M => MN[+M.slice(5) - 1].toLowerCase();
+const comAcc = () => S.meta.accounts.find(a => a.id === 'comune' && !a.archived) || S.meta.accounts.find(a => a.kind === 'liq' && !a.archived);
+function famSetMode(m) {
+  const F = S.meta.fam, t = todayStr(), l = F.modes || [], mem = new Set(famAdults().map(memId)), used = allTx().some(r => mem.has(r.a) || mem.has(r.to)); if (famMode() === m) return;
+  if (!allTx().length || (!l.length && (m === 'own' || !used))) F.modes = [{ d: '', m }];
+  else { F.modes = l.filter(x => (x.d || '') < t); if (!F.modes.length || F.modes.at(-1).m !== m) F.modes.push({ d: t, m }); }
+}
+
+/* ---------- la cassa comune ---------- */
+const potAt = M => (famData().pots || []).filter(x => !x.m || x.m <= M).sort((a, b) => (a.m || '').localeCompare(b.m || '')).at(-1) || null;
+const potShare = (inc, split) => { const t = sum(inc); return inc.map(x => (split !== 'eq' && t > 0 ? x / t : 1 / inc.length)); };
+/* parti al centesimo la cui somma fa sempre il totale */
+const potParts = (tot, sh) => { let r = 0, a = 0; return sh.map(s => { r += tot * s; const x = round2(round2(r) - a); a = round2(a + x); return x; }); };
+function famPot(M) {
+  const P = potAt(M); if (!P) return null; const d = famDay(M), ad = famAdults().filter(p => famOn(p, d)), lack = P.split === 'eq' ? [] : ad.filter(p => !(P.inc[p.id] >= 0)), due = potParts(P.exp, potShare(ad.map(p => P.inc[p.id] || 0), P.split)), mem = new Set(famAdults().map(memId)), pv = {}, pk = {}, tx = txMonth(M);
+  for (const r of tx) {
+    if (r.t === 't') { if (mem.has(r.a) === mem.has(r.to)) continue; if (mem.has(r.a)) pv[r.a] = (pv[r.a] || 0) + r.m; else pv[r.to] = (pv[r.to] || 0) - r.m; }
+    else if (mem.has(r.a)) { const x = r.t === 'e' ? r.m : -r.m; pk[r.a] = (pk[r.a] || 0) + x; }
+  }
+  const l = ad.map((p, i) => { const own = round2(pk[memId(p)] || 0), put = round2((pv[memId(p)] || 0) + own); return { p, due: due[i], put, own, miss: Math.max(0, round2(due[i] - put)) }; });
+  return { exp: P.exp, split: P.split, lack, l, put: round2(sum(l, x => x.put)), miss: lack.length ? 0 : round2(sum(l, x => x.miss)) };
+}
+
+/* nel modo "tutto insieme" i conti "di tasca di" mai usati non servono in nessun elenco */
+const memIdle = a => a.kind === 'mem' && !!Store.fam && famMode() === 'all' && !allTx().some(r => r.a === a.id || r.to === a.id);
+
+/* ---------- la cifra personale ---------- */
+const ownId = (M, p) => `own-${M}-${p.id}`;
+const ownWho = M => famAdults().filter(p => famOn(p, famDay(M)));
+const ownLeft = M => (famData().own > 0 ? ownWho(M).filter(p => !txById().has(ownId(M, p))) : []);
+function ownPay(M) {
+  const l = ownLeft(M), a = comAcc(); if (!l.length) return 0; if (!a) { toast('Serve almeno un conto comune'); return 0; }
+  if (!S.meta.categories.some(c => c.id === 'f-pers')) { S.meta.categories.push({ id: 'f-pers', name: 'Cifra personale', type: 'e', color: PAL_HEX[6], group: 'Altro', flag: null, archived: false }); commitMeta(); }
+  for (const p of l) saveTx({ id: ownId(M, p), d: famDay(M), t: 'e', a: a.id, m: famData().own, c: 'f-pers', ds: 'Cifra personale di ' + p.name, tg: [], n: '' }); return l.length;
+}
+const ownRow = M => { const F = famData(); if (famMode() !== 'all' || !(F.own > 0) || M > curYM()) return ''; const l = ownLeft(M); return `<div class="row"><div class="main1"><div class="t1" style="white-space:normal">Cifra personale di ${mName(M)}</div><div class="t2" style="white-space:normal">${eurS(F.own)} a testa, senza doverne rendere conto</div></div>${l.length ? (Store.ro ? '' : `<button class="btn sm primary" data-act="md-own" data-m="${M}">Registra</button>`) : `<span class="pill good">${ic('check')}Registrata</span>`}</div>`; };
+
+/* ---------- scheda in Famiglia ---------- */
+const settleRows = l => { const n = id => esc(famP(id)?.name || '?'); return `<div class="list">${l.map(x => `<div class="row"><div class="main1"><div class="t1" style="white-space:normal"><b>${n(x.from)}</b> deve a <b>${n(x.to)}</b></div></div><b class="num amt">${eur(x.m)}</b>${Store.ro ? '' : `<button class="btn sm primary" data-act="fm-settle" data-f="${esc(x.from)}" data-t="${esc(x.to)}" data-m="${x.m}">Registra</button>`}</div>`).join('')}</div>`; };
+function potRows(M, Q, act) {
+  return `<div class="potl">${Q.l.map(x => { const v = x.due > 0 ? Math.max(0, Math.min(100, x.put / x.due * 100)) : 100, ok = x.miss < 0.01; return `<div><div class="poth"><b>${esc(x.p.name)}</b><span class="num fg2">${eurS(x.put)} di ${eurS(x.due)}</span></div><div class="prog ${ok ? 'good' : ''}"><i style="width:${v}%"></i></div><div class="potf"><span>${ok ? 'A posto' : 'Mancano ' + eurS(x.miss)}${x.own > 0.004 ? `. Di tasca propria ${eurS(x.own)}` : ''}</span>${ok || !act || Store.ro ? '' : `<button class="btn sm" data-act="md-pour" data-id="${esc(x.p.id)}" data-v="${x.miss}" data-m="${M}">Registra il versamento</button>`}</div></div>`; }).join('')}</div>`;
+}
+function famModeCard() {
+  const m = famMode(), M = UI.month > curYM() ? curYM() : UI.month, ch = Store.ro ? '' : `<button class="btn sm" data-act="md-open">Cambia</button>`;
+  if (!m) return Store.ro ? '' : `<div class="card"><div class="ch"><h3>Come gestite i soldi?</h3></div><p style="margin:0 0 12px">Tutto insieme, una cassa comune oppure ognuno il suo. Provate con i vostri numeri e scegliete insieme: si può cambiare quando volete.</p><button class="btn primary" data-act="md-open">Scegliete il vostro modo</button></div>`;
+  const open = m === 'own' ? [] : famSettle(), head = `<div class="ch"><h3>${FM[m][0]}</h3>${ch}</div>`; let b = '';
+  if (m === 'all') b = `<p class="fg2" style="margin:0">Quello che entra e quello che esce è di tutti: nessuno deve nulla a nessuno.</p>` + (ownRow(M) ? `<div class="list" style="margin-top:8px">${ownRow(M)}</div>` : '');
+  else if (m === 'own') b = `<p class="fg2" style="margin:0">Chi paga lo segna, poi si pareggia.</p>`;
+  else {
+    const Q = famModeAt(famDay(M)) === 'pot' ? famPot(M) : null, e = monthStats(M).exp;
+    b = !Q ? `<p class="note" style="margin:0">In ${mLabel(M).toLowerCase()} non usavate la cassa comune.</p>` : Q.lack.length ? `<p style="margin:0 0 12px">Per dividere in proporzione manca il reddito di <b>${Q.lack.map(p => esc(p.name)).join(', ')}</b>.</p>${Store.ro ? '' : '<button class="btn sm primary" data-act="md-open">Completa i numeri</button>'}` :
+      `<p class="note" style="margin:0 0 12px">Versamenti di ${mName(M)}, ${Q.split === 'eq' ? 'in parti uguali' : 'in proporzione al reddito'}</p>${potRows(M, Q, true)}<p class="note" style="margin:14px 0 0">Spese di ${mName(M)}: <b>${eurS(e)}</b> su ${eurS(Q.exp)} previste.${e > Q.exp + 0.004 ? ' Avete superato la previsione: se succede spesso, alzate i versamenti.' : ''}</p>`;
+  }
+  return `<div class="card">${head}${b}</div>` + (open.length ? `<div class="card"><div class="ch"><h3>Conto rimasto aperto</h3></div><p class="note" style="margin:0 0 6px">Viene da quando ognuno teneva il suo. Quando avete pareggiato, registratelo.</p>${settleRows(open)}</div>` : '');
+}
+
+/* ---------- la scelta, con i loro numeri ---------- */
+function openMode() {
+  const F = famData(), cur = famMode(), P = potAt(curYM()) || (F.pots || []).at(-1), ad = famAdults().filter(famNow), n2 = v => (v > 0 ? String(v).replace('.', ',') : ''), row = (id, l, v, a = '') => `<div class="fqr eu"><label for="${id}">${l}</label><input id="${id}" ${a} inputmode="decimal" autocomplete="off" value="${esc(v)}"><span>€</span></div>`;
+  MS_STATE = { kind: 'fammode', m: cur, split: P ? P.split : 'prop' };
+  openModal(mhead('Come gestite i soldi?') + `<p class="note" style="margin:0 0 4px">Non c’è un modo giusto per tutti. Scegliete insieme: si può cambiare quando volete.</p>
+    <div class="pqo mdo" role="group" aria-label="Modo">${Object.entries(FM).map(([k, [t, d]]) => `<button type="button" data-act="md-pick" data-v="${k}" aria-pressed="${cur === k}"><span class="rad"></span><span><b>${t}</b><span class="mdd">${d}</span></span></button>`).join('')}</div>
+    <div class="form" style="margin-top:14px"><div id="md-all" hidden>${field('md-own', 'Cifra personale al mese, uguale per ciascuno (€)', inp('md-own', n2(F.own), 'inputmode="decimal" autocomplete="off" placeholder="Facoltativa"'))}<p class="note" style="margin:6px 0 0">Ognuno la spende come vuole, senza doverne rendere conto. Ogni mese la registrate con un tocco.</p></div>
+    <div id="md-pot" hidden><span class="lab">Quanto versa ciascuno</span><div class="seg full" role="group" aria-label="Quanto versa ciascuno">${[['prop', 'In proporzione'], ['eq', 'Parti uguali']].map(([k, l]) => `<button type="button" data-act="md-split" data-v="${k}" aria-pressed="false">${l}</button>`).join('')}</div></div></div>
+    <h3 class="mdh">Provate con i vostri numeri</h3><p class="note" style="margin:0 0 10px" id="md-pv"></p><div class="form">${ad.map(p => row('mi-' + p.id, `Reddito al mese di ${esc(p.name)}`, P ? n2(P.inc[p.id]) : '', `data-inc="${esc(p.id)}"`)).join('')}${ad.length < 2 ? row('mi-altra', 'Reddito al mese dell’altra persona', '', 'data-inc=""') : ''}${row('md-exp', 'Spese in comune, al mese', P ? n2(P.exp) : '')}</div>
+    <div id="md-t"></div>
+    <details class="mdg"><summary>Quale scegliere?</summary><div>
+      <p><b>In media, unire i soldi aiuta.</b> In un esperimento su 230 coppie, chi ha aperto un conto unico ha mantenuto un buon rapporto per due anni; negli altri gruppi è un po’ peggiorato. È una media, non una regola (Olson e altri, <i>Journal of Consumer Research</i>, 2023).</p>
+      <p><b>Tutto insieme</b> funziona se vi fidate e avete obiettivi comuni. Una cifra personale uguale evita di dover giustificare ogni caffè.</p>
+      <p><b>Una cassa comune</b> è adatta se siete all’inizio, oppure se ci sono figli di altre relazioni, debiti o un’impresa. Con redditi diversi, versare in proporzione pesa allo stesso modo su tutti.</p>
+      <p><b>Ognuno il suo</b> lascia più libertà, ma richiede di pareggiare spesso, altrimenti i conti si accumulano.</p>
+      <p><b>In ogni caso:</b> tutti vedono le spese comuni, tutti possono usare i soldi comuni e se ne parla con calma una volta al mese.</p>
+      <p>È solo un modo di tenere i conti: non cambia di chi sono i soldi per la legge, né il regime dei beni.</p>
+      <p>Se qualcuno usa i soldi per controllarti o ti impedisce di usare i tuoi, il <b>1522</b> risponde gratis, a ogni ora.</p>
+    </div></details>` + mfoot(`<button class="btn" data-act="close">${cur ? 'Annulla' : 'Più tardi'}</button>`, '<button class="btn primary" data-act="md-save">Salva</button>'));
+  $('#modal .modal').scrollTop = 0; modeDraw();
+}
+const mInc = () => $$('[data-inc]').map(i => ({ id: i.dataset.inc, n: i.dataset.inc ? famP(i.dataset.inc)?.name || '?' : 'Altra persona', raw: i.value.trim(), v: i.value.trim() ? eurNum(i.value) : NaN }));
+function modeDraw() {
+  const s = MS_STATE; if (!s || s.kind !== 'fammode') return; for (const b of $$('[data-act=md-pick]')) b.setAttribute('aria-pressed', b.dataset.v === s.m); for (const b of $$('[data-act=md-split]')) b.setAttribute('aria-pressed', b.dataset.v === s.split);
+  $('#md-all').hidden = s.m !== 'all'; $('#md-pot').hidden = s.m !== 'pot';
+  $('#md-pv').textContent = s.m === 'pot' ? 'Servono per calcolare i versamenti. Li vede chi fa parte della famiglia.' : 'Servono solo per il confronto qui sotto: non vengono salvati.';
+  const I = mInc(), E = eurNum(val('md-exp')), own = s.m === 'all' ? eurNum(val('md-own')) : NaN, box = $('#md-t'), T = sum(I, x => x.v);
+  if (I.some(x => !(x.v >= 0)) || !(T > 0) || !(E > 0)) { box.innerHTML = '<p class="note" style="margin:12px 0 0">Scrivi i redditi e le spese in comune: qui compare che cosa resta a ciascuno con i tre metodi.</p>'; return; }
+  const eq = potParts(E, potShare(I.map(x => x.v), 'eq')), pr = potParts(E, potShare(I.map(x => x.v), 'prop')), cell = (v, inc) => { const r = round2(inc - v); return `<td><b>${eurS(v)}</b><span class="sub ${r < 0 ? 'bad' : ''}">${r < 0 ? 'mancano' : 'restano'} ${eurS(Math.abs(r))}</span></td>`; }, left = round2(T - E - (own > 0 ? own * I.length : 0));
+  box.innerHTML = `<div class="scroll" style="margin-top:14px"><table class="tbl mdt"><tr><th>Versa</th><th>Parti uguali</th><th>In propor&shy;zione</th><th>Tutto insieme</th></tr>${I.map((x, i) => `<tr><td>${esc(x.n)}<span class="sub">su ${eurS(x.v)}</span></td>${cell(eq[i], x.v)}${cell(pr[i], x.v)}<td><b>tutto</b>${own > 0 ? `<span class="sub">${eurS(own)} per sé</span>` : ''}</td></tr>`).join('')}</table></div><p class="note" style="margin:10px 0 0">${left < 0 ? `Tutto insieme non basta: mancano <b>${eurS(-left)}</b> al mese.` : `Tutto insieme: restano in comune <b>${eurS(left)}</b> al mese, da decidere insieme.`}${T < E ? ' Le spese superano i redditi, qualunque modo scegliate.' : ''}</p>`;
+}
+function modeSave() {
+  const s = MS_STATE, F = S.meta.fam; if (!s.m) return toast('Scegliete uno dei tre modi');
+  if (s.m === 'all') { const raw = val('md-own').trim(), v = raw ? eurNum(raw) : 0; if (!(v >= 0)) return toast('Controlla la cifra personale'); if (v > 0) F.own = round2(v); else delete F.own; }
+  if (s.m === 'pot') {
+    const E = eurNum(val('md-exp')), I = mInc().filter(x => x.id), inc = {}; if (!(E > 0)) { $('#md-exp').focus(); return toast('Scrivi quanto spendete insieme in un mese'); }
+    for (const x of I) { if (x.raw && !(x.v >= 0)) return toast('Controlla il reddito di ' + x.n); if (x.raw) inc[x.id] = round2(x.v); }
+    if (s.split === 'prop' && I.some(x => !x.raw)) return toast('Scrivi il reddito di ' + I.find(x => !x.raw).n + ', oppure scegli Parti uguali'); if (s.split === 'prop' && !(sum(Object.values(inc)) > 0)) return toast('Serve almeno un reddito, oppure scegli Parti uguali');
+    const old = F.pots || [], m = old.length && allTx().length ? curYM() : '', p = { m, exp: round2(E), split: s.split, inc }; F.pots = [...old.filter(x => m && (x.m || '') < m), p];
+  }
+  famSetMode(s.m); commitMeta(); closeModal(); toastOk('Salvato: ' + FM[s.m][0].toLowerCase());
+}
+
+/* ---------- il punto del mese ---------- */
+const pointOf = M => (famData().points || {})[M] || null;
+const pointSet = (M, o) => { const P = (S.meta.fam.points ||= {}); P[M] = { t: '', ok: '', d: '', ...(P[M] || {}), ...o }; commitMeta(); };
+function famPointCard() {
+  const M = UI.month; if (M > curYM()) return ''; const x = pointOf(M), pr = pointOf(addM(M, -1)), done = x && x.d, ro = Store.ro; if (ro && !done && !(pr && pr.t)) return '';
+  return `<div class="card"><div class="ch"><h3>Il punto di ${mName(M)}</h3>${ro ? '' : `<button class="btn sm ${done ? '' : 'primary'}" data-act="pt-open" data-m="${M}">${done ? 'Riapri' : 'Inizia'}</button>`}</div>` +
+    (pr && pr.t ? `<p style="margin:0 0 8px">Per ${mName(M)} avevate deciso: <b>${esc(pr.t)}</b></p>` : '') +
+    `<p class="note" style="margin:0">${done ? `Fatto il ${fmtDate(x.d)}.${x.t ? ` Per ${mName(addM(M, 1))} avete deciso: <b>${esc(x.t)}</b>` : ''}` : 'Sedetevi insieme qualche minuto: segnate le spese, guardate com’è andata e decidete una cosa sola per il mese dopo.'}</p></div>`;
+}
+function openPoint(M, step) {
+  let s = MS_STATE; if (!s || s.kind !== 'point' || s.M !== M) s = { kind: 'point', M, t: 'e', ids: [], a: '', d: famDay(M) }; s.step = step || 1; MS_STATE = s;
+  const tab = `<div class="seg full" role="group" aria-label="Passi" style="margin-bottom:16px">${[[1, 'Spese'], [2, 'Com’è andata'], [3, 'Decisione']].map(([k, l]) => `<button type="button" data-act="pt-step" data-v="${k}" aria-pressed="${s.step === k}">${l}</button>`).join('')}</div>`;
+  openModal(mhead('Il punto di ' + mName(M)) + tab + (s.step === 1 ? pointIn(s) : s.step === 2 ? pointSee(s) : pointDecide(s))); $('#modal .modal').scrollTop = 0; if (s.step === 1) pointList();
+}
+/* 1. tante spese una dopo l'altra */
+function pointIn(s) {
+  const accs = S.meta.accounts.filter(a => !a.archived), sel = s.a && accs.some(a => a.id === s.a) ? s.a : (comAcc() || accs[0] || {}).id, cats = S.meta.categories.filter(c => c.type === s.t && !c.archived), ds = dsIndex(s.t).sort((a, b) => b.n - a.n || b.d.localeCompare(a.d)).slice(0, 80);
+  return `<div class="form"><div class="seg full" role="group" aria-label="Tipo">${[['e', 'Spesa'], ['i', 'Entrata']].map(([k, l]) => `<button type="button" data-act="pt-type" data-v="${k}" aria-pressed="${s.t === k}">${l}</button>`).join('')}</div>
+    <div class="frow">${field('qp-m', 'Importo (€)', inp('qp-m', '', 'inputmode="decimal" placeholder="0,00" autocomplete="off" enterkeyhint="next" data-autofocus'))}${field('qp-d', 'Giorno', `<input id="qp-d" type="date" min="${s.M}-01" max="${s.M}-${pad(dim(s.M))}" value="${s.d}">`)}</div>
+    ${field('qp-ds', 'Descrizione', inp('qp-ds', '', `list="qp-l" maxlength="120" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" placeholder="${s.t === 'e' ? 'Es. Bolletta della luce' : 'Es. Stipendio di Anna'}"`))}<datalist id="qp-l">${ds.map(e => `<option value="${esc(e.ds)}"></option>`).join('')}</datalist>
+    <div class="frow">${field('qp-c', 'Categoria', `<select id="qp-c"><option value="">Scegli…</option>${(s.t === 'e' ? GROUP_ORDER : ['Entrate']).map(g => { const l = cats.filter(c => c.group === g && !c.flag).sort((a, b) => a.name.localeCompare(b.name, 'it')); return l.length ? `<optgroup label="${esc(g)}">${l.map(c => opt(c.id, c.name)).join('')}</optgroup>` : ''; }).join('')}</select>`)}${field('qp-a', s.t === 'e' && famMode() !== 'all' ? 'Pagata con' : 'Conto', `<select id="qp-a">${accSel(accs, sel)}</select>`)}</div>
+    <button class="btn primary full" data-act="qp-add">${ic('plus')}Aggiungi</button></div><div id="qp-list"></div>` + mfoot('', '<button class="btn" data-act="pt-step" data-v="2">Avanti: com’è andata</button>');
+}
+function pointList() {
+  const s = MS_STATE, box = $('#qp-list'); if (!box || !s || s.kind !== 'point') return; const l = s.ids.map(id => txById().get(id)).filter(Boolean).reverse(), n = txMonth(s.M).filter(r => r.t !== 't').length, st = monthStats(s.M);
+  box.innerHTML = (l.length ? `<div class="lab" style="margin:18px 0 2px">Aggiunte adesso (${l.length})</div><div class="list">${l.map(r => `<div class="row"><div class="main1"><div class="t1">${esc(r.ds || catOf(r.c)?.name || '')}</div><div class="t2">${esc(catOf(r.c)?.name || '')} · ${fmtShort(r.d)}</div></div><span class="num amt ${r.t === 'i' ? 'good' : ''}">${r.t === 'i' ? '+' : '−'}${eur(r.m)}</span><button class="iconbtn" data-act="qp-rm" data-id="${esc(r.id)}" aria-label="Elimina ${esc(r.ds || 'il movimento')}">${ic('x')}</button></div>`).join('')}</div>` : '') +
+    `<p class="note" style="margin:14px 0 0">${n ? `In ${mName(s.M)} ci sono ${n === 1 ? '1 movimento' : n + ' movimenti'}: uscite ${eur(st.exp)}${st.inc > 0.004 ? `, entrate ${eur(st.inc)}` : ''}.` : `In ${mName(s.M)} non c’è ancora nessun movimento.`}</p>`;
+}
+function pointGuess() { const s = MS_STATE; if (!s || s.kind !== 'point') return; const q = sgNorm(val('qp-ds').trim()), e = q && dsIndex(s.t).find(x => sgNorm(x.ds) === q), c = $('#qp-c'); if (!e || !c || s.hand || c.value === e.c || ![...c.options].some(o => o.value === e.c)) return; c.value = e.c; s.auto = true; c.dispatchEvent(new Event('change', { bubbles: true })); s.auto = false; }
+function pointAdd() {
+  const s = MS_STATE, m = eurNum(val('qp-m')), d = val('qp-d'), c = val('qp-c'), a = val('qp-a'), ds = val('qp-ds').trim(); if (!(m > 0)) { $('#qp-m').focus(); return toast('Inserisci un importo maggiore di zero'); }
+  if (!RE_D.test(d) || d.slice(0, 7) !== s.M) return toast(`Il giorno deve essere in ${mLabel(s.M).toLowerCase()}`); if (!c) return toast('Scegli la categoria'); if (!a) return toast('Scegli il conto');
+  const r = { id: uid(), d, t: s.t, a, m: round2(m), c, ds, tg: [], n: '' }, e = ds && dsIndex(s.t).find(x => sgNorm(x.ds) === sgNorm(ds)); if (e && e.c === c && e.sc && subName(c, e.sc)) r.sc = e.sc;
+  s.ids.push(r.id); s.a = a; s.d = d; saveTx(r); $('#qp-m').value = ''; $('#qp-ds').value = ''; s.hand = false; s.auto = true; const k = $('#qp-c'); k.value = ''; k.dispatchEvent(new Event('change', { bubbles: true })); s.auto = false; pointList(); $('#qp-m').focus();
+}
+/* 2. che cosa è successo */
+function pointSee(s) {
+  const M = s.M, p = addM(M, -1), a = monthStats(M), b = monthStats(p), md = famModeAt(famDay(M)), Q = md === 'pot' ? famPot(M) : null, had = txMonth(p).some(r => r.t !== 't'), kp = (l, v, x, c = '') => `<div><span class="lab">${l}</span><b class="num ${c}">${v}</b>${x || ''}</div>`, dl = (n, o, up) => (had ? delta(n - o, eur0, up) : ''), left = Q ? Q.put - a.exp : a.net;
+  const top = Object.entries(a.byCat).filter(([, v]) => v > 0.004).sort((x, y) => y[1] - x[1]).slice(0, 5), bud = budgetRows(M).filter(x => x.budget > 0), over = bud.filter(x => x.spent > x.budget + 0.004), pr = pointOf(p), open = md === 'own' ? famSettle() : [];
+  return `<div class="pkp">${Q ? kp('Versati', eur0(Q.put), '') : md === 'all' || a.inc > 0.004 ? kp('Entrate', eur0(a.inc), dl(a.inc, b.inc, true)) : ''}${kp('Uscite', eur0(a.exp), dl(a.exp, b.exp, false))}${Q || md === 'all' || a.inc > 0.004 ? kp(left < 0 ? 'Mancano' : 'Restano', eur0(Math.abs(left)), '', left < 0 ? 'bad' : '') : ''}</div>${had ? `<p class="note" style="margin:8px 0 0">Le frecce confrontano con ${mName(p)}.</p>` : ''}` +
+    (top.length ? `<h3 class="mdh">Dove sono andati</h3><div class="potl">${top.map(([c, v]) => { const o = b.byCat[c] || 0; return `<div><div class="poth"><b>${esc(catOf(c)?.name || 'Senza categoria')}</b><span class="num">${eur0(v)}</span></div><div class="prog"><i style="width:${a.exp > 0 ? Math.min(100, v / a.exp * 100) : 0}%"></i></div>${had && Math.abs(v - o) >= 1 ? `<div class="potf"><span>${v > o ? eur0(v - o) + ' in più' : eur0(o - v) + ' in meno'} di ${mName(p)}</span></div>` : ''}</div>`; }).join('')}</div>` : `<div class="empty">Nessuna spesa in ${mLabel(M).toLowerCase()}</div>`) +
+    (bud.length ? `<h3 class="mdh">Budget</h3>${over.length ? `<div class="list">${over.map(x => `<div class="row"><div class="main1"><div class="t1">${esc(x.cat.name)}</div><div class="t2">${eur0(x.spent)} su ${eur0(x.budget)}</div></div><span class="num bad">+${eur0(x.spent - x.budget)}</span></div>`).join('')}</div>` : `<p style="margin:0"><span class="pill good">${ic('check')}Nessun budget superato</span></p>`}` : '') +
+    (Q ? `<h3 class="mdh">Versamenti alla cassa</h3>${Q.lack.length ? `<p class="note" style="margin:0">Manca il reddito di ${Q.lack.map(x => esc(x.name)).join(', ')}.</p>` : potRows(M, Q)}` : '') +
+    (md === 'own' ? `<h3 class="mdh">Tra voi</h3>${open.length ? `<div class="list">${open.map(x => `<div class="row"><div class="main1"><div class="t1" style="white-space:normal"><b>${esc(famP(x.from)?.name || '?')}</b> deve a <b>${esc(famP(x.to)?.name || '?')}</b></div></div><b class="num amt">${eur(x.m)}</b></div>`).join('')}</div>` : `<p style="margin:0"><span class="pill good">${ic('check')}In pari</span></p>`}` : '') +
+    (md === 'all' && ownRow(M) ? `<div class="list" style="margin-top:16px">${ownRow(M)}</div>` : '') +
+    (pr && pr.t ? `<h3 class="mdh">La decisione di ${mName(p)}</h3><p style="margin:0 0 10px"><b>${esc(pr.t)}</b></p><div class="seg full" role="group" aria-label="Com’è andata">${[['y', 'Riuscita'], ['p', 'A metà'], ['n', 'Non riuscita']].map(([k, l]) => `<button type="button" data-act="pt-ok" data-v="${k}" aria-pressed="${pr.ok === k}">${l}</button>`).join('')}</div>` : '') +
+    mfoot('<button class="btn" data-act="pt-step" data-v="1">Indietro</button>', '<button class="btn primary" data-act="pt-step" data-v="3">Avanti: la decisione</button>');
+}
+/* 3. una decisione sola */
+function pointDecide(s) {
+  const x = pointOf(s.M), n = mName(addM(s.M, 1)); return `<div class="form">${field('pt-t', 'Una cosa sola per ' + n, `<textarea id="pt-t" maxlength="160" data-autofocus placeholder="Es. Mettere da parte 200 € per le vacanze">${esc(s.txt ?? (x ? x.t : ''))}</textarea>`)}<p class="note" style="margin:0">Decidetela insieme. Se non siete d’accordo lasciate vuoto: ne riparlate con calma. Il mese prossimo l’app vi chiede com’è andata.</p></div>` +
+    mfoot('<button class="btn" data-act="pt-step" data-v="2">Indietro</button>', '<button class="btn primary" data-act="pt-done">Chiudi il punto</button>');
+}
+
+/* ---------- controllo dei dati importati ---------- */
+function coupleClean(f, ids) {
+  const o = {}, n2 = v => (typeof v === 'number' && isFinite(v) && v >= 0 && v < 1e9 ? round2(v) : 0), ym = v => (typeof v === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(v) ? v : ''), A = v => (Array.isArray(v) ? v : []).filter(isObj).slice(0, 200), str = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '');
+  const modes = A(f.modes).filter(x => keyIn(FM, x.m)).map(x => ({ d: RE_D.test(x.d || '') ? x.d : '', m: x.m })); if (modes.length) o.modes = modes;
+  const pots = A(f.pots).filter(x => n2(x.exp) > 0).map(x => ({ m: ym(x.m), exp: n2(x.exp), split: x.split === 'eq' ? 'eq' : 'prop', inc: Object.fromEntries(Object.entries(isObj(x.inc) ? x.inc : {}).filter(([k, v]) => ids.has(k) && typeof v === 'number' && isFinite(v) && v >= 0 && v < 1e9).map(([k, v]) => [k, round2(v)])) })); if (pots.length) o.pots = pots;
+  if (n2(f.own) > 0) o.own = n2(f.own); const pt = Object.entries(isObj(f.points) ? f.points : {}).filter(([k, v]) => ym(k) && isObj(v)).slice(-600).map(([k, v]) => [k, { t: str(v.t, 160), ok: ['y', 'p', 'n'].includes(v.ok) ? v.ok : '', d: RE_D.test(v.d || '') ? v.d : '' }]); if (pt.length) o.points = Object.fromEntries(pt); return o;
+}
+const keyIn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k);
+
+function coupleRegister() {
+  const keep = () => { const s = MS_STATE; if (s && s.kind === 'point') { if ($('#pt-t')) s.txt = val('pt-t'); if ($('#qp-d') && RE_D.test(val('qp-d'))) s.d = val('qp-d'); if ($('#qp-a')) s.a = val('qp-a'); } };
+  Object.assign(ACT, {
+    'md-open': openMode, 'md-pick': el => { MS_STATE.m = el.dataset.v; modeDraw(); }, 'md-split': el => { MS_STATE.split = el.dataset.v; modeDraw(); }, 'md-save': modeSave,
+    'md-own': el => { const M = el.dataset.m, n = ownPay(M); if (n) toastOk(n === 1 ? 'Registrata' : `Registrate ${n} uscite`); if (MS_STATE && MS_STATE.kind === 'point') openPoint(M, 2); },
+    'md-pour': el => openTx(null, { t: 't', a: 'mem-' + el.dataset.id, to: (comAcc() || {}).id, d: famDay(el.dataset.m), m: String(el.dataset.v).replace('.', ','), ds: 'Versamento nella cassa' }),
+    'pt-open': el => openPoint(el.dataset.m, 1), 'pt-step': el => { keep(); openPoint(MS_STATE.M, +el.dataset.v); }, 'pt-type': el => { keep(); MS_STATE.t = el.dataset.v; MS_STATE.hand = false; openPoint(MS_STATE.M, 1); },
+    'qp-add': pointAdd, 'qp-rm': el => arm(el, () => { const id = el.dataset.id; MS_STATE.ids = MS_STATE.ids.filter(x => x !== id); deleteTx(id); pointList(); }),
+    'pt-ok': el => { const p = addM(MS_STATE.M, -1); pointSet(p, { ok: el.dataset.v }); for (const b of $$('[data-act=pt-ok]')) b.setAttribute('aria-pressed', b === el); },
+    'pt-done': () => { const M = MS_STATE.M; pointSet(M, { t: val('pt-t').trim().replace(/\s+/g, ' ').slice(0, 160), d: todayStr() }); closeModal(); toastOk(`Punto di ${mName(M)} fatto`); }
+  });
+  document.addEventListener('input', e => { const i = e.target.id || ''; if (/^(mi-|md-exp$|md-own$)/.test(i)) modeDraw(); if (i === 'qp-ds') pointGuess(); });
+  document.addEventListener('change', e => { const s = MS_STATE; if (e.target.id === 'qp-c' && s && s.kind === 'point' && !s.auto) s.hand = !!e.target.value; });
+  document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const i = e.target.id; if (i === 'qp-m') { e.preventDefault(); $('#qp-ds').focus(); } else if (i === 'qp-ds') { e.preventDefault(); pointAdd(); } });
+}
+
 function recvRegister() {
-  famRegister(); invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
+  famRegister(); coupleRegister(); invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
   Object.assign(ACT, {
     'rc-tab': el => { UI.rcTab = el.dataset.v; render(); },
     'rc-new': () => openRecv(null),
@@ -5643,7 +5846,7 @@ function txForm() {
   const s = MS_STATE, o = s.old || {}, d = s.draft || {}, t = s.t;
   const g = (k, dflt) => (d[k] !== undefined && d[k] !== null ? d[k] : (o[k] !== undefined ? o[k] : dflt));
   const accs = S.meta.accounts.filter(a => !a.archived || a.id === o.a || a.id === o.to);
-  const last = Store.prefs.lastacc;
+  const last = Store.fam && famMode() === 'all' && /^mem-/.test(Store.prefs.lastacc || '') ? '' : Store.prefs.lastacc;
   const selA = g('a', accs.find(a => a.id === last) ? last : (accs.find(a => a.id === 'banca') || accs[0])?.id);
   const accOpts = sel => accSel(accs, sel);
   const selTo = g('to', accs.find(a => a.id !== selA)?.id);
@@ -5657,7 +5860,7 @@ function txForm() {
   const body = `<div class="form">
     <div class="seg full" role="group" aria-label="Tipo">${[['e', 'Spesa'], ['i', 'Entrata'], ['t', 'Trasferimento']].map(([k, l]) => `<button type="button" data-act="tx-type" data-v="${k}" aria-pressed="${t === k}">${l}</button>`).join('')}</div>
     ${field('tx-amt', 'Importo (€)', `<input id="tx-amt" class="amount" inputmode="decimal" placeholder="0,00" value="${esc(d.m !== undefined ? d.m : (o.m !== undefined ? String(o.m).replace('.', ',') : ''))}" data-autofocus autocomplete="off">`)}
-    <div class="frow">${field('tx-date', 'Data', `<input id="tx-date" type="date" value="${esc(g('d', todayStr()))}">`)}${field('tx-acc', t === 't' ? 'Da conto' : Store.fam && t === 'e' ? 'Pagata con' : 'Conto', `<select id="tx-acc">${accOpts(selA)}</select>`)}</div>
+    <div class="frow">${field('tx-date', 'Data', `<input id="tx-date" type="date" value="${esc(g('d', todayStr()))}">`)}${field('tx-acc', t === 't' ? 'Da conto' : Store.fam && t === 'e' && famMode() !== 'all' ? 'Pagata con' : 'Conto', `<select id="tx-acc">${accOpts(selA)}</select>`)}</div>
     ${t === 't' ? field('tx-to', 'A conto', `<select id="tx-to">${accOpts(selTo)}</select>`) : catSel}
     ${t === 't' && o.cov ? (() => { const cc = cardList().find(c => c.debt === o.a && c.card === o.to); return cc ? `<div class="card" style="background:var(--surface2);padding:12px"><div class="note" style="margin:0 0 8px">Questa è una ricarica della carta: ${o.cov.length - (o.skip || []).length} movimenti collegati.</div><button type="button" class="btn sm" data-act="card-links" data-id="${esc(cc.id)}" data-r="${esc(o.id)}">${ic('edit')}Modifica i movimenti collegati</button></div>` : ''; })() : ''}
     ${t === 't' && !s.old ? '<div id="tx-rl" hidden></div>' : ''}
