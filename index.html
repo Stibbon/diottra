@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2YRTNtZG49F8bEY3TVbKnSQHK/zh4PpTwMBUbtNMCuo=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Qf1vV69HhZ2N87GTQWa+4pEh23EVOlFlFNAYUtM2fQ0=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -660,6 +660,7 @@ document.getElementById('nostart').remove();
    DIOTTRA — core: utilities, state, calculations
    ===================================================================== */
 const $ = (s, r = document) => r.querySelector(s);
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) $('link[rel=manifest]').remove();
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const NF2 = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
