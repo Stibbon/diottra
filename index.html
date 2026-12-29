@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-gZgMub/zBmKOTUfbt1zJurQgnxpYphVVXWMuDZn5haI=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WpqWmrMs0c11vbQv/lq480GtO11pafoXktrY8wWHh+Y=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -632,6 +632,11 @@ button.row{transition:background .15s}
 .potl{display:grid;gap:16px}.potl .prog{margin-top:7px}.poth{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;font-size:14.5px}.poth b{font-weight:500;min-width:0;overflow-wrap:anywhere}.potf{display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;margin-top:7px;font-size:13px;color:var(--fg2)}
 @media(max-width:350px){.mdt :is(td,th){padding-left:3px;padding-right:3px;font-size:12px}}
 .pth .card p,.modal p{overflow-wrap:anywhere}
+.iconbtn.armed{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:36px;height:auto;min-height:36px;padding:0 12px;flex:none;border:1px solid var(--bad);color:var(--bad);font:600 13px/1.2 var(--font-body);white-space:nowrap}
+.fpl{display:grid;gap:8px}.fpl:empty{display:none}.fpr{display:grid;grid-template-columns:minmax(0,1fr) 118px 36px;gap:8px;align-items:center}.fpr .iconbtn{justify-self:end}.fpr.eu{grid-template-columns:minmax(0,1fr) 116px 14px 36px}.fpr.eu [data-inc]{text-align:right;font-variant-numeric:tabular-nums}.fpr>*{min-width:0}
+@media(min-width:900px){.spc.mid{max-width:760px;margin-left:auto;margin-right:auto}}
+.pth .card>.btn{align-self:flex-start}
+.famtop{flex-direction:row}.mf>div:first-child{display:flex;gap:8px;flex-wrap:wrap}
 /* sottocategorie */
 .subc .chip{min-height:38px;padding:6px 13px;font-size:14px;color:var(--fg);max-width:100%;text-align:left;cursor:pointer}.subc .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.subc .chip .ic{width:14px;height:14px}.subc .chip.dash{border-style:dashed;color:var(--fg2)}
 .subn{display:flex;gap:8px;align-items:center;margin-top:8px}.subn input{flex:1;min-width:0}.subn .btn,.subn .iconbtn,.subn .note{flex:none}#k-subs>.subn:first-child{margin-top:0}
@@ -2210,8 +2215,8 @@ function closeModal() { const m = $('#modal'); const th = MS_STATE && MS_STATE.k
 const mhead = t => `<div class="mh"><h2>${t}</h2><button class="iconbtn" data-act="close" aria-label="Chiudi">${ic('x')}</button></div>`;
 function arm(btn, fn) {
   if (btn.dataset.armed) { fn(); return; }
-  btn.dataset.armed = '1'; const old = btn.innerHTML; btn.innerHTML = 'Conferma';
-  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.innerHTML = old; } }, 3000);
+  btn.dataset.armed = '1'; btn.classList.add('armed'); const old = btn.innerHTML; btn.innerHTML = 'Conferma';
+  setTimeout(() => { if (btn.isConnected) { delete btn.dataset.armed; btn.classList.remove('armed'); btn.innerHTML = old; } }, 3000);
 }
 const opt = (v, l, sel) => `<option value="${esc(v)}"${sel ? ' selected' : ''}>${esc(l)}</option>`;
 const delta = (d, fmt = eur0, goodUp = true) => {
@@ -2332,12 +2337,12 @@ function flowSummary(M) {
 }
 VIEWS.home = function () {
   const M = UI.month, P = addM(M, -1), st = monthStats(M), sp = monthStats(P);
-  const nw = nwAt(M), nwp = nwAt(P), pf = portfolio(M), em = emergencyMonths(M), tgt = settings().emergencyMonths;
+  const nw = nwAt(M), nwp = nwAt(P), pf = portfolio(M), em = emergencyMonths(M), tgt = settings().emergencyMonths, put = famPuts(M);
   const kpis = `<div class="grid g-kpi">` +
     kpi('Patrimonio netto', isFinite(nw) ? eur0(nw) : '–', (isFinite(nw) && isFinite(nwp) ? delta(nw - nwp) + '<span class="muted">vs mese prec.</span>' : '') + (pf.est ? estPill() : '')) +
-    kpi('Entrate', eur0(st.inc), delta(st.inc - sp.inc) + '<span class="muted">vs mese prec.</span>') +
+    kpi(put ? 'Versati' : 'Entrate', eur0(put ? st.inc + put[0] : st.inc), delta(put ? st.inc + put[0] - sp.inc - put[1] : st.inc - sp.inc) + '<span class="muted">vs mese prec.</span>') +
     kpi('Spese', eur0(st.exp), delta(st.exp - sp.exp, eur0, false) + '<span class="muted">vs mese prec.</span>') +
-    kpi('Risparmio', `<span class="${st.net < 0 ? 'bad' : ''}">${eur0(st.net)}</span>`, `<span>Tasso ${pct(st.rate)}</span>`) +
+    (put ? kpi('Restano in comune', `<span class="${st.net + put[0] < -0.004 ? 'bad' : ''}">${eur0(st.net + put[0])}</span>`, '<span>versati − spese</span>') : kpi('Risparmio', `<span class="${st.net < 0 ? 'bad' : ''}">${eur0(st.net)}</span>`, `<span>Tasso ${pct(st.rate)}</span>`)) +
     kpi('Fondo di emergenza', isFinite(em) ? dec(em, 1) + ' mesi' : '–', isFinite(em) ? (em >= tgt ? `<span class="pill good">${ic('check')}Obiettivo ${tgt} mesi</span>` : `<span class="pill warn">${ic('alert')}Obiettivo ${tgt} mesi</span>`) : '') + `</div>`;
 
   // net worth chart
@@ -4863,7 +4868,7 @@ const Fam = {
   async denied(st) { if (Store !== st || st.closed || st.fam.arch || this.gone_) return; this.gone_ = true; const id = st.fam.id; try { this.busy = false; await this.home(); const r = this.rec(id); if (r) await this.lost(r); } finally { this.gone_ = false; } },
   /* dati letti e aggiornati: primo avvio, persone, cambio di chiave rimasto in sospeso */
   async ready(st) {
-    if (Store !== st || st.closed) return; if (S.needsSeed) { if (!st.ro) famSeed(st.fam.name); return; } if (st.fam.arch || !this.doc || !S.meta) return;
+    if (Store !== st || st.closed) return; if (S.needsSeed) { if (!st.ro) { const n = this.first; this.first = null; famSeed(st.fam.name, n && n.id === st.fam.id ? n.l : null); } return; } if (st.fam.arch || !this.doc || !S.meta) return;
     if (this.doc.rot && this.role() === 'admin' && !this.rotating) { this.rotating = true; try { await this.rotate(st.fam.id, this.raw); } catch (e) { } this.rotating = false; if (Store !== st || st.closed) return; }
     await this.people(st);
   },
@@ -4886,12 +4891,12 @@ const Fam = {
   async dropInvites(id, old) { const F = Fb.F, l = (await F.getDocsFromServer(this.col(id, 'invites'))).docs; for (const x of l) if (!old || Fb.fromDb(x.data()).exp < Date.now()) { const b = F.writeBatch(Fb.db); b.delete(x.ref); await b.commit(); } return l.length; },
 
   /* ---- creare, invitare, entrare ---- */
-  async create(name, mine) {
+  async create(name, mine, others) {
     const uid = Store.uid, id = FK.id(), kid = Vault.hex(FK.rnd(16)), raw = FK.rnd(32), k = await FK.pair(), r = { id, name, kid, keys: { [kid]: FK.b64(raw) }, prv: k.prv, pub: k.pub, show: 'none' };
     const d = { v: 1, ver: 1, kid, roles: { [uid]: 'admin' }, people: { [uid]: await this.seal(raw, id, 'people/' + uid, kid, { n: mine, e: Store.email, pub: k.pub }) }, wraps: {}, rot: false, by: '' };
     await this.keep(r); /* prima si mette al sicuro la chiave, poi si crea lo spazio */
     try { const b = Fb.F.writeBatch(Fb.db); b.set(this.ref(id), this.boxed(d)); await withTimeout(b.commit(), 20000); } catch (e) { await this.unkeep(id); throw e; }
-    closeModal(); this.ask = id; await this.go(id, 'family');
+    closeModal(); this.ask = id; this.first = { id, l: [famNew(mine, 'adult', 'u-' + uid), ...(others || []).map(o => famNew(o.n, o.k))] }; this.first.l[0].uid = uid; await this.go(id, 'family');
   },
   async keep(r) { const s = settings(), i = (s.fams ||= []).findIndex(f => f.id === r.id), old = i >= 0 ? clone(s.fams[i]) : null; if (i >= 0) s.fams[i] = r; else s.fams.push(r); this.old_ = old; commitMeta(); try { await withTimeout(Store.saved(), 25000); } catch (e) { await this.unkeep(r.id); throw e; } },
   async unkeep(id) { const s = settings(); s.fams = (s.fams || []).filter(f => f.id !== id); if (this.old_ && this.old_.id === id) s.fams.push(this.old_); commitMeta(); try { await withTimeout(Store.saved(), 15000); } catch (e) { } },
@@ -4974,14 +4979,15 @@ const famP = id => famData().people.find(p => p.id === id);
 const famAdults = () => famData().people.filter(p => p.kind === 'adult');
 const famKids = () => famData().people.filter(p => p.kind === 'child');
 const memId = p => 'mem-' + p.id;
+const famNew = (n, k, id) => (k === 'child' ? { id: id || 'k-' + uid(), name: n, kind: 'child', pocket: null, goal: null, moves: [] } : { id: id || 'a-' + uid(), name: n, kind: 'adult', on: [{ id: '1', f: S.meta && Store.fam && allTx().length ? todayStr() : '', t: '' }] });
 const famOn = (p, d) => (p.on || []).some(i => (!i.f || d >= i.f) && (!i.t || d <= i.t));
 const famNow = p => (p.on || []).some(i => !i.t);
 const famAccName = n => 'Di tasca di ' + n;
-function famSeed(name) {
+function famSeed(name, add) {
   const d = EMPTY_SEED(), m = d.meta, cat = (id, n, g, i) => ({ id, name: n, type: 'e', color: PAL_HEX[i % 8], group: g, flag: null, archived: false });
   m.accounts = [{ id: 'comune', name: 'Conto comune', kind: 'liq', open: 0, inTotal: true, archived: false }, { id: 'contanti', name: 'Contanti di casa', kind: 'liq', open: 0, inTotal: true, archived: false }];
-  m.categories.splice(m.categories.findIndex(c => c.id === 'e6'), 0, cat('f-bol', 'Bollette', 'Casa', 1), cat('f-figli', 'Figli', 'Altro', 4), cat('f-paga', 'Paghetta', 'Altro', 6)); m.fam = { name, people: [], quote: [] };
-  d.patrimoni.holdings = [liqHold(m.accounts.map(a => a.id))]; UI.view = 'family'; seedApply(d);
+  m.categories.splice(m.categories.findIndex(c => c.id === 'e6'), 0, cat('f-bol', 'Bollette', 'Casa', 1), cat('f-figli', 'Figli', 'Altro', 4), cat('f-paga', 'Paghetta', 'Altro', 6)); m.fam = { name, people: add || [], quote: [] }; for (const p of m.fam.people) if (p.kind === 'adult') m.accounts.push({ id: memId(p), name: famAccName(p.name), kind: 'mem', open: 0, inTotal: false, archived: false });
+  d.patrimoni.holdings = [liqHold(m.accounts.filter(a => a.kind === 'liq').map(a => a.id))]; UI.view = 'family'; seedApply(d);
 }
 /* allinea le persone a chi fa parte dello spazio; gli id dipendono dall'account, così due dispositivi arrivano allo stesso risultato */
 function famSync(who) {
@@ -5042,7 +5048,7 @@ function kidPay(p, due, skip) {
 function spaceBar() {
   const l = Fam.list().filter(f => !f.left && !f.lost), cur = Store.fam ? Store.fam.id : ''; if (!l.length && !Store.fam) return '';
   const b = (id, n) => `<button data-act="fm-go" data-id="${esc(id)}" aria-pressed="${cur === id && !(id && Store.fam.arch)}">${id ? ic('family') : ''}<span>${esc(n)}</span></button>`;
-  return (l.length ? `<div class="spc"><div class="seg full" role="group" aria-label="Spazio">${b('', 'Io')}${l.map(f => b(f.id, f.name)).join('')}</div></div>` : '') +
+  return (l.length ? `<div class="spc${UI.view === 'family' ? ' mid' : ''}"><div class="seg full" role="group" aria-label="Spazio">${b('', 'Io')}${l.map(f => b(f.id, f.name)).join('')}</div></div>` : '') +
     (Store.fam && Store.fam.arch ? `<div class="banner">${ic('family')}<span style="flex:1 1 220px"><b>Copia di ${esc(Store.fam.name)}</b> fino al ${fmtDate(Store.fam.left)}. Si può solo guardare.</span><button class="btn sm primary" data-act="fm-go" data-id="">Torna a Io</button></div>` : Store.fam && Store.ro ? `<p class="note" style="margin:-4px 0 12px">Qui puoi solo guardare: per modificare chiedi a chi gestisce la famiglia.</p>` : '');
 }
 const famEmpty = () => `<div class="card"><h2>Lo spazio è ancora vuoto</h2><p class="fg2">I dati compaiono appena qualcuno che può modificarli apre ${esc(Store.fam.name)}.</p></div>`;
@@ -5125,6 +5131,11 @@ function famPeopleCard(F, me, adm, ro) {
     (inv.length ? `<div class="lab" style="margin:14px 0 2px">Inviti in attesa</div><div class="list">${inv.map(i => `<div class="row"><div class="main1"><div class="t1">${esc(i.email)}</div><div class="t2">${FAM_ROLE[i.role] || ''} · scade il ${fmtShort(new Date(i.exp).toISOString().slice(0, 10))}</div></div><button class="btn sm" data-act="fm-uninv" data-id="${esc(i.id)}">Annulla</button></div>`).join('')}</div>` : '') +
     (Store.fam.arch ? '' : `<div class="toolbar" style="margin:14px 0 0">${ro ? '' : '<button class="btn" data-act="fm-adult">Aggiungi chi non usa l’app</button><button class="btn" data-act="fm-name">Cambia nome</button>'}<button class="btn danger" data-act="fm-leave">${Object.keys(R).length === 1 ? 'Chiudi la famiglia' : 'Esci dalla famiglia'}</button></div>`) + `</div>`;
 }
+/* righe con le altre persone, quando si crea la famiglia */
+const famRow = () => `<div class="fpr"><input class="fpn" maxlength="30" autocomplete="off" placeholder="Nome" aria-label="Nome"><select class="fpk" aria-label="Adulto o figlio">${opt('adult', 'Adulto', true)}${opt('child', 'Figlio')}</select><button type="button" class="iconbtn" data-act="fm-prm" aria-label="Togli la persona">${ic('x')}</button></div>`;
+function famRows() { return $$('#fm-ppl .fpr').map(r => ({ n: r.querySelector('.fpn').value.trim(), k: r.querySelector('.fpk').value })).filter(x => x.n); }
+/* si può eliminare solo chi non usa l'app e non compare in nessun movimento */
+const famFree = p => p.kind === 'adult' && !p.uid && !allTx().some(r => r.a === memId(p) || r.to === memId(p));
 function openInvite(pid) {
   const free = famAdults().filter(p => !p.uid && famNow(p)); MS_STATE = { kind: 'faminvite' };
   openModal(mhead('Invita una persona') + `<div class="form">${field('fi-e', 'La sua email di Google', inp('fi-e', '', 'type="email" inputmode="email" data-autofocus autocomplete="off" autocapitalize="none" placeholder="nome@gmail.com"'))}${field('fi-r', 'Che cosa può fare', `<select id="fi-r">${['edit', 'view', 'admin'].map(k => opt(k, `${FAM_ROLE[k]}: ${FAM_ROLE_T[k]}`, k === 'edit')).join('')}</select>`)}${free.length ? field('fi-p', 'Chi è', `<select id="fi-p">${opt('', 'Una persona nuova', !pid)}${free.map(p => opt(p.id, p.name + ', già nell’elenco', pid === p.id)).join('')}</select>`) : ''}<p class="note" style="margin:0">Vedrà anche tutto lo storico della famiglia. L’invito vale 7 giorni e si usa una volta sola, con quell’email.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn primary" data-act="fi-go">Crea l’invito</button>'));
@@ -5143,7 +5154,7 @@ function openPerson(u, pid) {
   openModal(mhead(esc(n)) + `<div class="form">${w && w.e ? `<p class="note" style="margin:0">${esc(w.e)}</p>` : ''}${p && !Store.ro ? field('fp-n', 'Nome', inp('fp-n', p.name, 'maxlength="30" autocomplete="off"')) : ''}` +
     (u && adm ? field('fp-r', 'Che cosa può fare', `<select id="fp-r" ${last ? 'disabled' : ''}>${['admin', 'edit', 'view'].map(k => opt(k, `${FAM_ROLE[k]}: ${FAM_ROLE_T[k]}`, k === role)).join('')}</select>${last ? '<p class="note" style="margin:6px 0 0">Per cambiarlo, prima fai gestire la famiglia anche a un’altra persona.</p>' : ''}`) : u ? `<p style="margin:0">${FAM_ROLE[role]}: ${FAM_ROLE_T[role]}.</p>` : `<p class="note" style="margin:0">${p && famNow(p) ? 'Non usa l’app, ma partecipa alle spese.' : 'Non partecipa più alle spese.'}</p>`) +
     (B && Math.abs(B.diff) >= 0.01 ? `<p style="margin:0">${B.diff > 0 ? 'Deve riavere' : 'Deve ancora mettere'} <b>${eur(Math.abs(B.diff))}</b>.</p>` : '') + `<p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` +
-    mfoot((u && adm && u !== me ? '<button class="btn danger" data-act="fp-rm">Togli dalla famiglia</button>' : !u && p && !Store.ro ? (famNow(p) ? `<button class="btn" data-act="fp-off">Non partecipa più</button>${adm ? '<button class="btn" data-act="fp-inv">Invita</button>' : ''}` : '<button class="btn" data-act="fp-on">Partecipa di nuovo</button>') : ''), Store.ro ? '<button class="btn primary" data-act="close">Chiudi</button>' : '<button class="btn primary" data-act="fp-save">Salva</button>'));
+    mfoot((u && adm && u !== me ? '<button class="btn danger" data-act="fp-rm">Togli dalla famiglia</button>' : !u && p && !Store.ro ? (famNow(p) ? `<button class="btn" data-act="fp-off">Non partecipa più</button>${adm ? '<button class="btn" data-act="fp-inv">Invita</button>' : ''}` : '<button class="btn" data-act="fp-on">Partecipa di nuovo</button>') + (famFree(p) ? '<button class="btn danger" data-act="fp-del">Elimina</button>' : '') : ''), Store.ro ? '<button class="btn primary" data-act="close">Chiudi</button>' : '<button class="btn primary" data-act="fp-save">Salva</button>'));
 }
 function personSave() {
   const s = MS_STATE, p = s.pid ? famP(s.pid) : null, n = $('#fp-n') ? val('fp-n').trim() : ''; if (p && $('#fp-n')) { if (!n) return Gate.msg('Scrivi il nome.'); if (n !== p.name) { p.name = n; famAcc(); commitMeta(); } }
@@ -5208,8 +5219,9 @@ function famRegister() {
   const per = u => famData().people.find(p => p.uid === u);
   Object.assign(ACT, {
     'fm-go': el => { const id = el.dataset.id; if (!id) return Fam.home(); if (Store.fam && Store.fam.id === id && !Store.fam.arch) return; Fam.go(id, el.dataset.v); },
-    'fm-new': () => { MS_STATE = { kind: 'famnew' }; const n = (Fb.auth.currentUser && Fb.auth.currentUser.displayName || '').split(' ')[0]; openModal(mhead('Crea una famiglia') + `<div class="form">${field('fm-n', 'Nome', inp('fm-n', '', 'data-autofocus maxlength="30" autocomplete="off" placeholder="Es. Casa nostra"'))}${field('fm-me', 'Il tuo nome, come lo vedono gli altri', inp('fm-me', n, 'maxlength="30" autocomplete="off"'))}<p class="note" style="margin:0">Parte vuota, con un conto comune e le categorie di casa. Poi inviti gli altri, se vuoi.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn primary" data-act="fm-create">Crea</button>')); },
-    'fm-create': () => { const n = val('fm-n').trim(), m = val('fm-me').trim(); if (!n) return Gate.msg('Scrivi un nome per la famiglia.'); if (!m) return Gate.msg('Scrivi il tuo nome.'); if (Fam.list().filter(f => !f.left && !f.lost).length >= 5) return Gate.msg('Puoi far parte di 5 famiglie al massimo.'); Gate.work('Preparo lo spazio…', () => Fam.create(n, m)); },
+    'fm-new': () => { MS_STATE = { kind: 'famnew' }; const n = (Fb.auth.currentUser && Fb.auth.currentUser.displayName || '').split(' ')[0]; openModal(mhead('Crea una famiglia') + `<div class="form">${field('fm-n', 'Nome', inp('fm-n', '', 'data-autofocus maxlength="30" autocomplete="off" placeholder="Es. Casa nostra"'))}${field('fm-me', 'Il tuo nome, come lo vedono gli altri', inp('fm-me', n, 'maxlength="30" autocomplete="off"'))}<div class="field"><span class="lab">Chi altro c’è? (facoltativo)</span><div id="fm-ppl" class="fpl">${famRow()}</div><button type="button" class="btn sm" data-act="fm-padd" style="align-self:flex-start;margin-top:8px">${ic('plus')}Aggiungi una persona</button></div><p class="note" style="margin:0">Un adulto partecipa alle spese, un figlio ha solo il suo salvadanaio. Basta il nome: chi vuole usare l’app lo inviti dopo. Nomi e persone si cambiano quando volete.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('<button class="btn" data-act="close">Annulla</button>', '<button class="btn primary" data-act="fm-create">Crea</button>')); },
+    'fm-create': () => { const n = val('fm-n').trim(), m = val('fm-me').trim(); if (!n) return Gate.msg('Scrivi un nome per la famiglia.'); if (!m) return Gate.msg('Scrivi il tuo nome.'); if (Fam.list().filter(f => !f.left && !f.lost).length >= 5) return Gate.msg('Puoi far parte di 5 famiglie al massimo.'); const o = famRows(); if (!o) return; Gate.work('Preparo lo spazio…', () => Fam.create(n, m, o)); },
+    'fm-padd': () => { const b = $('#fm-ppl'); if (b.children.length >= 12) return Gate.msg('Puoi aggiungerne altre dopo, dalla pagina Famiglia.'); b.insertAdjacentHTML('beforeend', famRow()); enhanceSelects(b); b.lastElementChild.querySelector('input').focus(); }, 'fm-prm': el => { el.closest('.fpr').remove(); },
     'fm-paste': () => { MS_STATE = { kind: 'fampaste' }; openModal(mhead('Ho ricevuto un invito') + `<div class="form">${field('fm-l', 'Incolla qui il link', inp('fm-l', '', 'data-autofocus autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://…"'))}<p class="note" style="margin:0">Funziona solo se sei entrato con l’email a cui è destinato: adesso usi <b>${esc(Store.email)}</b>.</p><p class="note" id="gmsg" role="alert" style="margin:0"></p></div>` + mfoot('', '<button class="btn primary" data-act="fm-open">Apri l’invito</button>')); },
     'fm-open': () => { const m = FAM_RE.exec(val('fm-l')); if (!m) return Gate.msg('Il link non è completo: copialo di nuovo per intero.'); Fam.link = m.slice(1); closeModal(); Fam.invited(); },
     'fm-join': () => { const n = val('fm-me').trim(); if (!n) return Gate.msg('Scrivi il tuo nome.'); Gate.work('Entro…', () => Fam.join(n)); },
@@ -5220,9 +5232,9 @@ function famRegister() {
     'fm-inv': () => openInvite(), 'fi-go': inviteGo, 'fi-copy': async () => { try { await navigator.clipboard.writeText(MS_STATE.url); toast('Link copiato'); } catch (e) { const i = $('#fi-u'); i.focus(); i.select(); toast('Copia il link selezionato'); } }, 'fi-share': () => navigator.share({ title: 'DIOTTRA', text: `Ti invito nel nostro spazio famiglia su DIOTTRA. Entra con ${MS_STATE.e}.`, url: MS_STATE.url }).catch(() => { }),
     'fm-uninv': el => arm(el, async () => { try { const b = Fb.F.writeBatch(Fb.db); b.delete(Fam.ref(Store.fam.id, 'invites/' + el.dataset.id)); await withTimeout(b.commit(), 15000); Fam.invs = Fam.invs.filter(i => i.id !== el.dataset.id); render(); toast('Invito annullato'); } catch (e) { toast('Non riuscito: ' + fbMsg(e)); } }),
     'fm-per': el => openPerson(el.dataset.u, el.dataset.p), 'fp-save': personSave, 'fp-rm': openRemove, 'fp-rmgo': () => { const u = MS_STATE.u; Gate.work('Preparo la sua copia e cambio la chiave…', async () => { await Fam.remove(u); closeModal(); toast('Fatto: chi resta ha una chiave nuova'); }); },
-    'fp-off': el => arm(el, () => { const p = famP(MS_STATE.pid); for (const i of p.on) if (!i.t) i.t = todayStr(); commitMeta(); closeModal(); toastOk('Salvato'); }), 'fp-on': () => { const p = famP(MS_STATE.pid); p.on.push({ id: String(p.on.length + 1), f: todayStr(), t: '' }); famQuoteReset(); commitMeta(); closeModal(); toastOk('Salvato'); }, 'fp-inv': () => openInvite(MS_STATE.pid),
+    'fp-off': el => arm(el, () => { const p = famP(MS_STATE.pid); for (const i of p.on) if (!i.t) i.t = todayStr(); commitMeta(); closeModal(); toastOk('Salvato'); }), 'fp-on': () => { const p = famP(MS_STATE.pid); p.on.push({ id: String(p.on.length + 1), f: todayStr(), t: '' }); famQuoteReset(); commitMeta(); closeModal(); toastOk('Salvato'); }, 'fp-inv': () => openInvite(MS_STATE.pid), 'fp-del': el => arm(el, () => { const p = famP(MS_STATE.pid), F = S.meta.fam; if (!p || !famFree(p)) return; F.people = F.people.filter(x => x !== p); S.meta.accounts = S.meta.accounts.filter(a => a.id !== memId(p)); for (const q of F.quote) if (q.s) delete q.s[p.id]; for (const q of F.pots || []) delete q.inc[p.id]; commitMeta(); closeModal(); toastOk('Persona eliminata'); }),
     'fm-adult': () => { MS_STATE = { kind: 'famadult' }; openModal(mhead('Aggiungi chi non usa l’app') + `<div class="form">${field('fa-n', 'Nome', inp('fa-n', '', 'data-autofocus maxlength="30" autocomplete="off"'))}<p class="note" style="margin:0">Partecipa alle spese e ai conti tra voi, ma li registri tu. Potrai invitarlo in seguito.</p></div>` + mfoot('', '<button class="btn primary" data-act="fa-go">Aggiungi</button>')); },
-    'fa-go': () => { const n = val('fa-n').trim(); if (!n) return toast('Scrivi il nome'); S.meta.fam.people.push({ id: 'a-' + uid(), name: n, kind: 'adult', on: [{ id: '1', f: allTx().length ? todayStr() : '', t: '' }] }); famQuoteReset(); famAcc(); commitMeta(); closeModal(); toastOk('Persona aggiunta'); },
+    'fa-go': () => { const n = val('fa-n').trim(); if (!n) return toast('Scrivi il nome'); S.meta.fam.people.push(famNew(n, 'adult')); famQuoteReset(); famAcc(); commitMeta(); closeModal(); toastOk('Persona aggiunta'); },
     'fm-name': () => { MS_STATE = { kind: 'famname' }; openModal(mhead('Nome della famiglia') + `<div class="form">${field('fn-n', 'Nome', inp('fn-n', famData().name || Store.fam.name, 'data-autofocus maxlength="30" autocomplete="off"'))}</div>` + mfoot('', '<button class="btn primary" data-act="fn-go">Salva</button>')); }, 'fn-go': () => { const n = val('fn-n').trim(); if (!n) return toast('Scrivi un nome'); S.meta.fam.name = n; commitMeta(); closeModal(); toastOk('Nome salvato'); },
     'fm-leave': openLeave, 'fm-leavego': () => Gate.work('Preparo la tua copia…', () => Fam.leave()),
     'fm-quote': openQuote, 'fq-save': () => quoteSave(), 'fq-eq': () => quoteSave(true),
@@ -5285,6 +5297,11 @@ function famPot(M) {
 /* nel modo "tutto insieme" i conti "di tasca di" mai usati non servono in nessun elenco */
 const memIdle = a => a.kind === 'mem' && !!Store.fam && famMode() === 'all' && !allTx().some(r => r.a === a.id || r.to === a.id);
 
+/* soldi messi da tutti nel mese e in quello prima: versamenti e spese di tasca propria, meno quelli ripresi */
+function famPuts(M) {
+  if (!Store.fam || famModeAt(famDay(M)) === 'all') return null; const mem = new Set(famAdults().map(memId)), f = m => round2(sum(txMonth(m), r => (r.t === 't' ? (mem.has(r.a) ? r.m : 0) - (mem.has(r.to) ? r.m : 0) : mem.has(r.a) && isFlow(r) ? (r.t === 'e' ? r.m : -r.m) : 0))), o = [f(M), f(addM(M, -1))]; return Math.abs(o[0]) > 0.004 || Math.abs(o[1]) > 0.004 ? o : null;
+}
+
 /* ---------- la cifra personale ---------- */
 const ownId = (M, p) => `own-${M}-${p.id}`;
 const ownWho = M => famAdults().filter(p => famOn(p, famDay(M)));
@@ -5323,7 +5340,7 @@ function openMode() {
     <div class="pqo mdo" role="group" aria-label="Modo">${Object.entries(FM).map(([k, [t, d]]) => `<button type="button" data-act="md-pick" data-v="${k}" aria-pressed="${cur === k}"><span class="rad"></span><span><b>${t}</b><span class="mdd">${d}</span></span></button>`).join('')}</div>
     <div class="form" style="margin-top:14px"><div id="md-all" hidden>${field('md-own', 'Cifra personale al mese, uguale per ciascuno (€)', inp('md-own', n2(F.own), 'inputmode="decimal" autocomplete="off" placeholder="Facoltativa"'))}<p class="note" style="margin:6px 0 0">Ognuno la spende come vuole, senza doverne rendere conto. Ogni mese la registrate con un tocco.</p></div>
     <div id="md-pot" hidden><span class="lab">Quanto versa ciascuno</span><div class="seg full" role="group" aria-label="Quanto versa ciascuno">${[['prop', 'In proporzione'], ['eq', 'Parti uguali']].map(([k, l]) => `<button type="button" data-act="md-split" data-v="${k}" aria-pressed="false">${l}</button>`).join('')}</div></div></div>
-    <h3 class="mdh">Provate con i vostri numeri</h3><p class="note" style="margin:0 0 10px" id="md-pv"></p><div class="form">${ad.map(p => row('mi-' + p.id, `Reddito al mese di ${esc(p.name)}`, P ? n2(P.inc[p.id]) : '', `data-inc="${esc(p.id)}"`)).join('')}${ad.length < 2 ? row('mi-altra', 'Reddito al mese dell’altra persona', '', 'data-inc=""') : ''}${row('md-exp', 'Spese in comune, al mese', P ? n2(P.exp) : '')}</div>
+    <h3 class="mdh">Provate con i vostri numeri</h3><p class="note" style="margin:0 0 10px" id="md-pv"></p><div class="form">${ad.map(p => row('mi-' + p.id, `Reddito al mese di ${esc(p.name)}`, P ? n2(P.inc[p.id]) : '', `data-inc="${esc(p.id)}"`)).join('')}<div id="md-new" class="fpl" hidden></div><button type="button" class="btn sm" data-act="md-padd" style="justify-self:start;align-self:flex-start">${ic('plus')}Aggiungi una persona</button>${row('md-exp', 'Spese in comune, al mese', P ? n2(P.exp) : '')}</div>
     <div id="md-t"></div>
     <details class="mdg"><summary>Quale scegliere?</summary><div>
       <p><b>In media, unire i soldi aiuta.</b> In un esperimento su 230 coppie, chi ha aperto un conto unico ha mantenuto un buon rapporto per due anni; negli altri gruppi è un po’ peggiorato. È una media, non una regola (Olson e altri, <i>Journal of Consumer Research</i>, 2023).</p>
@@ -5334,15 +5351,20 @@ function openMode() {
       <p>È solo un modo di tenere i conti: non cambia di chi sono i soldi per la legge, né il regime dei beni.</p>
       <p>Se qualcuno usa i soldi per controllarti o ti impedisce di usare i tuoi, il <b>1522</b> risponde gratis, a ogni ora.</p>
     </div></details>` + mfoot(`<button class="btn" data-act="close">${cur ? 'Annulla' : 'Più tardi'}</button>`, '<button class="btn primary" data-act="md-save">Salva</button>'));
-  $('#modal .modal').scrollTop = 0; modeDraw();
+  if (ad.length < 2) modeAdd(); $('#modal .modal').scrollTop = 0; modeDraw();
 }
-const mInc = () => $$('[data-inc]').map(i => ({ id: i.dataset.inc, n: i.dataset.inc ? famP(i.dataset.inc)?.name || '?' : 'Altra persona', raw: i.value.trim(), v: i.value.trim() ? eurNum(i.value) : NaN }));
+/* una persona che non è ancora nell'elenco: si aggiunge alla famiglia quando si salva, se ha un nome */
+function modeAdd() {
+  const b = $('#md-new'); if ($$('[data-inc]').length >= 12) return toast('Le altre persone le aggiungi dalla pagina Famiglia'); b.hidden = false;
+  b.insertAdjacentHTML('beforeend', `<div class="fpr eu"><input class="fpn" maxlength="30" autocomplete="off" placeholder="Nome" aria-label="Nome"><input data-inc="a-${uid()}" data-new="1" inputmode="decimal" autocomplete="off" placeholder="Reddito" aria-label="Reddito al mese"><span>€</span><button type="button" class="iconbtn" data-act="md-prm" aria-label="Togli la persona">${ic('x')}</button></div>`); return b.lastElementChild;
+}
+const mInc = () => $$('[data-inc]').map(i => { const nw = !!i.dataset.new, nm = nw ? i.closest('.fpr').querySelector('.fpn').value.trim() : famP(i.dataset.inc)?.name || '?', raw = i.value.trim(); return { id: i.dataset.inc, nw, nm, n: nm || 'Altra persona', raw, v: raw ? eurNum(raw) : NaN }; }).filter(x => !x.nw || x.nm || x.raw);
 function modeDraw() {
   const s = MS_STATE; if (!s || s.kind !== 'fammode') return; for (const b of $$('[data-act=md-pick]')) b.setAttribute('aria-pressed', b.dataset.v === s.m); for (const b of $$('[data-act=md-split]')) b.setAttribute('aria-pressed', b.dataset.v === s.split);
   $('#md-all').hidden = s.m !== 'all'; $('#md-pot').hidden = s.m !== 'pot';
-  $('#md-pv').textContent = s.m === 'pot' ? 'Servono per calcolare i versamenti. Li vede chi fa parte della famiglia.' : 'Servono solo per il confronto qui sotto: non vengono salvati.';
+  $('#md-pv').textContent = s.m === 'pot' ? 'Servono per calcolare i versamenti. Li vede chi fa parte della famiglia.' : 'I redditi servono solo per il confronto qui sotto e non vengono salvati. Le persone con un nome entrano nella famiglia.';
   const I = mInc(), E = eurNum(val('md-exp')), own = s.m === 'all' ? eurNum(val('md-own')) : NaN, box = $('#md-t'), T = sum(I, x => x.v);
-  if (I.some(x => !(x.v >= 0)) || !(T > 0) || !(E > 0)) { box.innerHTML = '<p class="note" style="margin:12px 0 0">Scrivi i redditi e le spese in comune: qui compare che cosa resta a ciascuno con i tre metodi.</p>'; return; }
+  if (I.length < 2 || I.some(x => !(x.v >= 0)) || !(T > 0) || !(E > 0)) { box.innerHTML = '<p class="note" style="margin:12px 0 0">Scrivi il reddito di almeno due persone e le spese in comune: qui compare che cosa resta a ciascuno con i tre metodi.</p>'; return; }
   const eq = potParts(E, potShare(I.map(x => x.v), 'eq')), pr = potParts(E, potShare(I.map(x => x.v), 'prop')), cell = (v, inc) => { const r = round2(inc - v); return `<td><b>${eurS(v)}</b><span class="sub ${r < 0 ? 'bad' : ''}">${r < 0 ? 'mancano' : 'restano'} ${eurS(Math.abs(r))}</span></td>`; }, left = round2(T - E - (own > 0 ? own * I.length : 0));
   box.innerHTML = `<div class="scroll" style="margin-top:14px"><table class="tbl mdt"><tr><th>Versa</th><th>Parti uguali</th><th>In propor&shy;zione</th><th>Tutto insieme</th></tr>${I.map((x, i) => `<tr><td>${esc(x.n)}<span class="sub">su ${eurS(x.v)}</span></td>${cell(eq[i], x.v)}${cell(pr[i], x.v)}<td><b>tutto</b>${own > 0 ? `<span class="sub">${eurS(own)} per sé</span>` : ''}</td></tr>`).join('')}</table></div><p class="note" style="margin:10px 0 0">${left < 0 ? `Tutto insieme non basta: mancano <b>${eurS(-left)}</b> al mese.` : `Tutto insieme: restano in comune <b>${eurS(left)}</b> al mese, da decidere insieme.`}${T < E ? ' Le spese superano i redditi, qualunque modo scegliate.' : ''}</p>`;
 }
@@ -5350,11 +5372,13 @@ function modeSave() {
   const s = MS_STATE, F = S.meta.fam; if (!s.m) return toast('Scegliete uno dei tre modi');
   if (s.m === 'all') { const raw = val('md-own').trim(), v = raw ? eurNum(raw) : 0; if (!(v >= 0)) return toast('Controlla la cifra personale'); if (v > 0) F.own = round2(v); else delete F.own; }
   if (s.m === 'pot') {
-    const E = eurNum(val('md-exp')), I = mInc().filter(x => x.id), inc = {}; if (!(E > 0)) { $('#md-exp').focus(); return toast('Scrivi quanto spendete insieme in un mese'); }
+    const E = eurNum(val('md-exp')), I = mInc(), inc = {}, anon = I.find(x => x.nw && !x.nm); if (!(E > 0)) { $('#md-exp').focus(); return toast('Scrivi quanto spendete insieme in un mese'); }
+    if (anon) return toast('Scrivi il nome della persona che hai aggiunto, oppure toglila');
     for (const x of I) { if (x.raw && !(x.v >= 0)) return toast('Controlla il reddito di ' + x.n); if (x.raw) inc[x.id] = round2(x.v); }
     if (s.split === 'prop' && I.some(x => !x.raw)) return toast('Scrivi il reddito di ' + I.find(x => !x.raw).n + ', oppure scegli Parti uguali'); if (s.split === 'prop' && !(sum(Object.values(inc)) > 0)) return toast('Serve almeno un reddito, oppure scegli Parti uguali');
     const old = F.pots || [], m = old.length && allTx().length ? curYM() : '', p = { m, exp: round2(E), split: s.split, inc }; F.pots = [...old.filter(x => m && (x.m || '') < m), p];
   }
+  const add = mInc().filter(x => x.nw && x.nm); if (add.length) { for (const x of add) F.people.push(famNew(x.nm, 'adult', x.id)); famQuoteReset(); famAcc(); }
   famSetMode(s.m); commitMeta(); closeModal(); toastOk('Salvato: ' + FM[s.m][0].toLowerCase());
 }
 
@@ -5424,7 +5448,7 @@ const keyIn = (o, k) => typeof k === 'string' && Object.prototype.hasOwnProperty
 function coupleRegister() {
   const keep = () => { const s = MS_STATE; if (s && s.kind === 'point') { if ($('#pt-t')) s.txt = val('pt-t'); if ($('#qp-d') && RE_D.test(val('qp-d'))) s.d = val('qp-d'); if ($('#qp-a')) s.a = val('qp-a'); } };
   Object.assign(ACT, {
-    'md-open': openMode, 'md-pick': el => { MS_STATE.m = el.dataset.v; modeDraw(); }, 'md-split': el => { MS_STATE.split = el.dataset.v; modeDraw(); }, 'md-save': modeSave,
+    'md-open': openMode, 'md-pick': el => { MS_STATE.m = el.dataset.v; modeDraw(); }, 'md-split': el => { MS_STATE.split = el.dataset.v; modeDraw(); }, 'md-save': modeSave, 'md-padd': () => { const r = modeAdd(); if (r) { r.querySelector('.fpn').focus(); modeDraw(); } }, 'md-prm': el => { const r = el.closest('.fpr'), b = r.parentElement; r.remove(); b.hidden = !b.children.length; modeDraw(); },
     'md-own': el => { const M = el.dataset.m, n = ownPay(M); if (n) toastOk(n === 1 ? 'Registrata' : `Registrate ${n} uscite`); if (MS_STATE && MS_STATE.kind === 'point') openPoint(M, 2); },
     'md-pour': el => openTx(null, { t: 't', a: 'mem-' + el.dataset.id, to: (comAcc() || {}).id, d: famDay(el.dataset.m), m: String(el.dataset.v).replace('.', ','), ds: 'Versamento nella cassa' }),
     'pt-open': el => openPoint(el.dataset.m, 1), 'pt-step': el => { keep(); openPoint(MS_STATE.M, +el.dataset.v); }, 'pt-type': el => { keep(); MS_STATE.t = el.dataset.v; MS_STATE.hand = false; openPoint(MS_STATE.M, 1); },
@@ -5432,7 +5456,7 @@ function coupleRegister() {
     'pt-ok': el => { const p = addM(MS_STATE.M, -1); pointSet(p, { ok: el.dataset.v }); for (const b of $$('[data-act=pt-ok]')) b.setAttribute('aria-pressed', b === el); },
     'pt-done': () => { const M = MS_STATE.M; pointSet(M, { t: val('pt-t').trim().replace(/\s+/g, ' ').slice(0, 160), d: todayStr() }); closeModal(); toastOk(`Punto di ${mName(M)} fatto`); }
   });
-  document.addEventListener('input', e => { const i = e.target.id || ''; if (/^(mi-|md-exp$|md-own$)/.test(i)) modeDraw(); if (i === 'qp-ds') pointGuess(); });
+  document.addEventListener('input', e => { const i = e.target.id || ''; if (/^(mi-|md-exp$|md-own$)/.test(i) || e.target.closest?.('#md-new')) modeDraw(); if (i === 'qp-ds') pointGuess(); });
   document.addEventListener('change', e => { const s = MS_STATE; if (e.target.id === 'qp-c' && s && s.kind === 'point' && !s.auto) s.hand = !!e.target.value; });
   document.addEventListener('keydown', e => { if (e.key !== 'Enter') return; const i = e.target.id; if (i === 'qp-m') { e.preventDefault(); $('#qp-ds').focus(); } else if (i === 'qp-ds') { e.preventDefault(); pointAdd(); } });
 }
