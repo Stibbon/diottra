@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WpqWmrMs0c11vbQv/lq480GtO11pafoXktrY8wWHh+Y=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dLT9DrKmrytlD+tW1V28Mg4G7scd0YR0QFoXfy4ED8w=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -637,6 +637,12 @@ button.row{transition:background .15s}
 @media(min-width:900px){.spc.mid{max-width:760px;margin-left:auto;margin-right:auto}}
 .pth .card>.btn{align-self:flex-start}
 .famtop{flex-direction:row}.mf>div:first-child{display:flex;gap:8px;flex-wrap:wrap}
+/* panoramica per periodo */
+.mnav .lbl{display:inline-flex;align-items:center;justify-content:center;gap:4px}.mnav .lbl .ic{width:15px;height:15px;opacity:.7}.mtd{white-space:nowrap}
+@media(max-width:899px){.top .mnav.off{flex:1 0 calc(100% - 78px)}.top .mtd{order:3;flex:0 0 auto;min-height:42px}}
+.hseg{margin-bottom:14px}@media(max-width:899px){.hseg .seg{display:flex}.hseg .seg button{flex:1}}.pern{margin:0 0 12px}.hsay{margin:0 0 14px;font-size:15.5px;line-height:1.5;overflow-wrap:anywhere}
+.hcc{margin-bottom:14px}.hcg{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:10px;margin-top:14px}@media(max-width:700px){.hcg{grid-template-columns:repeat(2,minmax(0,1fr))}}.hcc .hcy{margin-top:6px}.cmpt .sub.good{color:var(--good)}.cmpt .sub.bad{color:var(--bad)}.hcq{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.hcq .chip{cursor:pointer;color:var(--fg);min-height:36px}.hcq .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.cmpt td .sub{display:block;font-size:11.5px;color:var(--fg2);font-weight:400}.cmpt td:first-child{white-space:normal;overflow-wrap:break-word}.hys{display:grid;gap:14px;margin-bottom:14px}.hyg{display:grid;gap:12px;align-items:center}.hyg>*{min-width:0}@media(min-width:900px){.hyg{grid-template-columns:1fr 1fr;gap:26px}}@media(max-width:600px){.cmpt :is(th,td){padding-left:4px;padding-right:4px}.cmpt th{letter-spacing:0;text-transform:none}}.cmpt .glink{padding:4px 0;font:inherit;font-weight:600}.g-kpi.g3{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:600px){.g-kpi.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* sottocategorie */
 .subc .chip{min-height:38px;padding:6px 13px;font-size:14px;color:var(--fg);max-width:100%;text-align:left;cursor:pointer}.subc .chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}.subc .chip .ic{width:14px;height:14px}.subc .chip.dash{border-style:dashed;color:var(--fg2)}
 .subn{display:flex;gap:8px;align-items:center;margin-top:8px}.subn input{flex:1;min-width:0}.subn .btn,.subn .iconbtn,.subn .note{flex:none}#k-subs>.subn:first-child{margin-top:0}
@@ -873,10 +879,10 @@ const perIsNow = () => { const p = UI.per, t = todayStr(); return p.kind === 'da
 function perTx() { const { from, to } = perRange(); return monthsRange(from.slice(0, 7), to.slice(0, 7)).flatMap(txMonth).filter(r => r.d >= from && r.d <= to); }
 
 /* ---------- flows ---------- */
-function monthStats(ym) {
-  return memoed('ms' + ym, () => {
+const monthStats = ym => memoed('ms' + ym, () => msOf(txMonth(ym)));
+function msOf(list) {
     let inc = 0, exp = 0, xexp = 0, adv = 0, ref = 0; const byCat = {}, byGroup = {}, byInc = {}, bySub = {};
-    for (const r of txMonth(ym)) {
+    for (const r of list) {
       if (r.t === 't') continue;
       const c = catOf(r.c);
       if (c?.flag) { if (r.t === 'e') adv += r.m; else ref += r.m; continue; }
@@ -887,7 +893,6 @@ function monthStats(ym) {
       }
     }
     return { inc, exp, xexp, net: inc - exp, rate: inc >= 100 ? (inc - exp) / inc : NaN, adv, ref, byCat, byGroup, byInc, bySub };
-  });
 }
 function avgMonthlySpend() {
   return memoed('avgSpend', () => {
@@ -2189,7 +2194,7 @@ function renderShell() {
     `<button data-act="more-sheet" aria-haspopup="dialog" ${MORE_VIEWS.includes(v) ? 'aria-current="page"' : ''}>${ic('more')}<span>Altro</span>${al || fd ? '<i class="dotb"></i>' : ''}</button>`;
   const showTools = (MONTH_VIEWS.has(v) || (v === 'family' && !!Store.fam)) && ready;
   $('#top').innerHTML = `<button class="mbrand" data-act="nav" data-v="home" aria-label="DIOTTRA, vai alla Panoramica"><span class="logo"></span></button><h1><span class="mname" aria-hidden="true">${Store.fam ? esc(Store.fam.name) : 'DIOTTRA'}</span>${TITLES[v]}</h1><div class="tools">` +
-    (showTools ? `<div class="mnav"><button data-act="mprev" aria-label="Mese precedente">${ic('left')}</button><button class="lbl" data-act="mnow" title="Torna al mese corrente">${mLabel(UI.month)}</button><button data-act="mnext" aria-label="Mese successivo">${ic('right')}</button></div>` : '') +
+    (showTools ? perNav() : '') +
     `<button class="btn eye" data-act="priv" aria-pressed="${PRIV}" aria-label="${PRIV ? 'Mostra importi' : 'Nascondi importi'}" title="${PRIV ? 'Mostra importi' : 'Nascondi importi'}">${ic(PRIV ? 'eyeoff' : 'eye')}</button>` +
     `<span class="sync ${S.sync}" id="syncpill"><i></i><span>${ready ? syncText() : ''}</span></span>` +
     (ready ? `<button class="btn primary desk" data-act="new-tx">${ic('plus')}Nuovo movimento</button>` : '') + `</div>`;
@@ -2335,7 +2340,124 @@ function flowSummary(M) {
     line('Entrate', A.ti, A.avgI, A.incCats.map(c => ({ id: c.id, label: c.name, v: c.tot })), 'Altre') +
     line('Uscite', A.te, A.avgE, A.groups.map(g => ({ id: g.name, label: g.name, v: g.tot })), 'Altro') + `</div>`;
 }
-VIEWS.home = function () {
+/* =====================================================================
+   PANORAMICA PER PERIODO: mese, anno, confronto tra due o più anni
+   UI.hv = 'm' | 'y' | 'c'   UI.hc = { ys, m1, m2, cut }   (solo sullo schermo, niente viene salvato)
+   perAgg(anno, dal mese, al mese, limite) somma i mesi; con il limite 'MM-GG' si ferma a quel giorno, così due anni si confrontano ad armi pari
+   ===================================================================== */
+const cYr = () => curYM().slice(0, 4);
+const perYears = () => { const f = Object.keys(S.tx).filter(k => S.tx[k].length).sort()[0] || curYM(), l = []; for (let k = +cYr(); k >= Math.min(+f.slice(0, 4), +cYr() - 1); k--) l.push(String(k)); return l; };
+const dMon = md => +md.slice(3) + ' ' + MN[+md.slice(0, 2) - 1].toLowerCase();
+function perAgg(y, a, b, cut = '') {
+  return memoed(`pa${y}|${a}|${b}|${cut}`, () => {
+    const o = { y, inc: 0, exp: 0, put: 0, n: 0, byCat: {}, byInc: {}, bySub: {}, m: [] }, cm = cut ? +cut.slice(0, 2) : 13, add = (t, s) => { for (const k in s) t[k] = (t[k] || 0) + s[k]; };
+    for (let i = a; i <= b; i++) {
+      const ym = y + '-' + pad(i), l = i > cm ? [] : i === cm ? txMonth(ym).filter(r => r.d <= y + '-' + cut) : txMonth(ym), s = i < cm ? monthStats(ym) : msOf(l), put = Store.fam && famModeAt(famDay(ym)) !== 'all' ? famPutL(l) : 0;
+      o.inc += s.inc + put; o.exp += s.exp; o.put += put; o.n += l.filter(r => isFlow(r)).length + (Math.abs(put) > 0.004 ? 1 : 0); add(o.byCat, s.byCat); add(o.byInc, s.byInc); for (const k in s.bySub) add(o.bySub[k] ||= {}, s.bySub[k]); o.m.push({ ym, inc: s.inc + put, exp: s.exp, l });
+    }
+    o.net = o.inc - o.exp; o.rate = o.inc >= 100 ? o.net / o.inc : NaN; return o;
+  });
+}
+
+/* ---------- mese o anno in alto: il nome apre la scelta, "Oggi" riporta al presente ---------- */
+function perNav() {
+  const h = UI.view === 'home', y = h && UI.hv === 'y'; if (h && UI.hv === 'c') return ''; const w = y ? 'Anno' : 'Mese', off = y ? UI.month.slice(0, 4) !== cYr() : UI.month !== curYM();
+  return `<div class="mnav${off ? ' off' : ''}"><button data-act="mprev" aria-label="${w} precedente">${ic('left')}</button><button class="lbl" data-act="tpick" aria-haspopup="dialog" title="Scegli mese e anno"><span>${y ? UI.month.slice(0, 4) : mLabel(UI.month)}</span>${ic('down2')}</button><button data-act="mnext" aria-label="${w} successivo">${ic('right')}</button></div>${off ? '<button class="btn sm mtd" data-act="mtoday">Oggi</button>' : ''}`;
+}
+const perSeg = () => `<div class="hseg"><div class="seg" role="group" aria-label="Che cosa vedere">${[['m', 'Mese'], ['y', 'Anno'], ['c', 'Confronto']].map(([k, l]) => `<button data-act="hv" data-v="${k}" aria-pressed="${(UI.hv || 'm') === k}">${l}</button>`).join('')}</div></div>`;
+
+/* ---------- pezzi in comune ---------- */
+const eurR = v => eur(Math.round(v)).replace(/,00(?=\s|$)/, ''); /* nelle tabelle bastano gli euro interi */
+const perHdt = () => UI.hdt || settings().donutType || 'e';
+const hdtSeg = t => `<div class="seg" role="group" aria-label="Tipo"><button data-act="hdt" data-v="e" aria-pressed="${t === 'e'}">Spese</button><button data-act="hdt" data-v="i" aria-pressed="${t === 'i'}">Entrate</button></div>`;
+const pctD = (a, b) => (b > 0.005 ? `${a > b ? '+' : a < b ? '−' : ''}${pct(Math.abs(a - b) / b)}` : '');
+const perIncL = (A, B) => (Store.fam && (Math.abs(A.put) > 0.004 || Math.abs(B.put) > 0.004) ? 'Versati' : 'Entrate');
+const perKpi = (l, a, B, b, up) => kpi(l, `<span class="${l.startsWith('R') && a < -0.004 ? 'bad' : ''}">${eur0(a)}</span>`, B.n ? `${delta(a - b, eur0, up)}<span class="muted">${B.y}: ${eur0(b)}</span>` : `<span class="muted">nessun dato nel ${B.y}</span>`);
+const perKpis = (A, B) => perKpi(perIncL(A, B), A.inc, B, B.inc, true) + perKpi('Spese', A.exp, B, B.exp, false) + perKpi(perIncL(A, B) === 'Versati' ? 'Restano in comune' : 'Risparmio', A.net, B, B.net, true);
+/* categoria per categoria, un anno accanto all'altro */
+function perTable(A, B, t) {
+  const a = t === 'e' ? A.byCat : A.byInc, b = t === 'e' ? B.byCat : B.byInc, ids = [...new Set([...Object.keys(a), ...Object.keys(b)])].filter(k => Math.abs(a[k] || 0) > 0.004 || Math.abs(b[k] || 0) > 0.004), rows = ids.map(k => [catOf(k)?.name || 'Senza categoria', a[k] || 0, b[k] || 0]); if (t === 'i' && perIncL(A, B) === 'Versati') rows.push(['Versamenti', A.put, B.put]);
+  rows.sort((x, y) => y[1] - x[1] || y[2] - x[2]); const tr = ([n, x, y], c = '') => { const d = x - y, up = d > 0, flat = Math.abs(d) < 0.005; return `<tr class="${c}"><td>${esc(n)}</td><td class="num">${eurR(x)}</td><td class="num">${eurR(y)}</td><td class="num ${flat ? '' : up === (t === 'i') ? 'good' : 'bad'}">${flat ? '=' : `${up ? '+' : '−'}${eurR(Math.abs(d))}<span class="sub">${y > 0.005 ? pctD(x, y) : 'nuova'}</span>`}</td></tr>`; };
+  if (!rows.length) return `<div class="empty">Nessuna ${t === 'e' ? 'spesa' : 'entrata'} nei due periodi</div>`;
+  return `<div class="scroll"><table class="tbl cmpt"><tr><th>Categoria</th><th class="num">${A.y}</th><th class="num">${B.y}</th><th class="num">Differenza</th></tr>${rows.map(r => tr(r)).join('')}${tr(['Totale', t === 'e' ? A.exp : A.inc, t === 'e' ? B.exp : B.inc], 'grp tot')}</table></div>`;
+}
+/* movimenti con data futura, che il limite a oggi lascia fuori */
+const perFut = (y, b) => { const t = todayStr(); let n = 0; for (let i = +t.slice(5, 7); i <= b; i++) n += txMonth(y + '-' + pad(i)).filter(r => r.d > t && isFlow(r)).length; return y === cYr() && n ? ` ${n === 1 ? 'Un movimento con data futura non è contato' : n + ' movimenti con data futura non sono contati'}.` : ''; };
+
+/* il primo anno registrato spesso non parte da gennaio: lo si dice, perché quel confronto è parziale */
+const perFirst = () => Object.keys(S.tx).filter(k => S.tx[k].length).sort()[0] || '', perPartY = (m1, m2) => { const f = perFirst(), m = +f.slice(5); return f && m > m1 && m <= m2 ? f.slice(0, 4) : ''; };
+function perPart(ys, m1, m2, end = 'il confronto con quell’anno è parziale') { const y = perPartY(m1, m2); return y && ys.includes(y) ? ` Nel ${y} i movimenti iniziano a ${mName(perFirst())}: ${end}.` : ''; }
+/* grafico e tabella con un anno per riga */
+function yrsBox(R, iL, hi) {
+  const up = R.slice().reverse(); return `<div class="hyg"><div>${chartHolder('bars', { title: 'Anno per anno', labels: up.map(r => r.y), series: [{ name: iL, color: 'var(--s1)', vals: up.map(r => r.inc) }, { name: 'Spese', color: 'var(--s2)', vals: up.map(r => r.exp) }] }, 210)}</div><div class="scroll"><table class="tbl cmpt"><tr><th>Anno</th><th class="num">${iL}</th><th class="num">Spese</th><th class="num">${iL === 'Versati' ? 'Restano' : 'Risparmio'}</th></tr>${R.map(r => `<tr class="${r.y === hi ? 'grp' : ''}"><td><button class="glink" data-act="hy" data-y="${r.y}">${r.y}</button></td>${r.n ? `<td class="num">${eurR(r.inc)}</td><td class="num">${eurR(r.exp)}</td><td class="num ${r.net < 0 ? 'bad' : ''}">${eurR(r.net)}${isFinite(r.rate) && iL !== 'Versati' ? `<span class="sub">${pct(r.rate)}</span>` : ''}</td>` : '<td class="num muted" colspan="3">nessun movimento</td>'}</tr>`).join('')}</table></div></div>`;
+}
+
+/* ---------- anno ---------- */
+function homeYear() {
+  const y = UI.month.slice(0, 4), live = y === cYr(), td = todayStr().slice(5), cut = live ? td : '', b = live ? +td.slice(0, 2) : 12, py = String(+y - 1), A = perAgg(y, 1, b, cut), B = perAgg(py, 1, b, cut), t = perHdt(), ms = monthsRange(y + '-01', y + '-12'), last = live ? curYM() : y + '-12', nw = nwAt(last), n0 = nwAt(py + '-12');
+  const head = `<p class="note pern">${live ? `Dal 1 gennaio al ${dMon(td)}` : 'Da gennaio a dicembre'} ${y}${B.n ? `, a confronto con lo stesso periodo del ${py}` : ''}.${live ? perFut(y, 12) : ''}${B.n ? perPart([py], 1, b) : ''}</p>`;
+  const kp = `<div class="grid g-kpi">${kpi('Patrimonio netto', isFinite(nw) ? eur0(nw) : '–', isFinite(nw) && isFinite(n0) ? delta(nw - n0) + '<span class="muted">da inizio anno</span>' : '<span class="muted">a fine periodo</span>')}${perKpis(A, B)}</div>`;
+  const S2 = (n, c, f) => ({ name: n, color: c, vals: ms.map((m, i) => (A.m[i] ? f(A.m[i]) : 0)) }), iL = perIncL(A, B);
+  const chart = `<div class="card"><div class="ch"><h3>${y} mese per mese</h3>${legend([{ name: iL, color: 'var(--s1)' }, { name: 'Spese', color: 'var(--s2)' }])}</div>${chartHolder('bars', { title: `${iL} e spese del ${y}`, labels: ms.map(mShort), tipLabels: ms.map(mLabel), series: [S2(iL, 'var(--s1)', x => x.inc), S2('Spese', 'var(--s2)', x => x.exp)] }, 240)}</div>`;
+  const full = (UI.hyf || (live ? 'same' : 'full')) === 'full', ys = perYears(), R = ys.map(k => (full ? perAgg(k, 1, 12, '') : perAgg(k, 1, +td.slice(0, 2), td)));
+  const yrs = `<div class="card"><div class="ch"><h3>Anno per anno</h3><div class="seg" role="group" aria-label="Periodo">${[['same', 'Stesso periodo'], ['full', 'Anno intero']].map(([k, l]) => `<button data-act="hyf" data-v="${k}" aria-pressed="${(k === 'full') === full}">${l}</button>`).join('')}</div></div><p class="note" style="margin:0 0 8px">${full ? `Anni interi. Il ${cYr()} è ancora in corso.` : `Dal 1 gennaio al ${dMon(td)} di ogni anno.`}${perPart(ys, 1, 12)}</p>` +
+    yrsBox(R, iL, y) + '</div>';
+  const items = Object.entries(t === 'e' ? A.byCat : A.byInc).map(([id, v]) => ({ id, label: catOf(id)?.name || 'Senza categoria', v })), don = `<div class="card"><div class="ch"><h3>${t === 'e' ? 'Spese' : 'Entrate'} per categoria</h3>${hdtSeg(t)}</div>${compBlock(items, { side: true, center: eur0(sum(items, x => x.v)), sub: y, expand: 'hcat-open', can: r => subRows(r.id, A.bySub[r.id]).length > 0, open: r => !!(UI.hCat || {})[r.id] && subRows(r.id, A.bySub[r.id]).length > 0, detail: r => subBlock(r.id, A.bySub[r.id], r.color) })}</div>`;
+  if (!A.n && !B.n) return head + kp + yrs;
+  return head + kp + `<div class="hys">${chart}${yrs}</div><div class="grid g-2">${don}${B.n ? `<div class="card"><div class="ch"><h3>${y} e ${py}, per categoria</h3><span class="sub">${t === 'e' ? 'spese' : 'entrate'}, stesso periodo</span></div>${perTable(A, B, t)}</div>` : ''}</div>`;
+}
+
+/* ---------- confronto: lo stesso periodo in due o più anni ---------- */
+const HC_MAX = 5, HC_COL = ['var(--s1)', 'var(--s2)', 'var(--s3)', 'var(--s5)', 'var(--s4)'], HC_DASH = ['', '', '7 4', '2 4', '10 4 2 4'];
+const hcGet = () => (UI.hc ||= { ys: [cYr(), String(+cYr() - 1)], m1: 1, m2: +curYM().slice(5), cut: true });
+/* tre o più anni: una colonna per anno, sotto ogni cifra la variazione sull'anno che la segue */
+function perMany(L, t) {
+  const k = t === 'e' ? 'byCat' : 'byInc', ids = [...new Set(L.flatMap(x => Object.keys(x[k])))], rows = ids.map(id => [catOf(id)?.name || 'Senza categoria', L.map(x => x[k][id] || 0)]).filter(r => r[1].some(v => Math.abs(v) > 0.004)); if (t === 'i' && L.some(x => Math.abs(x.put) > 0.004)) rows.push(['Versamenti', L.map(x => x.put)]);
+  if (!rows.length) return `<div class="empty">Nessuna ${t === 'e' ? 'spesa' : 'entrata'} in questi periodi</div>`; rows.sort((a, b) => b[1][0] - a[1][0] || sum(b[1]) - sum(a[1]));
+  const tr = ([n, v], c = '') => `<tr class="${c}"><td>${esc(n)}</td>${v.map((x, i) => { const p = v[i + 1], d = i < v.length - 1 && p > 0.005 && Math.abs(x - p) >= 0.005; return `<td class="num">${eurR(x)}${d ? `<span class="sub ${(x > p) === (t === 'i') ? 'good' : 'bad'}">${pctD(x, p)}</span>` : ''}</td>`; }).join('')}</tr>`;
+  return `<div class="scroll"><table class="tbl cmpt"><tr><th>Categoria</th>${L.map(x => `<th class="num">${x.y}</th>`).join('')}</tr>${rows.map(r => tr(r)).join('')}${tr(['Totale', L.map(x => (t === 'e' ? x.exp : x.inc))], 'grp tot')}</table></div><p class="note" style="margin:8px 0 0">La percentuale confronta ogni anno con quello alla sua destra.</p>`;
+}
+function homeCompare() {
+  const c = hcGet(), cy = cYr(), all = [...new Set([...perYears(), ...c.ys])].sort().reverse(), cm = +curYM().slice(5), td = todayStr().slice(5), now = c.ys.includes(cy), can = now && c.m1 <= cm && c.m2 >= cm, cut = can && c.cut ? td : '', t = perHdt(), mo = v => MN.map((n, i) => opt(String(i + 1), n[0].toUpperCase() + n.slice(1), v === i + 1)).join('');
+  const R = c.ys.map(y => perAgg(y, c.m1, c.m2, cut)), L = R.filter(x => x.n), no = R.filter(x => !x.n).map(x => x.y), per = (c.m1 === c.m2 ? MN[c.m1 - 1] : `${MN[c.m1 - 1]}–${MN[c.m2 - 1]}`).toLowerCase(), Per = per[0].toUpperCase() + per.slice(1);
+  const f = (k, l, o) => `<div class="field"><label for="hc-${k}">${l}</label><select id="hc-${k}" data-act-change="hc" data-k="${k}">${o}</select></div>`, q = (v, l, on) => `<button class="chip" data-act="hcq" data-v="${v}" aria-pressed="${on}">${l}</button>`;
+  const ctl = `<div class="card hcc"><span class="lab">Anni da confrontare</span><div class="hcq hcy" role="group" aria-label="Anni da confrontare">${all.map(y => `<button class="chip" data-act="hcy" data-y="${y}" aria-pressed="${c.ys.includes(y)}">${y}</button>`).join('')}</div><div class="hcg">${f('m1', 'Da', mo(c.m1))}${f('m2', 'A', mo(c.m2))}</div><div class="hcq">${q('m', 'Questo mese', c.m1 === cm && c.m2 === cm && c.cut)}${cm > 1 ? q('y', 'Da inizio anno', c.m1 === 1 && c.m2 === cm && c.cut) : ''}${q('f', 'Anno intero', c.m1 === 1 && c.m2 === 12 && !c.cut)}</div>${can ? `<label class="toggle" style="margin:12px 0 0"><input type="checkbox" data-act-change="hc-cut" ${c.cut ? 'checked' : ''}>Fermati al ${dMon(td)} in ogni anno</label><p class="note" style="margin:4px 0 0">${c.cut ? 'Così il mese in corso si confronta con gli stessi giorni.' + perFut(cy, c.m2) : `Attenzione: il ${cy} non è finito, gli altri anni contano tutto il periodo.`}</p>` : ''}</div>`;
+  if (L.length < 2) return ctl + `<div class="card"><div class="empty"><b>${!L.length ? 'Nessun movimento in questi periodi' : `Nessun movimento nel ${no.join(', ')}, ${per}`}</b>Scegli altri mesi o un altro anno.</div></div>`;
+  const iL = L.some((x, i) => i && perIncL(L[0], x) === 'Versati') ? 'Versati' : 'Entrate', W = t === 'e' ? 'Spese' : iL, v = x => (t === 'e' ? x.exp : x.inc), one = c.m1 === c.m2, many = L.length > 2, F0 = L.filter(x => x.y !== perPartY(c.m1, c.m2)), F = F0.length > 1 ? F0 : L, eq = x => Math.abs(x) < 0.5, tip = (no.length ? ` Nel ${no.join(', ')} non ci sono movimenti in questo periodo.` : '') + perPart(L.map(x => x.y), c.m1, c.m2, F.length < L.length ? 'i suoi totali sono parziali e la frase qui sopra non li considera' : undefined);
+  let say; if (F.length > 2) {
+    const o = F.slice().sort((a, b) => b.exp - a.exp), hi = o[0], lo = o.at(-1), A = F[0], m = sum(F.slice(1), x => x.exp) / (F.length - 1), d = A.exp - m;
+    say = `${Per}: l’anno con più spese è il <b>${hi.y}</b> (${eurR(hi.exp)}), quello con meno il <b>${lo.y}</b> (${eurR(lo.exp)}). Il ${A.y} ${eq(d) ? 'è in linea con la media degli altri' : `è <b>${eurR(Math.abs(d))} ${d > 0 ? 'sopra' : 'sotto'}</b> la media degli altri${pctD(A.exp, m) ? ` (${pctD(A.exp, m)})` : ''}`}.`;
+  } else {
+    const [A, B] = F, d = A.exp - B.exp, n = A.net - B.net; say = `${Per} ${A.y}: ${eq(d) ? `spese uguali al ${B.y}` : `<b>${eurS(Math.abs(d))} di spese in ${d > 0 ? 'più' : 'meno'}</b> rispetto al ${B.y}${pctD(A.exp, B.exp) ? ` (${pctD(A.exp, B.exp)})` : ''}`}. ${iL === 'Versati' ? 'Quello che resta in comune' : 'Il risparmio'} ${eq(n) ? 'non cambia' : `è ${n > 0 ? 'più alto' : 'più basso'} di ${eurS(Math.abs(n))}`}.`;
+  }
+  say = `<p class="hsay">${say}</p>${tip ? `<p class="note pern">${tip.trim()}</p>` : ''}`;
+  const leg = legend(L.map((x, i) => ({ name: x.y, color: HC_COL[i] }))), ser = g => L.map((x, i) => ({ name: x.y, color: HC_COL[i], dash: HC_DASH[i], vals: g(x) })), late = ym => ym > curYM() || ym < perFirst() || (cut && +ym.slice(5) > cm); let ch;
+  if (one) {
+    const D = Math.max(...L.map(x => dim(x.m[0].ym))), run = X => { const ym = X.m[0].ym, by = {}, end = cut || ym === curYM() ? +td.slice(3) : dim(ym); let s = 0; for (const r of X.m[0].l) { const g = +r.d.slice(8), p = X.put && t === 'i' ? famPutL([r]) : 0; if (isFlow(r) && r.t === t) by[g] = (by[g] || 0) + flowAmt(r); if (p) by[g] = (by[g] || 0) + p; } return Array.from({ length: D }, (_, i) => { s += by[i + 1] || 0; return i + 1 <= end ? round2(s) : null; }); };
+    ch = chartHolder('line', { title: `${W} giorno per giorno`, zero: true, labels: Array.from({ length: D }, (_, i) => String(i + 1)), tipLabels: Array.from({ length: D }, (_, i) => `Fino al ${i + 1} ${per}`), series: ser(run) }, 280);
+  } else ch = chartHolder(L[0].m.length * L.length > 24 ? 'line' : 'bars', { title: `${W} a confronto`, zero: true, labels: L[0].m.map(x => mShort(x.ym)), tipLabels: L[0].m.map(x => MN[+x.ym.slice(5) - 1]), series: ser(x => x.m.map(z => (late(z.ym) ? null : v(z)))) }, 280);
+  const chart = `<div class="card"><div class="ch"><h3>${W} ${one ? 'giorno per giorno' : 'mese per mese'}</h3>${leg}</div>${one ? '<p class="note" style="margin:0 0 6px">Totale che cresce durante il mese.</p>' : ''}${ch}</div>`;
+  return ctl + say + (many ? `<div class="hys"><div class="card"><div class="ch"><h3>Totali</h3>${legend([{ name: iL, color: 'var(--s1)' }, { name: 'Spese', color: 'var(--s2)' }])}</div>${yrsBox(L, iL, '')}</div></div>` : `<div class="grid g-kpi g3">${perKpis(L[0], L[1])}</div>`) + `<div class="grid g-2">${chart}<div class="card"><div class="ch"><h3>Per categoria</h3>${hdtSeg(t)}</div>${many ? perMany(L, t) : perTable(L[0], L[1], t)}</div></div>`;
+}
+
+function perRegister() {
+  const ym0 = m => (m > curYM() && UI.view === 'home' && UI.hv === 'y' && m.slice(0, 4) === cYr() ? curYM() : m), go = (m, v) => { UI.month = m; UI.limit = 150; if (v) UI.hv = v; closeModal(); render(); }, was = { m: ACT['pp-m'], y: ACT['pp-year'], t: ACT['pp-today'] }, yr = () => UI.view === 'home' && UI.hv === 'y';
+  Object.assign(ACT, {
+    mprev: () => { UI.month = addM(UI.month, yr() ? -12 : -1); UI.limit = 150; render(); }, mnext: () => { UI.month = ym0(addM(UI.month, yr() ? 12 : 1)); UI.limit = 150; render(); },
+    mtoday: () => { UI.month = curYM(); UI.limit = 150; render(); }, tpick: () => { PP = { y: +UI.month.slice(0, 4), top: true }; openModal(ppHtml()); },
+    'pp-m': el => (PP.top ? go(el.dataset.ym, UI.view === 'home' ? 'm' : '') : was.m(el)), 'pp-year': el => (PP.top ? go(el.dataset.y === cYr() ? curYM() : el.dataset.y + '-12', 'y') : was.y(el)), 'pp-today': el => (PP.top ? go(curYM(), '') : was.t(el)),
+    hv: el => { UI.hv = el.dataset.v; render(); window.scrollTo(0, 0); }, hyf: el => { UI.hyf = el.dataset.v; render(); }, hy: el => { go(el.dataset.y === cYr() ? curYM() : el.dataset.y + '-12', 'y'); window.scrollTo(0, 0); },
+    hcy: el => { const c = hcGet(), y = el.dataset.y, on = c.ys.includes(y); if (on && c.ys.length < 3) return toast('Servono almeno due anni: prima aggiungine un altro'); if (!on && c.ys.length >= HC_MAX) return toast(`Al massimo ${HC_MAX} anni insieme`); c.ys = (on ? c.ys.filter(x => x !== y) : [...c.ys, y]).sort().reverse(); render(); },
+    hcq: el => { const c = hcGet(), cm = +curYM().slice(5), v = el.dataset.v; c.m1 = v === 'm' ? cm : 1; c.m2 = v === 'f' ? 12 : cm; c.cut = v !== 'f'; render(); }
+  });
+  Object.assign(CHG, {
+    hc: el => { const c = hcGet(), k = el.dataset.k; c[k] = +el.value; if (c.m1 > c.m2) c[k === 'm1' ? 'm2' : 'm1'] = +el.value; render(); },
+    'hc-cut': el => { hcGet().cut = el.checked; render(); }
+  });
+}
+
+VIEWS.home = () => perSeg() + (UI.hv === 'y' ? homeYear() : UI.hv === 'c' ? homeCompare() : homeMonth());
+function homeMonth() {
   const M = UI.month, P = addM(M, -1), st = monthStats(M), sp = monthStats(P);
   const nw = nwAt(M), nwp = nwAt(P), pf = portfolio(M), em = emergencyMonths(M), tgt = settings().emergencyMonths, put = famPuts(M);
   const kpis = `<div class="grid g-kpi">` +
@@ -2398,7 +2520,7 @@ VIEWS.home = function () {
 
   const G = (c, ...p) => { const h = p.join(''); return h.trim() ? `<div class="grid ${c}">${h}</div>` : ''; };
   return cardBanners() + taxBanner() + backupBanner() + kpis + G('g-32', nwCard, bCard) + G('g-2', flows, catCard) + G('g-2 desk', grpCard, emCard) + G('g-2', goalsCard, lastCard) + G('g-2', comp, retCard) + G('g-2', rateCard, recvCard(), giftCard());
-};
+}
 
 /* ---------- Movimenti ---------- */
 function txScope(o = {}) {
@@ -3116,10 +3238,10 @@ function advApply(rec, dr, amt, old) {
 /* ---------- selettore rapido mese / anno ---------- */
 let PP = null;
 function ppHtml() {
-  const isYear = UI.per.kind === 'year', cur = curYM(), y = PP.y;
+  const top = PP.top, isYear = top ? UI.view === 'home' && UI.hv === 'y' : UI.per.kind === 'year', cur = curYM(), y = PP.y;
   return mhead('Vai a…') + `<div><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><button class="iconbtn" data-act="pp-y" data-d="-1" aria-label="Anno precedente">${ic('left')}</button><b style="font-size:20px">${y}</b><button class="iconbtn" data-act="pp-y" data-d="1" aria-label="Anno successivo">${ic('right')}</button></div>` +
     `<div class="ppgrid">${MS.map((n, i) => { const ym = y + '-' + pad(i + 1); return `<button class="ppm${ym === UI.month && !isYear ? ' on' : ''}${ym === cur ? ' now' : ''}" data-act="pp-m" data-ym="${ym}">${n}</button>`; }).join('')}</div>` +
-    `<div style="display:flex;gap:8px;margin-top:14px;justify-content:space-between"><button class="btn sm" data-act="pp-year" data-y="${y}">Tutto il ${y}</button><button class="btn sm primary" data-act="pp-today">Oggi</button></div></div>`;
+    `<div style="display:flex;gap:8px;margin-top:14px;justify-content:space-between">${top && UI.view !== 'home' ? '<span></span>' : `<button class="btn sm" data-act="pp-year" data-y="${y}">Tutto il ${y}</button>`}<button class="btn sm primary" data-act="pp-today">Oggi</button></div></div>`;
 }
 function ppMonth(ym) {
   const P = UI.per;
@@ -5298,8 +5420,9 @@ function famPot(M) {
 const memIdle = a => a.kind === 'mem' && !!Store.fam && famMode() === 'all' && !allTx().some(r => r.a === a.id || r.to === a.id);
 
 /* soldi messi da tutti nel mese e in quello prima: versamenti e spese di tasca propria, meno quelli ripresi */
+const famPutL = l => { const mem = new Set(famAdults().map(memId)); return round2(sum(l, r => (r.t === 't' ? (mem.has(r.a) ? r.m : 0) - (mem.has(r.to) ? r.m : 0) : mem.has(r.a) && isFlow(r) ? (r.t === 'e' ? r.m : -r.m) : 0))); };
 function famPuts(M) {
-  if (!Store.fam || famModeAt(famDay(M)) === 'all') return null; const mem = new Set(famAdults().map(memId)), f = m => round2(sum(txMonth(m), r => (r.t === 't' ? (mem.has(r.a) ? r.m : 0) - (mem.has(r.to) ? r.m : 0) : mem.has(r.a) && isFlow(r) ? (r.t === 'e' ? r.m : -r.m) : 0))), o = [f(M), f(addM(M, -1))]; return Math.abs(o[0]) > 0.004 || Math.abs(o[1]) > 0.004 ? o : null;
+  if (!Store.fam || famModeAt(famDay(M)) === 'all') return null; const o = [famPutL(txMonth(M)), famPutL(txMonth(addM(M, -1)))]; return Math.abs(o[0]) > 0.004 || Math.abs(o[1]) > 0.004 ? o : null;
 }
 
 /* ---------- la cifra personale ---------- */
@@ -5462,7 +5585,7 @@ function coupleRegister() {
 }
 
 function recvRegister() {
-  famRegister(); coupleRegister(); invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
+  famRegister(); coupleRegister(); perRegister(); invRegister(); novRegister(); subRegister(); macroRegister(); pathRegister();
   Object.assign(ACT, {
     'rc-tab': el => { UI.rcTab = el.dataset.v; render(); },
     'rc-new': () => openRecv(null),
