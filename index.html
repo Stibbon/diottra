@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SXmqXGaJxiYTigTcfYiyy4qF70ki8YxU+bR7iAaVLdk=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0bqoLwZ5a0B2zZj7DndnD60txJfn27dA+MiNK2gBnuM=' https://www.gstatic.com/firebasejs/ https://apis.google.com https://cdn.jsdelivr.net/npm/exceljs@4.4.0/; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.google.com/images/cleardot.gif; connect-src https://api.coinbase.com/v2/exchange-rates https://api.coingecko.com/api/v3/simple/price https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://sheets.googleapis.com https://apis.google.com; manifest-src 'self'; frame-src https://*.firebaseapp.com https://*.web.app https://apis.google.com https://accounts.google.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>DIOTTRA</title>
@@ -742,8 +742,6 @@ button.row{transition:background .15s}
 .obt,.obt tbody{display:block}.obt tr:first-child{display:none}.obt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;padding:9px 0;border-top:1px solid var(--line)}.obt tr:nth-child(2){border-top:0}.obt td{border:0!important;padding:0!important;text-align:left;font-size:13px;white-space:normal}.obt td:nth-child(1){grid-column:1/3;align-self:center;font-weight:500;font-size:14.5px}.obt td:nth-child(4){justify-self:end}.obt td:is(:nth-child(2),:nth-child(3),:nth-child(8),:nth-child(9)){display:none}.obt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted)}.obt tr.z td[data-l]{display:none}.obt tr.tot td:empty{display:none}.obt input.pctin{width:74px}
 .tbl input{font-size:16px!important}
 .obw:not(.all)>:not(.txmore){display:none}
-/* aggiorna il mese */
-.upt{table-layout:fixed}.upt :is(th,td){padding-left:4px!important;padding-right:4px!important}.upt :is(th,td):first-child{padding-left:0!important;min-width:0!important;overflow-wrap:anywhere}.upt th{white-space:normal;vertical-align:bottom}.upt :is(th,td):nth-child(2){width:106px}.upt :is(th,td):nth-child(3){width:94px}.upt input{width:100%!important}.upt td .btn{white-space:normal;text-align:left}
 /* prezzi */
 .pzt,.pzt tbody{display:block}.pzt tr:first-child{display:none}.pzt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:12px 0;border-top:1px solid var(--line)}.pzt tr:nth-child(2){border-top:0;padding-top:0}.pzt td{border:0!important;padding:0!important;text-align:left;background:none!important;position:static!important;white-space:normal}.pzt td:nth-child(1){order:1;font-weight:500;font-size:14.5px}.pzt td:nth-child(5){order:2;text-align:right;font-weight:600;font-size:14.5px}.pzt td:nth-child(2){order:3}.pzt td:nth-child(4){order:4}.pzt td:nth-child(3){order:5}.pzt td:nth-child(6){order:6;text-align:right}.pzt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;color:var(--muted);margin-bottom:3px;font-weight:400}.pzt td:empty{visibility:hidden}.pzt input{width:100%!important;min-width:0!important;text-align:left}.pzt td:nth-child(3) .btn{flex:none;width:40px;min-height:40px;padding:0;border-radius:50%}
 /* tutti i mesi */
@@ -759,6 +757,18 @@ button.row{transition:background .15s}
 .banner.nwb>span{flex:1 1 calc(100% - 44px)}
 /* pulsantino che apre una lista */
 .fcb{position:absolute;inset:0;width:100%;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer}.fcb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* aggiorna il mese: il nome è testo da toccare, non un pulsante */
+.vname{display:inline;padding:0;border:0;background:none;color:var(--fg);font:inherit;font-weight:500;text-align:left;cursor:pointer;overflow-wrap:anywhere;line-height:1.3}.vname:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}@media(hover:hover){.vname:hover{color:var(--accent-ink)}}
+.upt .sub{margin-left:8px}
+@media(max-width:899px){
+.upt,.upt tbody{display:block}.upt tr:first-child{display:none}
+.upt tr{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:8px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.upt tr:nth-child(2),.upt .grp+tr{border-top:0}
+.upt tr:has(>td:nth-child(3)){grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)}.upt tr:has(>td:nth-child(3))>td:first-child{grid-column:1/-1}
+.upt td{display:block;width:auto!important;padding:0!important;border:0!important;background:none!important;text-align:left;white-space:normal}.upt td:first-child{font-size:14.5px}
+.upt td[data-l]{position:relative}.upt td[data-l]::before{content:attr(data-l);position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted);pointer-events:none}.upt td[data-l] input{padding-left:54px!important;padding-right:12px!important;text-align:right;width:100%!important;min-width:0!important}.upt td[data-l="Versato"] input{padding-left:62px!important}
+.upt .grp{display:block;padding:10px 0 2px;border-top:0}.upt .grp td{padding:7px 12px!important;border-radius:999px;background:color-mix(in srgb,var(--accent) 9%,transparent)!important;font-size:12px}.upt tr:not(.grp):not(:first-child)+.grp{padding-top:14px;border-top:1px solid var(--line)}
+}
+@media(max-width:345px){.upt td[data-l]::before{font-size:11px;left:9px}.upt td[data-l] input{padding-left:46px!important;padding-right:8px!important}.upt td[data-l="Versato"] input{padding-left:52px!important}}
 /* panoramica per periodo */
 .mnav .lbl{display:inline-flex;align-items:center;justify-content:center;gap:4px}.mnav .lbl .ic{width:15px;height:15px;opacity:.7}.mtd{white-space:nowrap}
 @media(max-width:899px){.top .mnav.off{flex:1 0 calc(100% - 78px)}.top .mtd{order:3;flex:0 0 auto;min-height:42px}}
@@ -3154,9 +3164,9 @@ function wealthUpdate() {
     const byPlat = {}; hs.forEach(h => (byPlat[h.platform || ''] ||= []).push(h));
     const rows = Object.entries(byPlat).map(([pl, list]) => (pl ? `<tr class="grp"><td colspan="${isLiq ? 2 : 3}">${esc(pl)}</td></tr>` : '') + list.map(h => {
       const r = hVal(h, M), stored = h.values[M] !== undefined;
-      return `<tr><td><button class="btn sm" style="border:0;background:none;padding:0;min-height:0;font-weight:500" data-act="edit-hold" data-id="${esc(h.id)}">${esc(h.name)}</button>${h.link && h.link.length ? `<span class="sub">${stored ? 'inserito a mano' : 'dai conti'}</span>` : ''}</td>` +
-        `<td><input id="hv-${esc(h.id)}" inputmode="decimal" value="${stored ? h.values[M] : ''}" placeholder="${dec(Math.abs(r.v) < 0.005 ? 0 : r.v, 2)}" data-act-change="h-val" data-id="${esc(h.id)}" aria-label="Valore ${esc(h.name)}"></td>` +
-        (isLiq ? '' : `<td><input id="hc-${esc(h.id)}" inputmode="decimal" value="${h.contrib[M] || ''}" placeholder="0" data-act-change="h-con" data-id="${esc(h.id)}" aria-label="Versamento ${esc(h.name)}"></td>`) + `</tr>`;
+      return `<tr><td><button class="vname" data-act="edit-hold" data-id="${esc(h.id)}">${esc(h.name)}</button>${h.link && h.link.length ? `<span class="sub">${stored ? 'inserito a mano' : 'dai conti'}</span>` : ''}</td>` +
+        `<td data-l="Valore"><input id="hv-${esc(h.id)}" inputmode="decimal" value="${stored ? h.values[M] : ''}" placeholder="${dec(Math.abs(r.v) < 0.005 ? 0 : r.v, 2)}" data-act-change="h-val" data-id="${esc(h.id)}" aria-label="Valore ${esc(h.name)}"></td>` +
+        (isLiq ? '' : `<td data-l="Versato"><input id="hc-${esc(h.id)}" inputmode="decimal" value="${h.contrib[M] || ''}" placeholder="0" data-act-change="h-con" data-id="${esc(h.id)}" aria-label="Versamento ${esc(h.name)}"></td>`) + `</tr>`;
     }).join('')).join('');
     return `<div class="card" style="margin-bottom:14px"><div class="ch"><h3>${esc(catN(cat))}</h3><span class="num sub">${eur0(pf.cats[cat].value)}</span></div><div class="scroll"><table class="tbl upt"><tr><th>Voce</th><th>Valore a fine mese</th>${isLiq ? '' : '<th>Versato nel mese</th>'}</tr>${rows}</table></div></div>`;
   }).join('');
@@ -6507,7 +6517,8 @@ function openHold(id) {
   openModal(mhead(h ? 'Modifica voce' : 'Nuova voce') + `<div class="form">${field('h-name', 'Nome', inp('h-name', h?.name || '', 'data-autofocus autocomplete="off"'))}
     <div class="frow">${field('h-cat', 'Categoria', `<select id="h-cat" data-add="Nuova categoria…">${CATS.map(c => opt(c, catN(c), (h?.cat || CATS[1]) === c)).join('')}</select>`)}${field('h-plat', 'Piattaforma', `<select id="h-plat" data-add="Nuova piattaforma…"><option value="">Nessuna</option>${plats.map(p => opt(p, p, p === (h?.platform || ''))).join('')}</select>`)}</div>
     ${field('h-isin', 'Sigla per i prezzi (o ISIN)', inp('h-isin', h?.isin || '', 'placeholder="BORSA:SIGLA" autocomplete="off"'))}
-    <div class="frow">${field('h-cost', `Costo iniziale al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-cost', h?.baseCost || 0, 'inputmode="decimal"'))}${field('h-val', `Valore al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-val', h?.baseValue || 0, 'inputmode="decimal"'))}</div>
+    <div class="frow" style="align-items:end">${field('h-cost', `Costo iniziale al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-cost', h?.baseCost || 0, 'inputmode="decimal"'))}${field('h-val', `Valore al 31/12/${+FIRST_LIVE.slice(0, 4) - 1} (€)`, inp('h-val', h?.baseValue || 0, 'inputmode="decimal"'))}</div>
+    <p class="note" style="margin:-6px 0 0">Servono solo per ciò che avevi già a quella data. Se hai iniziato dopo lascia 0 e 0, poi in Patrimonio › Aggiorna il mese scrivi quanto hai versato e quanto vale.</p>
     <div class="field"><span class="lab">Conti collegati (il valore si calcola dai saldi)</span><div class="chips">${liqAccs.map(a => `<label class="chip"><input type="checkbox" class="h-link" value="${esc(a.id)}" ${h?.link?.includes(a.id) ? 'checked' : ''}>${esc(a.name)}</label>`).join('')}</div></div>
     ${h && h.cat !== 'Liquidità' ? `<div class="frow">${field('h-sec', 'Settori (nome e % per riga)', `<textarea id="h-sec" placeholder="Settore 60\nAltro settore 40">${esc(wStr(h?.sectors))}</textarea>`)}${field('h-geo', 'Paesi (nome e % per riga)', `<textarea id="h-geo" placeholder="Paese 60\nAltro paese 40">${esc(wStr(h?.countries))}</textarea>`)}</div><p class="note" style="margin:-6px 0 0">${h?.geoSrc ? 'Fonte: ' + esc(h.geoSrc) + '. ' : ''}Serve all'analisi per settore e paese in Patrimonio > Diversificazione; le percentuali vengono riscalate a 100.</p>` : ''}
     <label class="toggle"><input type="checkbox" id="h-credit" ${h?.credit ? 'checked' : ''}>È un credito (esclusa dal fondo di emergenza)</label>
